@@ -105,7 +105,30 @@
 
     
 
-    
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><p>Agy Powertools Antigravity 2.0 本地增强插件 13 种界面语言、上下文与用量统计、多账号切换、额度估算、免 TUN 代理、多设备同步、SSH 与 WSL2 支持、第三方模型子代理</p>
+<p>= 22.13&quot; /&gt;</p>
+<p>简体中文 | 繁體中文 | English | Français | 日本語 | 한국어 | Deutsch | Español | Русский | Tiếng Việt | Português (BR) | Türkçe | ไทย 界面预览 | 主要功能 | 稳定版与测试版 | 安装与卸载 | 配置说明 | 更新日志</p>
+<p>&gt; 通过本机调试接口挂载在 Antigravity 2.0 内部，只读解析本地会话数据库与日志文件，不修改客户端安装文件，也不打开外部网页。</p>
+<p>---</p>
+<h3>界面预览</h3>
+<p>输入框指标、双环额度与 Git 栏 右侧任务进度、当前额度与子智能体 在输入框旁查看上下文分类拆解、近期速度与缓存命中双曲线、5 小时与周限额状态（含 7 天匀速参考刻度，Beta），顶部可选显示当前项目与 Git 分支栏（Beta）。 在右侧概览中实时展示步骤进度条、完成清单、工具调用统计、当前账号额度以及关联子智能体列表，支持窄窗固定。 用量概览（浅色） 用量概览（深色） 默认按本轮周限额周期汇总请求次数、Token、缓存命中率、参考费用、活动热力图与模型健康状态，支持按来源与账号筛选。 跟随客户端自动切换浅色与深色主题，查看各模型的 Token 占比、费用占比、缓存命中率与首字响应耗时。 请求记录与来源筛选 多账号切换、倒计时与消耗曲线（默认关闭） 按账号、来源、模型、会话和结果筛选单次请求，标出短间隔掉缓存、上下文压缩与实际返回模型变化（Beta）。 通过系统凭据管理器本地保存并切换多个 Google 账号，集中查看 5 小时与周限额、重置倒计时和本地消耗曲线（Beta）。 分层设置、13 种语言与自定义主题 账号选项、免 TUN 独立代理与更新设置 设置项按 6 个分类整理并支持跨组搜索，提供 13 种界面语言、本地字体字重、紧凑排版、用户气泡着色与多主题自定义 CSS。 单独为 Antigravity 配置 HTTP 或 SOCKS5 代理（无需全局 TUN），支持自动检测本机代理、连通性测试以及 Windows 桌面直启快捷方式。 高级功能与外部子智能体（Beta，默认关闭） 多设备同步、WebDAV 与更新渠道切换 提供思维过程翻译、标题自动翻译、输入框意图预测、提示词增强，以及基于官方 MCP 的本机 Codex、Claude Code CLI 与自定义模型子智能体。 支持通过共享目录或 SSH 汇总多设备统计，测试版新增 WebDAV 非敏感配置同步；在「关于」栏随时切换稳定版与测试版更新渠道。</p>
+<p>---</p>
+<h3>主要功能</h3>
+<ul><li><strong>13 种界面语言</strong>：支持简体中文、繁體中文、English、Français、日本語、한국어、Deutsch、Español、Русский、Tiếng Việt、Português (BR)、Türkçe 与 ไทย，覆盖侧栏、菜单、弹窗、设置与 Swarm 面板，不改动聊天正文与代码块；支持本地 <code>custom-i18n.json</code> 自定义词典热重载。</li><li><strong>上下文、速度与额度指示</strong>：输入框旁可查看上下文分类拆解、缓存复用比例与压缩次数，查看速度码表、近期吞吐与缓存命中双曲线及首字耗时，并可选显示 <code>5 小时 + 周限额</code> 同心双环指示器与外框光环。</li><li><strong>本地用量统计与多设备汇总</strong>：左侧栏提供 <code>Powertools</code> 管理页（也可从标题栏快捷浮窗打开），汇总桌面端与 <code>agy</code> CLI 用量，支持 16 种显示币种实时汇率与中文 <code>万/亿</code> 单位；可选通过共享目录或 SSH 汇总多台设备的统计数据，不同步聊天正文。</li><li><strong>排版、检索与右侧概览</strong>：支持紧凑排版、用户消息气泡着色、本地字体字重与自定义 CSS；扩展原生搜索以匹配历史对话正文、代码块和终端命令；右侧概览解析任务步骤、展示进度条、子智能体状态与当前额度，并在后台会话完成时显示任务栏未读计数。</li><li><strong>会话操作与输入辅助</strong>：支持从任意历史回复分支新会话、原位编辑已发消息、导出对话为 Markdown、文件右键「打开方式 &gt;」（支持跳转行号）、拖拽文件夹创建项目，以及大文件自动转原生文件引用、长文本粘贴转 <code>.txt</code> 附件（默认关闭）。</li><li><strong>多账号切换与免 TUN 代理（默认关闭）</strong>：基于 Windows 凭据管理器、macOS 钥匙串或 Linux Secret Service 本地隔离多个 Google 账号，支持耗尽自动切号与仅显示 Gemini 双槽位视图；独立代理支持 HTTP / SOCKS5、自动探测本机端口、连通性检查与强制 HTTP/1.1。</li><li><strong>SSH 远端与 WSL2 适配</strong>：在桌面端连接 SSH 远端窗口时直接读取远端会话与用量，不需要在服务器安装插件；Windows + WSL2 环境下自动处理跨系统连接、凭据隔离与重启。</li><li><strong>实验性 AI 与子智能体（默认关闭）</strong>：在设置页「高级功能」中提供思维过程翻译（内置免登录免费翻译或自定义 AI 模型）、新会话标题自动翻译、输入框 <code>Tab</code> 意图预测、四协议自定义供应商（OpenAI、OpenAI Responses、Anthropic、Gemini），以及将本地代码库任务委派给本机 Codex 或自定义模型的外部子智能体。</li></ul>
+<p>---</p>
+<h3>稳定版与测试版</h3>
+<p>Powertools 提供 <strong>稳定版（Stable）</strong> 与 <strong>测试版（Beta）</strong> 两条更新渠道，两者共用同一份本地配置与历史数据。</p>
+<p>| 对比项 | 稳定版（Stable） | 测试版（Beta） | | --- | --- | --- | | 当前版本线 | <code>v2.20.x</code> | <code>v2.21.0-beta.x</code> | | 默认状态 | 新安装默认使用 | 需在设置中手动切换 | | 更新节奏 | 较稳健，合入已验证的修复与客户端适配 | 较频繁，优先发布正在打磨的新特性 | | 适用场景 | 日常主力使用，看重界面与行为稳定 | 想提前体验新功能并反馈问题 |</p>
+<h4>如何切换渠道</h4>
+<p>1. 打开 <strong>Powertools -&gt; 设置</strong>，滚动到任意设置页底部的 <strong>关于</strong> 区域（例如 <strong>系统与维护</strong> 或 <strong>账号与网络</strong> 页底部）。 2. 将 <strong>更新渠道</strong> 切换为 <strong>测试版 (Beta)</strong> 或 <strong>稳定版 (Stable)</strong>，然后点击 <strong>检查更新</strong> 即可安装对应版本。 3. 从测试版切回稳定版时<strong>不会强制降级</strong>，客户端会保留当前版本，待更高版本号的稳定版发布后自动汇合。切换渠道不影响个人设置、已保存账号与本地用量记录。</p>
+<h4>v2.20.0 稳定版主要新增功能</h4>
+<p>以下原 <code>v2.20.0-beta.x</code> 测试版功能现已合入 <code>v2.20.0</code> 稳定版（后续新特性将在 <code>v2.21.0-beta.x</code> 渠道优先体验）：</p>
+<ul><li><strong>工作区与离线预览</strong>：输入框顶部 Git 状态与分支切换栏（查看当前目录、搜索并切换本地分支、识别其他 Worktree 占用，默认关闭）；离线 Office 文档预览（<code>.xlsx</code> / <code>.csv</code> / <code>.tsv</code> / <code>.docx</code>，默认关闭）；内置浏览器本地 HTML 文件预览（默认关闭）。</li><li><strong>AI 辅助与外部子智能体</strong>：外部子智能体新增本机 <strong>Claude Code CLI</strong> 后端；统一的多列供应商、模型与思考级别选择器；输入框提示词增强（默认 <code>Alt+Shift+E</code>，支持自定义快捷键原位改写与还原，默认关闭）；翻译支持独立目标语言和自定义侧栏标题翻译提示词。</li><li><strong>额度规划与来源扩展</strong>：周限额 7 天匀速节奏规划与参考刻度线；账号额度本地离线快照、备注与点击弹出消耗曲线；扩展外部用量来源管理（支持单独开关 <code>agy</code> CLI 合并、接入本机 T3 Code / Orca Antigravity ACP 记录、可选计入安全预检模型消耗）；在会话统计、子智能体卡片与请求记录中标注实际返回模型与路由变体状态。</li><li><strong>主题、同步与细节开关</strong>：多主题自定义 CSS 管理器（内置默认、暖纸书卷、莫兰迪矿物、像素三玩偶 4 套预设，支持独立 <code>.css</code> 与一键还原预设）；WebDAV 非敏感配置同步（设置、CSS 主题、自定义词典与账号备注，不同步密钥）；macOS 动画帧率上限（15 至 60 FPS）；侧栏标题创建日期前缀、主对话思考块默认展开、MCP 工具卡片自动收起；设置页内置社区伴生扩展目录与本地检测。</li></ul>
+<p>---</p>
+<h3>没什么用的功能（但很帅）</h3></div>
+    </div>
 
     <div class="detail-box" id="discussions">
   <h2>讨论与反馈</h2>
@@ -143,7 +166,7 @@
 <section class="section">
   <h2>同分类更多插件</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
     <div class="pavatar">FA</div>
     <div>
@@ -153,9 +176,9 @@
   </div>
   <p>大幅降低 Antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 96</span><span>v0.3.5</span><span class="pc">效率加速</span></div>
+  <div class="pmeta"><span>★ 5,203</span><span>v0.3.5</span><span class="pc">效率加速</span></div>
 </li>
-<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
     <div class="pavatar">ME</div>
     <div>
@@ -165,9 +188,9 @@
   </div>
   <p>面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 84</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
     <div class="pavatar">CO</div>
     <div>
@@ -177,7 +200,7 @@
   </div>
   <p>Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 120</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
 </li>
   </ul>
 </section>

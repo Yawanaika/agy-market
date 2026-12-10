@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Steps Suggester — Google Antigravity 插件 · AGY 插件市场</title>
+<meta name="description" content="Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/p/suggest-next-steps/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/suggest-next-steps/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/suggest-next-steps/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/suggest-next-steps/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Next Steps Suggester — Google Antigravity 插件 · AGY 插件市场">
+<meta property="og:description" content="Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/suggest-next-steps/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Next Steps Suggester","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.1.3","description":"Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.","url":"https://yawanaika.github.io/agy-market/zh/p/suggest-next-steps/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/" class="active">浏览插件</a>
+      <a href="../../../zh/guides/">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../p/suggest-next-steps/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../../zh/">AGY 插件市场</a> /
+  <a href="../../../zh/browse/">全部插件</a> /
+  <span>Next Steps Suggester</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">NE</div>
+      <div>
+        <h1>Next Steps Suggester</h1>
+        <div class="powner">Domush/suggest-next-steps · v1.1.3</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../../zh/browse/#productivity">效率加速</a>
+      <span class="badge">agy-plugin</span><span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">gemini</span><span class="badge">next-steps</span><span class="badge">agent-productivity</span><span class="badge">interactive-prompts</span><span class="badge">workflow</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>安装此插件</h2>
+      <h3>1. 在 Antigravity 内通过 AGY Market 安装（推荐）</h3>
+      <p class="lead">打开侧边栏 <b>AGY Market</b>，搜索 <code>suggest-next-steps</code>，查看装前静态能力披露后点击 <b>安装</b>。</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">或者直接在对话中让 Agent 帮你安装：</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>使用 agy-market 查看并安装 suggest-next-steps 插件</code>
+        <button class="copy-btn" type="button" data-copy="使用 agy-market 查看并安装 suggest-next-steps 插件">复制</button>
+      </div>
+
+      <h3>2. 或通过 npm / GitHub 安装</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>npx -y antigravity-plugin-suggest-next-steps install</code>
+        <button class="copy-btn" type="button" data-copy="npx -y antigravity-plugin-suggest-next-steps install">复制</button>
+      </div>
+
+      <div class="callout-warn">安装插件等同于在本机以当前用户权限运行第三方代码。AGY Market 默认禁用 npm 构建脚本（<code>--ignore-scripts</code>），并在安装前披露静态扫描出的高权限能力组合。</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>静态能力披露</h2>
+      <div class="tags"><span class="badge badge-ok">未检测到高权限能力</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>内置组件</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>Rules: rules/AGENTS.md</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>界面截图</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://github.com/user-attachments/assets/5dbd6b8c-067e-46a9-ac10-8d4031d8e243" target="_blank" rel="noopener"><img src="https://github.com/user-attachments/assets/5dbd6b8c-067e-46a9-ac10-8d4031d8e243" alt="Next Steps Suggester screenshot 1" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>Next Steps Suggester for Google Antigravity</h2>
+<p>&gt; <strong>Proactive, 1-click prompt chips at the end of every turn. Turn completed tasks into immediate momentum.</strong></p>
+<p><a href="https://img.shields.io/npm/v/antigravity-plugin-suggest-next-steps.svg" rel="noopener" target="_blank">![npm version</a>](https://www.npmjs.com/package/antigravity-plugin-suggest-next-steps) <a href="https://img.shields.io/badge/Live%20Simulator-domush.github.io-6366f1?style=flat&amp;logo=github" rel="noopener" target="_blank">![Live Simulator</a>](https://domush.github.io/antigravity-plugin-suggest-next-steps/) <a href="https://img.shields.io/badge/License-MIT-blue.svg" rel="noopener" target="_blank">![License: MIT</a>](LICENSE) <a href="https://img.shields.io/badge/Antigravity%20App-Native%20Plugin-818cf8.svg" rel="noopener" target="_blank">![Antigravity App Compatible</a>]()</p>
+<p><strong>Next Steps Suggester</strong> stops &quot;blank canvas fatigue&quot; in the <strong>Google Antigravity App</strong>. Whenever your agent finishes a task, it presents at least two relevant, clickable follow-up options directly in chat using Antigravity's native prompt chips.</p>
+<p>Instead of stopping and typing out a whole new prompt, you click an option and the agent immediately gets to work.</p>
+<p>&gt; 🌐 <strong>Try the Interactive Simulator:</strong> <a href="https://domush.github.io/antigravity-plugin-suggest-next-steps/" rel="noopener" target="_blank">domush.github.io/antigravity-plugin-suggest-next-steps</a></p>
+<p>---</p>
+<h3>Quick Install (10 Seconds)</h3>
+<p>Install directly into Google Antigravity using <code>npx</code>:</p>
+<pre><code># Global install (available across all Antigravity chats)
+npx antigravity-plugin-suggest-next-steps install
+
+# Or per-project install (scoped to current workspace only)
+npx antigravity-plugin-suggest-next-steps install --workspace</code></pre>
+<p>Restart or open the <strong>Google Antigravity App</strong>, and the plugin is active immediately.</p>
+<p>---</p>
+<h3>How It Works</h3>
+<pre><code>┌────────────────────────────────────────────────────────┐
+│ 1. Agent completes your request in full                │
+│    &quot;Authentication middleware created and verified.&quot;   │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│ 2. Agent explains candidate follow-ups in chat text    │
+│    • (Recommended) Refresh Token Rotation in Redis     │
+│    • Add OAuth2 Google / GitHub Providers              │
+│    • Generate OpenAPI / Swagger documentation          │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│ 3. Native 1-Click Interactive Prompt Card              │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Suggested next steps:                            │  │
+│  │ [✓] (Recommended) Add refresh token rotation     │  │
+│  │ [ ] Add OAuth2 Google / GitHub Providers         │  │
+│  │ [ ] Generate OpenAPI / Swagger documentation     │  │
+│  │                                                  │  │
+│  │ [Skip / Conclude Turn]       [Confirm Selection] │  │
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘</code></pre>
+<p>You click an option, and the agent immediately continues with that task. If you're done, simply click <strong>Skip</strong> and the agent concludes cleanly.</p>
+<p>---</p>
+<h3>Why You'll Love It</h3>
+<ul><li>⚡ <strong>Zero Friction</strong>: Eliminate the pause where you have to think about what to prompt next.</li><li>🎯 <strong>Smart Prioritization</strong>: The single highest-leverage continuation (like running tests, updating docs, or staging a deployment) is tagged with <code>(Recommended)</code>.</li><li>☑️ <strong>Multi-Select Batching</strong>: When multiple tasks can be handled together (e.g. write docs + commit + tag release), select all that apply.</li><li>🛡️ <strong>No Subagent Spam</strong>: Strictly isolated to the main chat assistant. Background workers and subagents are barred from prompting you directly.</li><li>🚪 <strong>Respectful Skip</strong>: If you skip or dismiss the prompt, the agent wraps up immediately with zero nagging.</li><li>🔒 <strong>100% Local &amp; Private</strong>: No analytics, no background telemetry, and zero runtime dependencies.</li></ul>
+<p>---</p>
+<h3>Managing the Plugin</h3>
+<h4>Enable / Disable Anytime</h4>
+<p>Open the <strong>Google Antigravity App</strong> &amp;rarr; open <strong>Customizations</strong> &amp;rarr; <strong>Plugins</strong>, and toggle <strong>Next Steps Suggester</strong> on or off with one click.</p>
+<h4>Uninstall</h4>
+<p>To remove the plugin from your system:</p>
+<pre><code># Remove global plugin
+npx antigravity-plugin-suggest-next-steps uninstall
+
+# Remove per-project plugin
+npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
+<p>---</p>
+<h3>License</h3>
+<p>MIT © <a href="https://github.com/Domush" rel="noopener" target="_blank">Phillip Webber</a></p></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>讨论与反馈</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">与 AGY Market 插件内共享同一条 GitHub Discussions 主题（<code>plugin:suggest-next-steps</code>）。仅在你点击加载或跳转后才会连接 giscus.app 与 GitHub。</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Asuggest-next-steps" rel="noopener" target="_blank">在 GitHub Discussions 查看</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Asuggest-next-steps&amp;body=Discussion+thread+for+**Next+Steps+Suggester**+%28%60plugin%3Asuggest-next-steps%60%29.%0A" rel="noopener" target="_blank">发起讨论 / 留言</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>插件信息</h2>
+      <dl class="kv-list">
+        <dt>作者</dt><dd>Domush</dd>
+        <dt>版本</dt><dd>v1.1.3</dd>
+        <dt>Star 数</dt><dd>★ 1</dd>
+        <dt>下载量</dt><dd>1,038</dd>
+        <dt>收录日期</dt><dd>2026-12-10</dd>
+        <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">相关链接</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/Domush/antigravity-plugin-suggest-next-steps" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://www.npmjs.com/package/antigravity-plugin-suggest-next-steps" rel="noopener">npm 包主页 ↗</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>同分类更多插件</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">FA</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-fast/">agy-fast</a>
+      <div class="powner">INK-Q/agy-fast</div>
+    </div>
+  </div>
+  <p>大幅降低 Antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 5,203</span><span>v0.3.5</span><span class="pc">效率加速</span></div>
+</li>
+<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../../zh/p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

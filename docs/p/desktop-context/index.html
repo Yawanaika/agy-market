@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Usage — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="The agy CLI's /context report as a live side panel: exact token usage by category, checkpoints and files in context. Zero tokens per refresh.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/desktop-context/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/desktop-context/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/desktop-context/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/desktop-context/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Context Usage — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="The agy CLI's /context report as a live side panel: exact token usage by category, checkpoints and files in context. Zero tokens per refresh.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/desktop-context/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Context Usage","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.0","description":"The agy CLI's /context report as a live side panel: exact token usage by category, checkpoints and files in context. Zero tokens per refresh.","url":"https://yawanaika.github.io/agy-market/p/desktop-context/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/desktop-context/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>Context Usage</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div>
+        <h1>Context Usage</h1>
+        <div class="powner">dimitr-io/desktop-context · v1.0.0</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">The agy CLI's /context report as a live side panel: exact token usage by category, checkpoints and files in context. Zero tokens per refresh.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#memory">Memory &amp; Context</a><a class="badge badge-accent" href="../../browse/#ui">UI &amp; Workflow</a>
+      <span class="badge">agy</span><span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">context-window</span><span class="badge">gemini</span><span class="badge">token-usage</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>desktop-context</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the desktop-context plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the desktop-context plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: dimitr-io/antigravity-desktop-context</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: dimitr-io/antigravity-desktop-context">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-ok">No elevated capabilities detected</span></div>
+      
+    </div>
+
+    
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/dimitr-io/antigravity-desktop-context/main/docs/img/cli-vs-panel.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/dimitr-io/antigravity-desktop-context/main/docs/img/cli-vs-panel.png" alt="Context Usage screenshot 1" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>antigravity-desktop-context</h2>
+<p>A <strong>Context Usage</strong> side panel for the <strong>Antigravity 2.0 desktop app</strong>, based on the Antigravity CLI's <code>/context</code> command.</p>
+<p>In contrast to other context monitors, which estimate usage from the conversation's transcript (roughly one token per four characters) and sort it into categories of their own, this panel reads the token breakdown that Antigravity records for every model call, the same data the CLI's <code>/context</code> uses. The accounting is ported from the CLI binary itself, so the categories, totals, checkpoints and files match <code>agy /context</code> on the same conversation, and the context window and model name come live from the app's model catalog.</p>
+<h3>Installation</h3>
+<p>Requires the Antigravity 2.0 desktop app and Python 3 on your <code>PATH</code> (<code>python</code>, <code>py</code> or <code>python3</code>).</p>
+<p>1. Clone this repository into your Antigravity plugins folder:</p>
+<pre><code>   # macOS / Linux
+   git clone https://github.com/dimitr-io/antigravity-desktop-context.git ~/.gemini/config/plugins/desktop-context</code></pre>
+<pre><code>   # Windows (PowerShell)
+   git clone https://github.com/dimitr-io/antigravity-desktop-context.git &quot;$HOME\.gemini\config\plugins\desktop-context&quot;</code></pre>
+<p>2. Restart Antigravity, open <strong>Customizations → Installed</strong>, and turn <strong>Context Usage</strong> on. 3. Open a conversation and open <strong>Context Usage</strong> in the right-side panel.</p>
+<p>To update, run <code>git pull</code> inside that folder, then turn the plugin off and on again.</p>
+<h3>What it shows</h3>
+<p>The report follows the CLI's <code>/context</code> (<code>cli/model.ContextModel</code> in agy 1.4.4), ported from the CLI binary:</p>
+<ul><li><strong>Header</strong>: model name, used/limit tokens and percentage.</li><li><strong>Usage grid</strong>: each dot is 1% of the context window. Segments, in order: system (prompt + tools + overhead), user messages, agent responses, tool calls, customizations, then free space. Every non-empty segment gets at least one dot.</li><li><strong>Token usage</strong>: <code>User messages</code>, <code>Agent responses</code> and <code>Tool calls</code> always show; <code>System messages</code>, <code>System prompt</code>, <code>System tools</code>, <code>System overhead</code>, <code>Rules</code>, <code>Skills</code>, <code>Subagents</code>, <code>Legacy workflows</code>, <code>Workflows</code>, <code>Plugins</code> and <code>MCP tools</code> show only when non-zero. Then <code>Free space</code>, and the <code>Checkpoint buffer</code> (tokens in checkpoint steps, not counted in usage).</li><li><strong>Before the first reply, or right after a compaction</strong>: per-step estimates, like the CLI (&quot;Estimated usage (awaiting generation)&quot; / &quot;Estimated after compaction · updates next turn&quot;).</li><li><strong>Checkpoints</strong>: the active checkpoint and how many older ones were summarized.</li><li><strong>Files</strong>: knowledge and artifact files written by the agent, skill files it opened (with the tokens those steps cost), and the auto-loaded system folders, including the workspace's <code>.agents/</code> folders.</li></ul>
+<h3>How it works</h3>
+<pre><code>plugin.json               plugin manifest
+sidecars/context/
+  sidecar.json            registers the side panel (runs main.mjs with Antigravity's Node)
+  main.mjs                backend: serves the panel and /api/report
+  index.html              the panel (inline CSS and JS)
+  context_report.py       the parser
+tests/                    parser tests</code></pre>
+<ul><li>The panel gets the open conversation's ID and workspace folders from Antigravity's sidecar bridge and asks the backend for a report every 3 seconds.</li><li>The backend runs <code>context_report.py --json</code> on the conversation's database (<code>~/.gemini/antigravity/conversations/.db</code>, opened read-only), but only when the database has changed. Otherwise it returns the cached report.</li><li>On startup and every 10 minutes, the backend asks the app's language server for its model catalog (<code>GetAvailableModels</code>), so the context window and model name come from the app, like in the CLI. If that call fails, the parser falls back to a built-in table (Gemini 1,048,576 · Claude 5.5 1,000,000 · Claude 4.6 250,000 · GPT-OSS 131,072 tokens).</li></ul>
+<p>The context window shown is the model's native window, as in the CLI. Each request also has a smaller budget (usually 256,000 tokens): once a conversation passes it, the app trims older history even though the window is larger (<a href="https://github.com/lmxxf/antigravity-context-fix" rel="noopener" target="_blank">details</a>). The parser's <code>--json</code> output reports it as <code>request_budget_tokens</code>.</p>
+<h3>Command line and testing</h3>
+<p>The parser also runs on its own. It prints the CLI's text report:</p>
+<pre><code># The most recently active desktop conversation
+python sidecars/context/context_report.py
+
+# A specific conversation, with its workspace
+python sidecars/context/context_report.py --conversation-id &lt;uuid&gt; --workspace /path/to/workspace
+
+# Any conversation database, e.g. one from the agy CLI; --json for structured output
+python sidecars/context/context_report.py --db ~/.gemini/antigravity-cli/conversations/&lt;uuid&gt;.db</code></pre>
+<p>The test suite needs only the Python standard library. It builds synthetic conversation databases and checks the report end to end:</p>
+<pre><code>python -m unittest discover tests</code></pre>
+<p>To compare against the real CLI, open a conversation in <code>agy</code>, run <code>/context</code>, then run the parser with <code>--db</code> on the same conversation. The CLI logs the open conversation's ID in <code>~/.gemini/antigravity-cli/cli.log</code>, on the latest <code>Starting conversation update stream for </code> line. The categories, totals, checkpoints and file lists should match.</p>
+<h3>License</h3>
+<p>[MIT](LICENSE)</p></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:desktop-context</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Adesktop-context" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Adesktop-context&amp;body=Discussion+thread+for+**Context+Usage**+%28%60plugin%3Adesktop-context%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>dimitr-io</dd>
+        <dt>Version</dt><dd>v1.0.0</dd>
+        <dt>Stars</dt><dd>★ 53</dd>
+        
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/dimitr-io/antigravity-desktop-context" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="agy-powertools agy powertools agy-community ui productivity ui telemetry branch subagent codex claude dashboard shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（codex / claude code / direct api）、上下文遥测与用量面板。 native ui enhancements, session branching, external subagent delegation (codex / claude code / direct api), context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agy-powertools/">Agy Powertools</a>
+      <div class="powner">agy-community/agy-powertools</div>
+    </div>
+  </div>
+  <p>Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 110</span><span>v2.20.0</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

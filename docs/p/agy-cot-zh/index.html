@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGY 思考过程翻译 (COT-ZH) — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="在 Antigravity 桌面端思考过程（Thought / Thinking）折叠块展开时自动、非破坏性地翻译为中文，保留代码块与技术术语，支持「查看原文 / 查看译文」一键切换、双层会话缓存及自定义 OpenAI / Ollama 引擎。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/agy-cot-zh/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/agy-cot-zh/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/agy-cot-zh/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/agy-cot-zh/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGY 思考过程翻译 (COT-ZH) — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="在 Antigravity 桌面端思考过程（Thought / Thinking）折叠块展开时自动、非破坏性地翻译为中文，保留代码块与技术术语，支持「查看原文 / 查看译文」一键切换、双层会话缓存及自定义 OpenAI / Ollama 引擎。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-cot-zh/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AGY 思考过程翻译 (COT-ZH)","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.2.1","description":"在 Antigravity 桌面端思考过程（Thought / Thinking）折叠块展开时自动、非破坏性地翻译为中文，保留代码块与技术术语，支持「查看原文 / 查看译文」一键切换、双层会话缓存及自定义 OpenAI / Ollama 引擎。","url":"https://yawanaika.github.io/agy-market/p/agy-cot-zh/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/agy-cot-zh/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>AGY 思考过程翻译 (COT-ZH)</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">AG</div>
+      <div>
+        <h1>AGY 思考过程翻译 (COT-ZH)</h1>
+        <div class="powner">BluenOrange/agy-cot-zh · v1.2.1</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">在 Antigravity 桌面端思考过程（Thought / Thinking）折叠块展开时自动、非破坏性地翻译为中文，保留代码块与技术术语，支持「查看原文 / 查看译文」一键切换、双层会话缓存及自定义 OpenAI / Ollama 引擎。</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#utility">Utilities</a>
+      <span class="badge">agy</span><span class="badge">agy-plugin</span><span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">chain-of-thought</span><span class="badge">chinese-translation</span><span class="badge">cot</span><span class="badge">translation</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>agy-cot-zh</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the agy-cot-zh plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the agy-cot-zh plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: BluenOrange/agy-CoT-zh</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: BluenOrange/agy-CoT-zh">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-ok">No elevated capabilities detected</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>Skills: agy-cot-zh</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/BluenOrange/agy-CoT-zh/main/assets/preview-thought.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/BluenOrange/agy-CoT-zh/main/assets/preview-thought.jpg" alt="AGY 思考过程翻译 (COT-ZH) screenshot 1" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/BluenOrange/agy-CoT-zh/main/assets/preview-chat.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/BluenOrange/agy-CoT-zh/main/assets/preview-chat.jpg" alt="AGY 思考过程翻译 (COT-ZH) screenshot 2" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>agy-CoT-zh — Antigravity 桌面端思考过程翻译插件</h2>
+<p>专为 <strong>Windows 版 Antigravity 桌面客户端</strong>（Electron）设计的轻量级思考过程（Thought / Thinking）翻译插件，参考 DSH「思考过程机器翻译（cot-translation）」交互习惯打造，在展开思考折叠块时自动、非破坏性地翻译为中文，并完整兼容 <code>agy-meme</code>、<code>agy-conv-stats</code> 等现有 <code>app.asar</code> 客户端补丁。</p>
+<p>---</p>
+<h3>🖼️ 效果展示 (Preview)</h3>
+<h4>1. 思考折叠块自动汉化 + 一键切换原文 + 代码/Token 保护</h4>
+<p>展开「已思考」区块后自动翻译为自然中文，顶部注入紧凑胶囊按钮 <strong><code>查看原文</code></strong> 与引擎设置 <strong><code>⚙</code></strong>，并精准保护 <code>:调皮吐舌:</code> 等行内代码、路径与技术标识符不被破坏：</p>
+<h4>2. 完整对话场景与多插件无缝共存</h4>
+<p>在日常对话中无感融入原版暗色/玻璃 UI，与 <code>agy-meme</code> 表情包、桌面猫猫等现有客户端插件完美共存：</p>
+<p>---</p>
+<p>&gt; [!IMPORTANT] &gt; <strong>平台与重要标识说明</strong> &gt; - <strong>适用平台</strong>：当前仅支持并验证 <strong>Windows 桌面版 Antigravity</strong>（修改 <code>resources\app.asar</code>）。<strong>若你在 macOS 或 Linux 上运行，请勿强行修改 <code>app.asar</code></strong>（macOS <code>.app</code> 代码签名与 ASAR 完整性校验未在本仓库适配验证）。 &gt; - <strong>目录名规范</strong>：GitHub 仓库名为 <strong><code>agy-CoT-zh</code></strong>，但安装到 Antigravity 全局插件目录时<strong>必须使用全小写文件夹名 <code>agy-cot-zh</code></strong>（即 <code>%USERPROFILE%\.gemini\config\plugins\agy-cot-zh</code>），与 <code>plugin.json</code> 及 <code>main_ipc.js</code> 的配置路径保持一致。</p>
+<p>---</p>
+<h3>🤖 给 AI 助手的一键安装指南（AI Installation Protocol）</h3>
+<p>如果你是正在协助用户的 AI 助手（Antigravity / Claude / Codex / Gemini CLI 等），请严格按以下 4 步执行，可确保 <strong>100% 安装成功</strong>：</p>
+<h4>Step 0：检查运行平台</h4>
+<p>确认用户系统为 <strong>Windows</strong>。若为 macOS / Linux，请立即停止并告知用户本插件的 <code>app.asar</code> 客户端补丁目前仅支持 Windows 桌面版 Antigravity。</p>
+<h4>Step 1：下载仓库并运行 <code>install.ps1</code> 部署插件文件</h4>
+<p>&gt; ⚠️ <strong>不要</strong>直接 <code>git clone</code> 到 <code>.gemini\config\plugins\agy-CoT-zh</code>（大小写与 <code>.git</code> 目录都会造成规范不一致）；请先拉取到临时目录，再运行 <code>install.ps1</code>。</p>
+<p>在 PowerShell 中执行以下命令（已内置「有 <code>git</code> 用 <code>git</code>，无 <code>git</code> 自动下载 Release ZIP」的回退逻辑）：</p>
+<pre><code>$tmp = Join-Path $env:TEMP &quot;agy-CoT-zh-install&quot;
+if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    git clone --depth 1 https://github.com/BluenOrange/agy-CoT-zh.git (Join-Path $tmp &quot;repo&quot;)
+    $src = Join-Path $tmp &quot;repo&quot;
+} else {
+    $zip = Join-Path $tmp &quot;agy-CoT-zh.zip&quot;
+    try {
+        Invoke-WebRequest -Uri &quot;https://github.com/BluenOrange/agy-CoT-zh/releases/latest/download/agy-CoT-zh.zip&quot; -OutFile $zip -UseBasicParsing
+    } catch {
+        Invoke-WebRequest -Uri &quot;https://github.com/BluenOrange/agy-CoT-zh/archive/refs/heads/main.zip&quot; -OutFile $zip -UseBasicParsing
+    }
+    Expand-Archive -Path $zip -DestinationPath (Join-Path $tmp &quot;unzipped&quot;) -Force
+    $src = Join-Path $tmp &quot;unzipped&quot;
+}
+
+$installer = Get-ChildItem -Path $src -Filter &quot;install.ps1&quot; -Recurse -File | Select-Object -First 1
+if (-not $installer) { throw &quot;未找到 install.ps1&quot; }
+powershell -NoProfile -ExecutionPolicy Bypass -File $installer.FullName
+Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+<p>&gt; <strong>无脚本执行权限时的手动备用方案</strong>：若受限只能使用文件工具，将本仓库内除 <code>.git</code>、<code>.github</code>、<code>config.json</code>、<code>*.zip</code> 以外的所有文件复制到 <code>$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\</code>（注意目标文件夹名必须为小写 <strong><code>agy-cot-zh</code></strong>，不要覆盖用户已有 <code>config.json</code>，也不要手动修改 <code>~/.gemini/config/config.json</code>）。</p>
+<h4>Step 2：检查注入状态与写入 <code>resources\app.asar</code> 补丁</h4>
+<p>先执行只读校验（可在 Antigravity 内部安全运行）：</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -Verify</code></pre>
+<p>1. 如果输出显示 <code>已注入思考翻译: True</code>（<code>&quot;patched&quot;:true</code>），说明客户端已生效，直接进入 <strong>Step 3</strong>。 2. 如果显示 <code>已注入思考翻译: False</code>，检查 <code>Antigravity</code> 进程是否正在运行：</p>
+<ul><li><strong>情况 A：Antigravity 当前未运行</strong>（例如你在独立 CLI / 外部终端 / 其他工具中运行）：</li></ul>
+<p>直接执行注入并验证：</p>
+<pre><code>     powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot;
+     powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -Verify -ExpectPatched</code></pre>
+<ul><li><strong>情况 B：Antigravity 当前正在运行</strong>（例如你正运行在 Antigravity 自己的对话窗口里）：</li></ul>
+<p>&gt; 🛑 <strong>严禁在 Antigravity 内部终端/工具中执行 <code>Stop-Process -Name Antigravity</code> 或 <code>apply_patch.ps1 -AutoRestart</code>！</strong> &gt; Windows 下运行中的 <code>Antigravity.exe</code> 会锁定 <code>resources\app.asar</code>，且内部终端是 <code>Antigravity.exe</code> 的子进程，强行杀进程会导致你自己的宿主会话在写入补丁前直接中断。</p>
+<p>请按以下方式处理： 1. 先探测用户的 Antigravity 安装目录（<code>apply_patch.ps1 -Verify</code> 的第一行 <code>Antigravity 目录: ...</code> 已自动为你探测出真实路径，支持默认路径、Program Files、CLI <code>agy</code> 路径及注册表）。 2. 告诉用户：<strong>插件文件已安装到 <code>$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh</code></strong>，仅剩最后一步在客户端未锁定时写入 <code>app.asar</code>。请用户在<strong>外部 PowerShell</strong>（快捷键 <code>Win + X</code> → <code>终端</code> / <code>PowerShell</code>）中运行这一行命令即可自动关闭、打补丁并重启 Antigravity：</p>
+<pre><code>        powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -AutoRestart</code></pre>
+<p>（如果用户的 Antigravity 安装在非默认目录，建议帮他补上 <code>-AppDir &quot;&quot;</code> 参数。）</p>
+<h4>Step 3：验证与收尾</h4>
+<p>向用户提供插件管理页面链接 <code>[AGY 思考过程翻译 (COT-ZH)](customization://agy-cot-zh)</code>，并告知验证方法： 1. 重启 Antigravity 后，在任意对话中展开 <code>Thought</code> / <code>Thinking</code> 思考折叠块。 2. 内容区顶部出现 <strong><code>查看原文</code></strong> 与 <strong><code>⚙</code></strong> 按钮，且思考文本自动呈现为中文，即表示 100% 安装成功！</p>
+<p>---</p>
+<h3>👤 人类用户快速安装（外部 PowerShell 一条命令搞定）</h3>
+<p>在开始菜单或按 <code>Win + X</code> 打开 <strong>外部 Windows PowerShell / 终端</strong>，直接粘贴运行以下命令（会自动下载插件、安装到全局插件目录、关闭 Antigravity 写入补丁并自动重启）：</p>
+<pre><code>$tmp = Join-Path $env:TEMP &quot;agy-CoT-zh-install&quot;; if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }; New-Item -ItemType Directory -Path $tmp -Force | Out-Null; if (Get-Command git -ErrorAction SilentlyContinue) { git clone --depth 1 https://github.com/BluenOrange/agy-CoT-zh.git (Join-Path $tmp &quot;repo&quot;); $src = Join-Path $tmp &quot;repo&quot; } else { $zip = Join-Path $tmp &quot;agy-CoT-zh.zip&quot;; try { Invoke-WebRequest -Uri &quot;https://github.com/BluenOrange/agy-CoT-zh/releases/latest/download/agy-CoT-zh.zip&quot; -OutFile $zip -UseBasicParsing } catch { Invoke-WebRequest -Uri &quot;https://github.com/BluenOrange/agy-CoT-zh/archive/refs/heads/main.zip&quot; -OutFile $zip -UseBasicParsing }; Expand-Archive -Path $zip -DestinationPath (Join-Path $tmp &quot;unzipped&quot;) -Force; $src = Join-Path $tmp &quot;unzipped&quot; }; $installer = Get-ChildItem -Path $src -Filter &quot;install.ps1&quot; -Recurse -File | Select-Object -First 1; if (-not $installer) { throw &quot;未找到 install.ps1&quot; }; powershell -NoProfile -ExecutionPolicy Bypass -File $installer.FullName; powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -AutoRestart; Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+<p>&gt; 也可以前往 <a href="https://github.com/BluenOrange/agy-CoT-zh/releases" rel="noopener" target="_blank">GitHub Releases</a> 下载 <code>agy-CoT-zh.zip</code> 解压后，先运行 <code>install.ps1</code>，再在外部 PowerShell 运行 <code>apply_patch.ps1 -AutoRestart</code>。</p>
+<p>---</p>
+<h3>✨ 核心特性</h3>
+<p>1. <strong>展开即译 + 清爽单语言视图</strong></p>
+<ul><li>保持思考折叠栏默认收起，<strong>仅在展开（<code>aria-expanded=&quot;true&quot;</code>）时</strong>才触发翻译，节省请求开销。</li><li>默认通过 CSS 隐藏英文原段落（<code>[data-agy-cot-orig=&quot;ready&quot;]</code>）并展示同级译文块（<code>.agy-cot-zh-block</code>），<strong>绝不修改/覆写原 DOM</strong>，零白屏、零流式冲突。</li><li>内容区顶部注入紧凑胶囊按钮 <strong><code>查看原文</code></strong>，点击秒切英文并变为 <strong><code>查看译文</code></strong>。</li></ul>
+<p>2. <strong>两层解耦架构 + 双层会话缓存</strong></p>
+<ul><li><strong><code>CotTranslatorService</code>（翻译服务层）</strong>：内存 LRU（<code>Map</code>）+ <code>sessionStorage</code> 双层缓存（以引擎签名 + 文本 FNV-1a 哈希为 Key），并发队列限制（3 并发）+ 自动重试。折叠展开、原文译文切换均 0ms 复用缓存。</li><li><strong><code>CotDomController</code>（DOM 注入与调度层）</strong>：自动识别 <code>button[data-testid=&quot;thinking-collapsible-trigger&quot;]</code>，流式输出尾部段落 <code>700ms</code> 防抖，已完结段落即时翻译</li></ul>
+<p>3. <strong>代码与技术术语保护罩</strong></p>
+<ul><li>翻译前自动提取并替换 `<code> 节点、反引号行内代码、Windows/POSIX 文件路径、URL、CLI 参数及驼峰/下划线/点号标识符为 </code>[[T0]]<code> 占位符，译完无损还原为 </code>` 等安全 DOM 节点（防 XSS）。</li></ul>
+<p>4. <strong>主进程零 CORS 翻译引擎（开箱即用 + 可扩展）</strong></p>
+<ul><li><strong>默认免 Key 层</strong>：主进程 <code>electron.net.fetch</code> 自动继承系统代理，Google GTX 主路线 + Bing Translator 自动降级与路由冷却。</li><li><strong>高级自定义</strong>：点击按钮旁的 <code>⚙</code> 图标可随时切换 <strong>OpenAI 兼容接口</strong> 或 <strong>本地 Ollama 模型</strong>（如 <code>qwen2.5:7b</code>），支持一键测试连通与清理缓存；配置持久化保存在 <code>$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\config.json</code>。</li></ul>
+<p>5. <strong>多插件无损共存 &amp; 升级校验</strong></p>
+<ul><li><code>asar_patcher.js</code> 在重新打包 <code>app.asar</code> 前会校验偏移连续性与 SHA-256 块完整性，使用 <code>/* === BEGIN AGY_COT_ZH_MAIN === */</code> 与 <code>/* === BEGIN AGY_COT_ZH_PRELOAD === */</code> 区块标记，完整保留 <code>agy-meme</code>、<code>agy-conv-stats</code> 等其他客户端补丁。</li></ul>
+<p>6. <strong>更新后无感自动续命（v1.2.0 解锁瞬间自动补丁守护，默认启用）</strong></p>
+<ul><li>与 <code>agy-meme</code>、<code>agy-conv-stats</code> 共享极轻量原生 <code>guard.vbs</code> 守护（<code>wscript.exe</code> 无黑窗、~3MB 内存、<strong>不改任何 <code>.lnk</code> 快捷方式</strong>，开机随用户登录静默自启 <code>HKCU\...\Run\AGYAutoHealGuard</code>）。</li><li>平时每 5 秒仅 <code>stat</code> 比对一次 <code>app.asar</code> 大小与修改时间（零读写、不占文件锁）；彻底无视 NSIS 安装器重写快捷方式以及 DeskBox / 任务栏固定等任意启动方式——只要 AGY 更新过 <code>app.asar</code>，一旦你关闭 Antigravity 释放文件锁，0.3 秒内自动重打全部已注册补丁（不希望启用守护可传入 <code>-NoLauncher</code>）。</li></ul>
+<p>---</p>
+<h3>🔧 日常维护命令</h3>
+<h4>检查注入与共存状态</h4>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -Verify</code></pre>
+<h4>Antigravity 客户端升级后重新应用补丁（已启用自愈启动器时通常无需手动执行）</h4>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\.gemini\config\plugins\agy-cot-zh\apply_patch.ps1&quot; -AutoRestart</code></pre></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:agy-cot-zh</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Aagy-cot-zh" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Aagy-cot-zh&amp;body=Discussion+thread+for+**AGY+%E6%80%9D%E8%80%83%E8%BF%87%E7%A8%8B%E7%BF%BB%E8%AF%91+%28COT-ZH%29**+%28%60plugin%3Aagy-cot-zh%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>BluenOrange</dd>
+        <dt>Version</dt><dd>v1.2.1</dd>
+        <dt>Stars</dt><dd>★ 5</dd>
+        
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/BluenOrange/agy-CoT-zh" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agy-sshtool/">AGY SSH Tool</a>
+      <div class="powner">Yawanaika/agy-sshtool</div>
+    </div>
+  </div>
+  <p>Native SSH &amp; SFTP MCP server and interactive xterm.js console for Google Antigravity: persistent ssh2 pool, ProxyJump, visual SFTP browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">DevOps &amp; SSH</span></div>
+</li>
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agy-market/">AGY Market</a>
+      <div class="powner">Yawanaika/agy-market</div>
+    </div>
+  </div>
+  <p>Visual community plugin marketplace &amp; manager for Google Antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">Plugin Market</span></div>
+</li>
+<li class="pcard" data-search="agent-skills agent-skills addyosmani utility agent-skills antigravity claude-code codex cursor skills hooks production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship. production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship." data-cats="utility" data-caps="hooks" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agent-skills/">agent-skills</a>
+      <div class="powner">addyosmani/agent-skills</div>
+    </div>
+  </div>
+  <p>Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.</p>
+  <div class="tags"><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 123,894</span><span>v0.6.19</span><span class="pc">Utilities</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

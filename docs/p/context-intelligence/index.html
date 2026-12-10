@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Intelligence — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/context-intelligence/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/context-intelligence/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/context-intelligence/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/context-intelligence/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Context Intelligence — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/context-intelligence/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Context Intelligence","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.2","description":"Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.","url":"https://yawanaika.github.io/agy-market/p/context-intelligence/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/context-intelligence/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>Context Intelligence</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div>
+        <h1>Context Intelligence</h1>
+        <div class="powner">souhhcong/context-intelligence · v1.5.2</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#memory">Memory &amp; Context</a>
+      <span class="badge">ai-agents</span><span class="badge">ai-coding</span><span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">context-management</span><span class="badge">context-window</span><span class="badge">developer-tools</span><span class="badge">gemini-cli</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>context-intelligence</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the context-intelligence plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the context-intelligence plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: souhhcong/antigravity-context-intelligence</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: souhhcong/antigravity-context-intelligence">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-accent">Hooks</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>Skills: context-intelligence</li><li>Lifecycle Hooks (hooks.json)</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview.png" alt="Context Intelligence screenshot 1" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview-history.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview-history.png" alt="Context Intelligence screenshot 2" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview-cache.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/preview-cache.png" alt="Context Intelligence screenshot 3" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>Antigravity Context Intelligence</h2>
+<p><strong>Live context window telemetry, cache forensics, compaction economics, and opt-in agent guardrails for Google Antigravity — 0 extra LLM tokens for default telemetry.</strong></p>
+<p><a href="https://github.com/souhhcong/antigravity-context-intelligence/actions/workflows/test.yml/badge.svg" rel="noopener" target="_blank">![Tests</a>](https://github.com/souhhcong/antigravity-context-intelligence/actions/workflows/test.yml) <a href="https://vsmarketplacebadges.dev/version-short/souhhcong.antigravity-context-monitor.svg?label=VS%20Code%20Marketplace&amp;colorB=4c8bf5" rel="noopener" target="_blank">![VS Code Marketplace</a>](https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor) <a href="https://vsmarketplacebadges.dev/installs-short/souhhcong.antigravity-context-monitor.svg?colorB=22c55e" rel="noopener" target="_blank">![VS Code Installs</a>](https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor) <a href="https://img.shields.io/open-vsx/v/souhhcong/antigravity-context-monitor?label=Open%20VSX&amp;color=4c8bf5" rel="noopener" target="_blank">![Open VSX Version</a>](https://open-vsx.org/extension/souhhcong/antigravity-context-monitor) <a href="https://img.shields.io/open-vsx/dt/souhhcong/antigravity-context-monitor?color=22c55e" rel="noopener" target="_blank">![Open VSX Downloads</a>](https://open-vsx.org/extension/souhhcong/antigravity-context-monitor) <a href="https://img.shields.io/badge/runtime%20dependencies-zero-22c55e" rel="noopener" target="_blank">![Zero Runtime Dependencies</a>](#) <a href="https://img.shields.io/badge/LLM_overhead-0_tokens-4c8bf5" rel="noopener" target="_blank">![LLM Overhead</a>](docs/MANUAL.md#how-it-works) <a href="https://img.shields.io/badge/license-MIT-a1a1aa" rel="noopener" target="_blank">![License: MIT</a>](LICENSE)</p>
+<p>---</p>
+<h3>Highlights</h3>
+<ul><li><strong>Context &amp; Hogs</strong> — 10-category token breakdown, per-model turn history, and top 8 context hogs.</li><li><strong>Cache Forensics</strong> — Hit rate, learned TTL, empirical survival curve, and per-miss bust causes.</li><li><strong>Compaction Economics</strong> — Learned <code>Auto</code> compaction target, <code>Compact alert</code> thresholds, and post-compaction ROI.</li><li><strong>Cost, Quota &amp; Subagents</strong> — Session cost, cache/Orchestrator savings, and isolated subagent rollups.</li><li><strong>Opt-in Agent Guardrails</strong> — 6 off-by-default hooks &amp; self-inspection CLI under <strong>Settings → Beta</strong>.</li></ul>
+<h3>Install</h3>
+<p><strong>Antigravity plugin:</strong></p>
+<pre><code>agy plugin install https://github.com/souhhcong/antigravity-context-intelligence</code></pre>
+<p>Open <strong>Plugins → Context</strong> via <strong>Toggle Side Panels</strong> or <strong>Toggle Overview Panel</strong> in Antigravity (see [Updating](docs/MANUAL.md#updating) for auto-updates).</p>
+<p><strong>Antigravity CLI (<code>/statusline</code> + Interactive TUI):</strong> pair the 1–2 line <code>/statusline</code> radar inside <code>agy</code> with the 4-tab companion TUI in a split pane or tmux popup ([CLI guide](docs/MANUAL.md#cli-statusline--tui)):</p>
+<pre><code># Inside agy: register the compact statusline
+/statusline node ~/.gemini/config/plugins/context-intelligence/cli/statusline.mjs
+
+# Inside agy: launch the 4-tab TUI directly (0 LLM turns, auto-opens in tmux/Zellij/WezTerm/Kitty/iTerm2/Ghostty/Terminal)
+/context-intelligence:tui
+
+# Or launch manually in any split pane
+node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
+<p><strong>Antigravity IDE / VS Code:</strong> install <strong>Antigravity Context Intelligence</strong> from the <a href="https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor" rel="noopener" target="_blank">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/souhhcong/antigravity-context-monitor" rel="noopener" target="_blank">Open VSX</a> ([extension docs](vscode-extension/README.md)):</p>
+<pre><code>antigravity-ide --install-extension souhhcong.antigravity-context-monitor</code></pre>
+<h3>Manual</h3>
+<p>Deep-dive reference in [<code>docs/MANUAL.md</code>](docs/MANUAL.md):</p>
+<ul><li>[Telemetry, Tabs &amp; Ceilings](docs/MANUAL.md#telemetry--tabs)</li><li>[Cache Forensics &amp; Compaction](docs/MANUAL.md#cache--compaction)</li><li>[Cost, Pricing &amp; Subagents](docs/MANUAL.md#cost--subagents)</li><li>[Beta Guardrails &amp; Self-Inspection](docs/MANUAL.md#beta-features-opt-in)</li><li>[How It Works &amp; Updating](docs/MANUAL.md#how-it-works)</li><li>[FAQ &amp; Development](docs/MANUAL.md#faq)</li></ul>
+<h3>License</h3>
+<p>[MIT](LICENSE) © 2026 souhhcong</p></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:context-intelligence</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Acontext-intelligence" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Acontext-intelligence&amp;body=Discussion+thread+for+**Context+Intelligence**+%28%60plugin%3Acontext-intelligence%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>souhhcong</dd>
+        <dt>Version</dt><dd>v1.5.2</dd>
+        <dt>Stars</dt><dd>★ 48</dd>
+        
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/souhhcong/antigravity-context-intelligence" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">VI</div>
+    <div>
+      <a class="pname" href="../../p/visual-explainer/">visual-explainer</a>
+      <div class="powner">nicobailon/visual-explainer</div>
+    </div>
+  </div>
+  <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

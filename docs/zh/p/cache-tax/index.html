@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache Tax — Google Antigravity 插件 · AGY 插件市场</title>
+<meta name="description" content="Prevent cold prompt cache rewrites in Antigravity with pre-send guards, live single-line TTL &amp; 5h/weekly quota bars, and opt-in keepwarm pings.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/p/cache-tax/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/cache-tax/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/cache-tax/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/cache-tax/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cache Tax — Google Antigravity 插件 · AGY 插件市场">
+<meta property="og:description" content="Prevent cold prompt cache rewrites in Antigravity with pre-send guards, live single-line TTL &amp; 5h/weekly quota bars, and opt-in keepwarm pings.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/cache-tax/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cache Tax","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.0","description":"Prevent cold prompt cache rewrites in Antigravity with pre-send guards, live single-line TTL & 5h/weekly quota bars, and opt-in keepwarm pings.","url":"https://yawanaika.github.io/agy-market/zh/p/cache-tax/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/" class="active">浏览插件</a>
+      <a href="../../../zh/guides/">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../p/cache-tax/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../../zh/">AGY 插件市场</a> /
+  <a href="../../../zh/browse/">全部插件</a> /
+  <span>Cache Tax</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CA</div>
+      <div>
+        <h1>Cache Tax</h1>
+        <div class="powner">farhanlabib/cache-tax · v1.0.0</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Prevent cold prompt cache rewrites in Antigravity with pre-send guards, live single-line TTL &amp; 5h/weekly quota bars, and opt-in keepwarm pings.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../../zh/browse/#utility">工具集</a>
+      <span class="badge">agy</span><span class="badge">agy-plugin</span><span class="badge">antigravity</span><span class="badge">developer-tools</span><span class="badge">gemini</span><span class="badge">prompt-caching</span><span class="badge">statusline</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>安装此插件</h2>
+      <h3>1. 在 Antigravity 内通过 AGY Market 安装（推荐）</h3>
+      <p class="lead">打开侧边栏 <b>AGY Market</b>，搜索 <code>cache-tax</code>，查看装前静态能力披露后点击 <b>安装</b>。</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">或者直接在对话中让 Agent 帮你安装：</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>使用 agy-market 查看并安装 cache-tax 插件</code>
+        <button class="copy-btn" type="button" data-copy="使用 agy-market 查看并安装 cache-tax 插件">复制</button>
+      </div>
+
+      <h3>2. 或通过 npm / GitHub 安装</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: farhanlabib/agy-cache-tax</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: farhanlabib/agy-cache-tax">复制</button>
+      </div>
+
+      <div class="callout-warn">安装插件等同于在本机以当前用户权限运行第三方代码。AGY Market 默认禁用 npm 构建脚本（<code>--ignore-scripts</code>），并在安装前披露静态扫描出的高权限能力组合。</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>静态能力披露</h2>
+      <div class="tags"><span class="badge badge-ok">未检测到高权限能力</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>内置组件</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>Skills: cache-tax</li>
+      </ul>
+    </div>
+
+    
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><p>Keep Google Antigravity's prompt cache warm, block accidental cold rewrites before they fire, and watch your cache TTL + 5h &amp;amp; weekly quota live in one clean status line.</p>
+<p>---</p>
+<h3>Live Status Line Preview</h3>
+<p>Automatically wired below AGY CLI's default status bar (<code>stack_with_default: true</code>) the moment you install the plugin — <strong>always visible when AGY opens, zero manual setup required</strong>:</p>
+<pre><code># Fresh AGY launch (before turn 1)
+⚡ cache ready │ 5h ██████░░ 74% (2h54m) │ wk █████░░░ 63% (4d 21h)
+
+# Active warm session (TTL countdown bar · context · cold rewrite cost · live 5h &amp; weekly bars)
+🔥 warm 48m ██████ · 210k · ~$1.05 │ 5h ██████░░ 74% (2h54m) │ wk █████░░░ 63% (4d 21h)
+
+# Expiring soon (&lt;= 10m remaining)
+⏳ 7m █░░░░░ · 210k · ~$1.05 │ 5h ██████░░ 74% (2h54m) │ wk █████░░░ 63% (4d 21h)
+
+# Cold cache (expired)
+🧊 cold 14m ago · 210k · rewrite ~$1.05 │ 5h ██████░░ 74% (2h54m) │ wk █████░░░ 63% (4d 21h)
+
+# With Keepwarm armed (/keepwarm 90m)
+🔥 warm 48m ██████ · 210k · ~$1.05 │ 🟢 kw 1h25m · ping 38m │ 5h ██████░░ 74% (2h54m) │ wk █████░░░ 63% (4d 21h)</code></pre>
+<p>Quota bars automatically shift color as headroom drops: <strong>green</strong> (<code>&gt; 35%</code>), <strong>yellow</strong> (<code>16%–35%</code>), and <strong>red</strong> (<code>&lt;= 15%</code>). Respects <code>NO_COLOR</code> and adapts automatically to <code>terminal_width</code>.</p>
+<p>---</p>
+<h3>Why Cache Tax for AGY?</h3>
+<p>In long Antigravity sessions (<code>150k–300k+</code> tokens), prompt caching makes warm turns fast and cheap — <code>99%–100%</code> of your conversation prefix is served as <code>cache_read_tokens</code>.</p>
+<p>Step away for a break past the prompt cache TTL (~1 hour) and send even a two-word message like <code>&quot;any updates?&quot;</code>: your entire <code>200k+</code> token history misses the cache (<code>cache_read_tokens: 0</code>) and gets rewritten from scratch, burning 10x–40x more cost/quota than a warm turn.</p>
+<p><strong>Cache Tax for AGY</strong> solves this natively on Antigravity's plugin platform:</p>
+<p>1. <strong>Shows live cache warmth &amp; quota</strong> on every turn and on launch. 2. <strong>Intercepts cold sends before the model is called</strong> via AGY's <code>PreInvocation</code> hook so you can <code>/compact</code> or start fresh instead of paying the cache tax blindly. 3. <strong>Optionally keeps your session warm during breaks</strong> via a background keepwarm daemon (<code>/keepwarm 90m</code>).</p>
+<p>---</p>
+<h3>Install</h3>
+<h4>One-command install from GitHub (Recommended)</h4>
+<pre><code>agy plugin install https://github.com/farhanlabib/agy-cache-tax</code></pre>
+<p>Restart <code>agy</code> (or open a new session). The plugin's <code>SessionStart</code> hook automatically configures <code>statusLine</code> (<code>stack_with_default: true</code>) in <code>~/.gemini/antigravity-cli/settings.json</code> without overwriting any third-party custom status line you already use.</p>
+<h4>Install from a local clone</h4>
+<pre><code>git clone https://github.com/farhanlabib/agy-cache-tax.git
+cd agy-cache-tax
+npm install &amp;&amp; npm run build
+agy plugin validate --strict .
+agy plugin install .</code></pre>
+<p>&gt; <strong>Note:</strong> Pre-compiled ESM scripts live in <code>scripts/</code>, so installing directly from GitHub via <code>agy plugin install https://github.com/farhanlabib/agy-cache-tax</code> works immediately with Node 20+ and <strong>zero <code>npm install</code> required</strong>.</p>
+<p>---</p>
+<h3>Features</h3>
+<h4>1. Pre-Send Cold Guard (<code>PreInvocation</code> Hook)</h4>
+<p>Runs strictly on the start of a user turn (<code>invocationNum === 0</code>) — never interferes with mid-turn tool calls or internal keepwarm pings.</p>
+<ul><li><strong>Refuse once (default):</strong> When the cache is cold and context is <code>&gt;= 50k</code> tokens, blocks the first send with a breakdown of how long ago the cache expired, tokens to be rewritten, estimated cost vs warm read, and remaining AGY quota. Resend your message to proceed anyway, or run <code>/compact</code>.</li><li><strong>Quota-aware limits (<code>/cache-tax guard limits</code>):</strong> Uses AGY's native <code>gemini-weekly</code>, <code>gemini-5h</code>, <code>3p-weekly</code>, and <code>3p-5h</code> quota windows. Only blocks when an active quota window has <code>&lt;= 15%</code> remaining (configurable) or the estimated rewrite hits your dollar ceiling (<code>$20</code> default).</li><li><strong>Dollar floor (<code>/cache-tax guard refuse 5</code>):</strong> Blocks only when estimated rewrite cost reaches <code>$5+</code>; logs a warning below that.</li><li><strong>Warn only (<code>/cache-tax guard warn</code>):</strong> Injects a cost notice without blocking.</li><li><strong>Zero-token cold slash bypass:</strong> Running <code>/cache-tax</code> or <code>/keepwarm</code> on an already-cold session is answered locally by the hook in 0 tokens so checking status never triggers a cold rewrite.</li></ul>
+<h4>2. Live Single-Line Status Bar (<code>stack_with_default: true</code>)</h4>
+<ul><li>Stacks cleanly below AGY CLI's built-in status line.</li><li>Always visible immediately when AGY starts (<code>⚡ cache ready</code>).</li><li>Displays live TTL countdown bar, context tokens, estimated cold rewrite cost, optional keepwarm badge, and <strong>5h &amp; weekly quota progress bars with reset timers</strong>.</li><li>Passively caches live quota snapshots from AGY's status line payload to <code>~/.gemini/cache-tax/quota.json</code> so hooks read quota with <strong>0ms latency</strong>.</li><li>Falls back cleanly from <code>transcript_path</code> -&gt; <code>conversation_id</code> lookup -&gt; live <code>context_window.current_usage</code>.</li></ul>
+<h4>3. Opt-in Keepwarm Daemon (<code>/keepwarm</code>)</h4>
+<ul><li><strong>Off by default (<code>autoWarm: off</code>)</strong> so no unsolicited turns or tokens are ever spent unless you arm it.</li><li>Run <code>/keepwarm 90m</code> (or <code>/keepwarm 6h</code>, <code>/keepwarm always 24h</code>) before stepping away.</li><li>Spawns a lightweight detached Node daemon (<code>scripts/daemon.js</code>) that wakes up before the cache expires (default every <code>50m</code>) and sends a minimal <code>&quot;Reply with the single word: warm&quot;</code> ping via <code>agy --conversation  --output-format json -p</code>.</li><li><strong>Safety rails:</strong></li><li>Verifies real <code>cache_read_tokens</code> after every ping; stops automatically if the cache already went cold.</li><li>Enforces the <code>pingFloor</code> idle spending budget (default <code>2</code>: stops before cumulative break pings reach half of a cold rewrite).</li><li>Backs off (<code>1m -&gt; 2m -&gt; 4m</code>, up to 3 retries) on transient <code>429</code>/<code>5xx</code> API errors, and never retries inside the final minute before expiry.</li><li>*AGY note:* Unlike Claude Code's private in-process <code>$.model.fork()</code>, AGY does not expose a hidden fork API, so each keepwarm ping appends a tiny <code>&quot;warm&quot;</code> turn to the conversation transcript.</li></ul>
+<h4>4. Compaction-Aware Transcript Scanner</h4>
+<p>Parses AGY's <code>transcript.jsonl</code> (<code>PLANNER_RESPONSE</code> + <code>SYSTEM: CHECKPOINT</code>) directly:</p>
+<ul><li>Tracks total cached reads, uncached/written tokens, and real cold rewrites across the session.</li><li>Detects <code>SYSTEM: CHECKPOINT</code> compaction boundaries so compaction summaries never falsely count as cold rewrites.</li></ul>
+<p>---</p>
+<h3>Commands</h3>
+<p>Invoke directly inside AGY chat via <code>/cache-tax</code> and <code>/keepwarm</code> (or <code>/cache-tax:cache-tax</code>, <code>/cache-tax:keepwarm</code>), or from any terminal via the bundled CLI:</p>
+<p>| Command | Description | | --- | --- | | <code>/cache-tax</code> | Full status card: cache warmth, rewrite vs warm cost, break-even pings, AGY quota, guard mode, keepwarm status, and session cold-write tally | | <code>/cache-tax guard warn</code> | Warn on cold sends without blocking | | <code>/cache-tax guard refuse [usd]</code> | Refuse once on cold sends <code>&gt;= 50k</code> tokens (optional dollar floor, e.g. <code>refuse 5</code>) | | <code>/cache-tax guard limits [pct%] [$usd]</code> | Block only when AGY 5h/weekly quota <code>= $usd</code> (default <code>15% $20</code>) | | <code>/cache-tax guard default</code> | Restore default refuse-once guard | | <code>/cache-tax guard test</code> | Force one simulated cold-send refusal on your next prompt (no charge) | | <code>/keepwarm</code> | Arm 6h keepwarm window (pings every 50m while idle) | | <code>/keepwarm 90m</code> | Arm a custom window (<code>1m</code> to <code>168h</code>, e.g. <code>2h30m</code>, <code>6h</code>) | | <code>/keepwarm 6h every 10m</code> | Arm with a custom ping interval (<code>1m</code> to <code>59m</code>) | | <code>/keepwarm always [24h]</code> | Auto-renew a rolling keepwarm window across turns (<code>1h</code> to <code>168h</code>) | | <code>/keepwarm status</code> | Show active keepwarm window, daemon PID, next ping, and last receipt | | <code>/keepwarm off</code> | Stop keepwarm daemon and disable <code>always</code> mode |</p>
+<h4>Standalone CLI &amp; Configuration</h4>
+<pre><code>CLI=&quot;$HOME/.gemini/config/plugins/cache-tax/scripts/cli.js&quot;
+
+node &quot;$CLI&quot; status                        # Inspect active session (0 tokens)
+node &quot;$CLI&quot; config show                   # Show all global settings
+node &quot;$CLI&quot; config auto-warm on|off       # Toggle 3h auto-warm after a paid cold write
+node &quot;$CLI&quot; config auto-statusline on|off # Toggle automatic AGY CLI statusLine setup
+node &quot;$CLI&quot; config ping-floor 2           # Set idle ping budget divisor (0 disables)
+node &quot;$CLI&quot; config big-tokens 50000       # Minimum context tokens before guard triggers
+node &quot;$CLI&quot; config ttl 60m                # Default prompt cache TTL
+node &quot;$CLI&quot; install-statusline            # Re-install AGY CLI statusLine manually
+node &quot;$CLI&quot; install-statusline --uninstall # Remove statusLine &amp; disable auto-install</code></pre>
+<p>---</p>
+<h3>Pricing &amp; Overrides</h3>
+<p>API-equivalent list prices and default TTLs live in [<code>prices.json</code>](prices.json), covering:</p>
+<ul><li><strong>Gemini 4 family</strong> (<code>gemini-4-neon</code>, <code>gemini-4-carbon</code>, <code>gemini-4-hydrogen</code>, <code>gemini-pro-orchestrator</code>) with <code> 200k</code> context tiers</li></ul></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>讨论与反馈</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">与 AGY Market 插件内共享同一条 GitHub Discussions 主题（<code>plugin:cache-tax</code>）。仅在你点击加载或跳转后才会连接 giscus.app 与 GitHub。</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Acache-tax" rel="noopener" target="_blank">在 GitHub Discussions 查看</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Acache-tax&amp;body=Discussion+thread+for+**Cache+Tax**+%28%60plugin%3Acache-tax%60%29.%0A" rel="noopener" target="_blank">发起讨论 / 留言</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>插件信息</h2>
+      <dl class="kv-list">
+        <dt>作者</dt><dd>farhanlabib</dd>
+        <dt>版本</dt><dd>v1.0.0</dd>
+        <dt>Star 数</dt><dd>★ 5</dd>
+        
+        <dt>收录日期</dt><dd>2026-12-10</dd>
+        <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">相关链接</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/farhanlabib/agy-cache-tax" rel="noopener">GitHub 仓库 ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>同分类更多插件</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-sshtool/">AGY SSH Tool</a>
+      <div class="powner">Yawanaika/agy-sshtool</div>
+    </div>
+  </div>
+  <p>原生 SSH &amp; SFTP MCP 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、ProxyJump 跳板机、可视化 SFTP 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">含高权限</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">运维与终端</span></div>
+</li>
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-market/">AGY Market</a>
+      <div class="powner">Yawanaika/agy-market</div>
+    </div>
+  </div>
+  <p>Google Antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">插件管理</span></div>
+</li>
+<li class="pcard" data-search="agent-skills agent-skills addyosmani utility agent-skills antigravity claude-code codex cursor skills hooks production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship. production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship." data-cats="utility" data-caps="hooks" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agent-skills/">agent-skills</a>
+      <div class="powner">addyosmani/agent-skills</div>
+    </div>
+  </div>
+  <p>Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.</p>
+  <div class="tags"><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 123,894</span><span>v0.6.19</span><span class="pc">工具集</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

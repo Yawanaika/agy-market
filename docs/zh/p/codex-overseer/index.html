@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 监工 — Google Antigravity 插件 · AGY 插件市场</title>
+<meta name="description" content="Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/p/codex-overseer/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/codex-overseer/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/codex-overseer/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/codex-overseer/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Codex 监工 — Google Antigravity 插件 · AGY 插件市场">
+<meta property="og:description" content="Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/codex-overseer/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codex 监工","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.5","description":"Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.","url":"https://yawanaika.github.io/agy-market/zh/p/codex-overseer/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/" class="active">浏览插件</a>
+      <a href="../../../zh/guides/">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../p/codex-overseer/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../../zh/">AGY 插件市场</a> /
+  <a href="../../../zh/browse/">全部插件</a> /
+  <span>Codex 监工</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div>
+        <h1>Codex 监工</h1>
+        <div class="powner">kingrichsound/codex-overseer · v1.5.5</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../../zh/browse/#memory">记忆与上下文</a>
+      <span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">codex</span><span class="badge">developer-tools</span><span class="badge">mcp</span><span class="badge">mcp-apps</span><span class="badge">multi-agent</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>安装此插件</h2>
+      <h3>1. 在 Antigravity 内通过 AGY Market 安装（推荐）</h3>
+      <p class="lead">打开侧边栏 <b>AGY Market</b>，搜索 <code>codex-overseer</code>，查看装前静态能力披露后点击 <b>安装</b>。</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">或者直接在对话中让 Agent 帮你安装：</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>使用 agy-market 查看并安装 codex-overseer 插件</code>
+        <button class="copy-btn" type="button" data-copy="使用 agy-market 查看并安装 codex-overseer 插件">复制</button>
+      </div>
+
+      <h3>2. 或通过 npm / GitHub 安装</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: kingrichsound/agy-whip-codex</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: kingrichsound/agy-whip-codex">复制</button>
+      </div>
+
+      <div class="callout-warn">安装插件等同于在本机以当前用户权限运行第三方代码。AGY Market 默认禁用 npm 构建脚本（<code>--ignore-scripts</code>），并在安装前披露静态扫描出的高权限能力组合。</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>静态能力披露</h2>
+      <div class="tags"><span class="badge badge-accent">MCP 服务</span><span class="badge badge-accent">MCP App 面板</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>内置组件</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>MCP App Interactive UI (SEP-1865)</li><li>MCP Servers: overseer</li><li>Skills: codex-overseer</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>界面截图</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/kingrichsound/agy-whip-codex/main/assets/preview-board.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/kingrichsound/agy-whip-codex/main/assets/preview-board.png" alt="Codex 监工 screenshot 1" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>agy-whip-codex（Codex 监工）</h2>
+<p><strong>让发散的 Gemini 给严谨的 Codex 写任务书、抽鞭子验收。</strong> 面向 <strong>Google Antigravity + OpenAI Codex</strong> 的轻量原生插件。</p>
+<p><strong>简体中文</strong> · [English](./README.en.md)</p>
+<p><a href="https://img.shields.io/github/v/release/kingrichsound/agy-whip-codex?style=flat-square&amp;color=1d4ed8" rel="noopener" target="_blank">![Release</a>](https://github.com/kingrichsound/agy-whip-codex/releases/latest) <a href="https://img.shields.io/badge/Node.js-%E2%89%A5%2020-339933?style=flat-square" rel="noopener" target="_blank">![Node.js</a>](https://nodejs.org/) <a href="https://img.shields.io/badge/Protocol-Official%20codex%20app--server-047857?style=flat-square" rel="noopener" target="_blank">![Protocol</a>](https://openai.com/codex/) <a href="https://img.shields.io/badge/License-MIT-047857?style=flat-square" rel="noopener" target="_blank">![License: MIT</a>](./LICENSE)</p>
+<p>&gt; [!NOTE] &gt; <strong>100% AI 生成</strong>：本仓库全部代码、样式、测试与文档均由 Antigravity（Gemini）与 Codex（GPT）在真实对话中协作生成，不含手工编写代码。定位为个人开源小工具，MIT 协议自取魔改。</p>
+<ul><li><strong>纯官方协议直连</strong>：仅调用本机官方 <code>codex app-server --stdio</code>，<strong>不抓包、不碰 Cookie/OAuth、无第三方反代</strong>；任务与黑板仅存本机 <code>${PLUGIN_DATA}</code>。</li><li><strong>零日常打扰</strong>：不挂常驻 <code>AGENTS.md</code> 或 <code>hooks.json</code>，不提 Codex 时完全隐身；唯一可选外网请求为 6h 缓存的 GitHub 版本检查（设 <code>CODEX_OVERSEER_DISABLE_UPDATE_CHECK=1</code> 可关）。</li></ul>
+<p>---</p>
+<h3>界面预览</h3>
+<p>浅色模式 · 任务监控与彩色 Git Diff 深色模式 · 多轮 Markdown 验收回复</p>
+<p>会话级「协作黑板」· 置顶契约与多 Agent 异步留言</p>
+<p>---</p>
+<h3>核心特性</h3>
+<ul><li><strong>抗热重载独立 Runner</strong>：每轮任务由 Double-Fork 独立进程执行，触发宿主重载不误杀在途任务，平时 0 常驻守护进程。</li><li><strong>剩余额度 &amp; 静默更新</strong>：顶栏下方微条原生读取 5h / 周剩余额度（API Key 自动静默降级）；按严格 SemVer 静默检查 GitHub 新版。</li><li><strong>速度档位动态适配</strong>：支持按所选模型自动拉取可用 <code>service_tier</code>（跟随配置 / 标准 / <code>Fast</code> / <code>Ultrafast</code>），侧边栏可设默认值，单次派活与抽鞭子也可临时覆写。</li><li><strong>工作区指示器 &amp; 彩色 Diff</strong>：卡片并排展示沙箱权限与工作区/Worktree 状态，详情一键复制路径；Diff 文件胶囊点击直开 Antigravity。</li><li><strong>多轮 Markdown &amp; 一键抽鞭子</strong>：共享 <code>原文 / MD</code> 切换（<code>marked</code> + <code>DOMPurify</code>），保留最近 20 轮回复与派活指令，可顺着原线程打回返工。</li><li><strong>并行 Worktree &amp; 协作黑板</strong>：支持多角色 detached Git worktree 并行施工、会话隔离黑板置顶契约与 <code>fs.watch</code> 事件唤醒。</li><li><strong>单向「龙语」彩蛋（L0–L3）</strong>：底部可选开关，默认 <code>L0</code> 关闭；开启后仅作用于发给 Codex 的指令与黑板，不污染聊天与代码。</li></ul>
+<p>---</p>
+<h3>快速安装</h3>
+<p><strong>前置要求</strong>：Google Antigravity · Node.js ≥ 20 · 已登录的官方 Codex CLI / Desktop（可用 <code>CODEX_BINARY_PATH</code> 指定）· Git</p>
+<h4>方式一：直接让 Gemini（Antigravity）帮你装（推荐）</h4>
+<p>直接在 Antigravity 对话框发一句即可：</p>
+<p>&gt; 「帮我安装一下这个 Antigravity 插件：https://github.com/kingrichsound/agy-whip-codex （优先下载最新 Release 解压到 <code>~/.gemini/config/plugins/agy-whip-codex</code>，拉不到就 git clone 后 <code>npm ci &amp;&amp; npm run build:ui</code>）」</p>
+<h4>方式二：下载 Release 开箱即用包（免构建）</h4>
+<p>前往 <a href="https://github.com/kingrichsound/agy-whip-codex/releases/latest" rel="noopener" target="_blank">GitHub Releases</a> 下载压缩包，直接解压到 <code>~/.gemini/config/plugins/</code>（解压后为 <code>.../plugins/agy-whip-codex/plugin.json</code>）：</p>
+<ul><li><strong>Windows</strong>：下载 <code>agy-whip-codex-v*.zip</code>，解压到 <code>%USERPROFILE%\.gemini\config\plugins\</code></li><li><strong>macOS / Linux</strong>：</li></ul>
+<pre><code>  mkdir -p &quot;$HOME/.gemini/config/plugins&quot; &amp;&amp; tar -xzf agy-whip-codex-v*.tar.gz -C &quot;$HOME/.gemini/config/plugins&quot;</code></pre>
+<h4>方式三：Git 源码构建</h4>
+<pre><code># Windows (PowerShell)
+$p = Join-Path $HOME '.gemini\config\plugins\agy-whip-codex'
+git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot;; Set-Location &quot;$p&quot;; npm.cmd ci --no-audit --no-fund; npm.cmd run build:ui</code></pre>
+<pre><code># macOS / Linux
+p=&quot;$HOME/.gemini/config/plugins/agy-whip-codex&quot;
+git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &amp;&amp; cd &quot;$p&quot; &amp;&amp; npm ci --no-audit --no-fund &amp;&amp; npm run build:ui</code></pre>
+<p>无需重启，在 <strong>Customizations</strong> 开启或在右侧辅助栏点击 <strong><code>+</code> → Codex 监工</strong> 即可使用。</p>
+<p>---</p>
+<h3>常用口令</h3>
+<p>平时正常聊天零打扰，需要 Codex 时直接自然语言点名（或 <code>/codex-overseer</code>）：</p>
+<ul><li>「让 codex 实现 xxx，完成后你审一下 git diff 并跑测试验收」</li><li>「让 codex 只读 review 一下刚才的改动，找潜在 bug 和并发边界」</li><li>「用 <code>xhigh</code> 强度（或 <code>ultrafast</code> 档位）让 codex 排查这个问题」</li><li>「开 worktree 并行派两个 codex 做前后端，先在黑板置顶接口契约」</li></ul>
+<p>&gt; <strong>小提示</strong>：手动点 <code>+</code> 重开侧边栏时 Antigravity 不会自动透传会话 ID，通过顶部会话下拉框点选或派发一次任务即可自动绑定。</p>
+<p>---</p>
+<p>展开查看项目结构</p>
+<pre><code>./
+├── plugin.json / mcp_config.json / package.json / THIRD_PARTY_NOTICES.md
+├── assets/                   # 图标、吉祥物与界面预览图
+├── src/
+│   ├── server.mjs            # 热重载安全 MCP Proxy 与侧边栏接口
+│   ├── job-store.mjs         # 原子锁、任务/设置/模型/额度持久化
+│   ├── codex-runtime.mjs     # 官方 codex app-server 客户端、AppX 探测与 Worktree
+│   ├── rate-limits.mjs       # 剩余额度归一化与隐私过滤
+│   ├── workspace.mjs         # 跨平台工作区五态与路径缩写
+│   ├── update-check.mjs      # SemVer 2.0.0 与 GitHub Releases 静默检查
+│   ├── board-store.mjs       # 会话级并发安全黑板
+│   ├── dragon-speak.mjs      # 单向龙语（L0–L3）裁剪与去重
+│   └── ui/                   # index.html / app.ts / diff.ts / markdown.ts / html.ts
+├── scripts/                  # job-runner.mjs / build-ui.mjs / board-mcp.mjs / wait-job.mjs
+└── skills/codex-overseer/    # 按需加载的 SKILL.md 与龙语参考语料</code></pre>
+<h3>致谢与 License</h3>
+<ul><li>龙语规则与语料改编自 <a href="https://github.com/2909603024qwj-spec/gpt-dragon-speak" rel="noopener" target="_blank">gpt-dragon-speak</a>（MIT）；UI 构建期使用 <a href="https://github.com/markedjs/marked" rel="noopener" target="_blank">marked</a> 与 <a href="https://github.com/cure53/DOMPurify" rel="noopener" target="_blank">DOMPurify</a>（详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。</li><li>基于 [MIT License](./LICENSE) 开源。</li></ul></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>讨论与反馈</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">与 AGY Market 插件内共享同一条 GitHub Discussions 主题（<code>plugin:codex-overseer</code>）。仅在你点击加载或跳转后才会连接 giscus.app 与 GitHub。</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Acodex-overseer" rel="noopener" target="_blank">在 GitHub Discussions 查看</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Acodex-overseer&amp;body=Discussion+thread+for+**Codex+%E7%9B%91%E5%B7%A5**+%28%60plugin%3Acodex-overseer%60%29.%0A" rel="noopener" target="_blank">发起讨论 / 留言</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>插件信息</h2>
+      <dl class="kv-list">
+        <dt>作者</dt><dd>kingrichsound</dd>
+        <dt>版本</dt><dd>v1.5.5</dd>
+        <dt>Star 数</dt><dd>★ 60</dd>
+        
+        <dt>收录日期</dt><dd>2026-12-10</dd>
+        <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">相关链接</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/kingrichsound/agy-whip-codex" rel="noopener">GitHub 仓库 ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>同分类更多插件</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../../zh/p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
+</li>
+<li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">VI</div>
+    <div>
+      <a class="pname" href="../../../zh/p/visual-explainer/">visual-explainer</a>
+      <div class="powner">nicobailon/visual-explainer</div>
+    </div>
+  </div>
+  <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">记忆与上下文</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

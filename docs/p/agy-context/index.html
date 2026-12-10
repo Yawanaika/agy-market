@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGY Context — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Real-time session context monitor, full interaction trace inspector, and project/global token analytics docked in Antigravity's right auxiliary pane.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/agy-context/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/agy-context/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/agy-context/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/agy-context/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGY Context — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Real-time session context monitor, full interaction trace inspector, and project/global token analytics docked in Antigravity's right auxiliary pane.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-context/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AGY Context","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.6","description":"Real-time session context monitor, full interaction trace inspector, and project/global token analytics docked in Antigravity's right auxiliary pane.","url":"https://yawanaika.github.io/agy-market/p/agy-context/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/agy-context/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>AGY Context</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">AG</div>
+      <div>
+        <h1>AGY Context</h1>
+        <div class="powner">keleus/agy-context · v1.0.6</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Real-time session context monitor, full interaction trace inspector, and project/global token analytics docked in Antigravity's right auxiliary pane.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#memory">Memory &amp; Context</a>
+      <span class="badge">agy</span><span class="badge">agy-plugin</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>agy-context</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the agy-context plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the agy-context plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: keleus/agy-context</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: keleus/agy-context">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-ok">No elevated capabilities detected</span></div>
+      
+    </div>
+
+    
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/context-window.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/context-window.png" alt="AGY Context screenshot 1" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/session-telemetry.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/session-telemetry.png" alt="AGY Context screenshot 2" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/project-insights.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/project-insights.png" alt="AGY Context screenshot 3" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/trace-inspector.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/trace-inspector.png" alt="AGY Context screenshot 4" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/settings-dark.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/keleus/agy-context/main/docs/screenshots/settings-dark.png" alt="AGY Context screenshot 5" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><p>AGY Context Real-time session context monitor, full interaction trace inspector, and project/global token analytics docked in Antigravity's right auxiliary pane. Features · Installation · Usage · Architecture</p>
+<p>---</p>
+<h3>Features &amp; Screenshots</h3>
+<h4>1. Session Context Window &amp; Telemetry (<code>Session</code>)</h4>
+<p>Monitor real-time context occupancy, per-file code reads, tool/MCP overhead, and full-session performance without slowing down Antigravity.</p>
+<p>| Context Window &amp; Breakdown | Telemetry, Breakdowns &amp; Context Trend | | :---: | :---: | |  |  |</p>
+<ul><li><strong>Adaptive Context Occupancy &amp; Ring Gauge</strong>: Reads each model's true context ceiling directly from Antigravity's DB, displays circular occupancy warnings (<code>≥80%</code> amber, <code>≥90%</code> red), full-window horizontal composition bar with free space, cache hit rate, compaction counter, and real-time latest-call speed in the top bar.</li><li><strong>Current-Window Context Breakdown</strong>: Mutually exclusive breakdown across <code>Project code</code> (project <code>read_file</code> / <code>view_file</code> reads merged per file with <code>×N</code> counts), <code>Tool results</code> (grouped by MCP server/tool, shell commands, and built-in tools), <code>Skills</code>, <code>System prompt</code>, <code>System tools</code>, <code>User messages</code>, <code>Injected context</code>, and per-model output (<code>Thinking</code> &amp; <code>Text output</code>).</li><li><strong>Real Measured Telemetry</strong>: 4-metric KPI strip (<code>Total Tokens</code>, <code>Cache Read</code>, <code>Output</code>, <code>Active Time</code> with <code>avg</code> &amp; <code>max</code> <code>tok/s</code>), <strong>Models</strong>, cumulative <strong>Token Breakdown</strong>, <strong>Time Breakdown</strong> (real nanosecond TTFT, Thinking, Output gen, and active Tool execution excluding approval waits), <strong>Context Trend</strong> (smooth Bezier curve segmented at every compaction drop), <strong>Tool Execution</strong>, and <strong>Recent Trace</strong>.</li></ul>
+<p>---</p>
+<h4>2. Project &amp; Global Insights (<code>Project | Global</code>)</h4>
+<ul><li><strong>Flexible Time Ranges &amp; Adaptive Charts</strong>: Pick any custom <code>Start → End</code> date range or use quick presets (<code>Today</code>, <code>7d</code>, <code>30d</code>, <code>All</code>) with adaptive <code>hour</code> / <code>day</code> / <code>week</code> / <code>month</code> / <code>year</code> usage bars (<code>Cached</code> vs. <code>New In + Out</code>).</li><li><strong>Multi-Dimensional Breakdowns &amp; Rankings</strong>: Inspect workspace-scoped or cross-workspace <strong>Token &amp; Time Breakdown</strong>, <strong>Models</strong>, <strong>Tool Execution</strong>, ranked <strong>Skills / Tools / Commands</strong> (with <code>MCP</code> &amp; <code>CMD</code> badges, sortable by <code>Count</code>, <code>Time</code>, or <code>Context</code>), and searchable session cards with one-click jump.</li></ul>
+<p>---</p>
+<h4>3. Live Interaction Trace (<code>Trace</code> Side Pane)</h4>
+<ul><li><strong>3-Track Duration-Proportional Timeline Strip</strong>: Fixed left lanes (<code>Input</code> / <code>Model</code> / <code>Tool</code>) where model &amp; tool pills scale by real duration (<code>5s = 10px</code>), two-tone model pills separate Thinking from Output/Tool Call, dashed vertical dividers mark <strong>Context Compaction</strong>, and independent horizontal lazy loading keeps long sessions smooth.</li><li><strong>Exclusive Filters, Revert Detection &amp; Detail Drawer</strong>: Filter independently by <code>Input</code>, <code>Injected</code>, <code>Skill</code>, <code>MCP</code>, <code>Model</code>, <code>Tool</code>, <code>Compaction</code>, and <code>Error</code>, search across args/results, automatically flag superseded <strong>Reverted</strong> branches, and inspect formatted Markdown previews, tool payloads, host errors, and raw JSON inline.</li></ul>
+<p>---</p>
+<h4>4. Customization, Theme Sync &amp; One-Click Self-Update</h4>
+<ul><li><strong>Bilingual UI &amp; Native Theme Sync</strong>: Instant English / Simplified Chinese (<code>EN / 简</code>) toggle and automatic synchronization with Antigravity's Light &amp; Dark themes.</li><li><strong>Context Modules &amp; Order Editor</strong>: Show/hide and drag-or-move cards independently for <strong>Session</strong> and <strong>Project &amp; Global</strong>, with responsive 2-column layout on wide panes and atomic persistence in <code>$PLUGIN_DATA/settings.json</code>.</li><li><strong>In-Place Self-Update</strong>: Checks GitHub Releases directly from the side pane and upgrades + reloads cleanly with zero stale files.</li></ul>
+<p>---</p>
+<h3>Installation</h3>
+<h4>Option 1: One-Line CLI Install (Latest GitHub Release — Recommended)</h4>
+<p>Install or upgrade directly to the latest CI-packaged release (with automatic SHA-256 verification):</p>
+<pre><code>curl -fsSL https://github.com/keleus/agy-context/releases/latest/download/install.sh | bash</code></pre>
+<p>Install a specific version:</p>
+<pre><code>curl -fsSL https://github.com/keleus/agy-context/releases/latest/download/install.sh | bash -s -- --version v1.0.4</code></pre>
+<p>Uninstall via CLI:</p>
+<pre><code>curl -fsSL https://github.com/keleus/agy-context/releases/latest/download/install.sh | bash -s -- --uninstall</code></pre>
+<h4>Option 2: Antigravity CLI</h4>
+<pre><code>agy plugin install https://github.com/keleus/agy-context</code></pre>
+<h4>Option 3: From Local Repository (Development)</h4>
+<pre><code>git clone https://github.com/keleus/agy-context.git
+cd agy-context
+./install.sh --link   # symlink into ~/.gemini/config/plugins/agy-context
+# or
+./install.sh --copy   # copy runtime files into ~/.gemini/config/plugins/agy-context</code></pre>
+<p>To uninstall locally:</p>
+<pre><code>./install.sh --uninstall</code></pre>
+<p>---</p>
+<h3>Usage</h3>
+<p>1. Confirm <strong>AGY Context</strong> is enabled under <strong>Skills &amp; Customizations → Plugins</strong> in Antigravity (after an in-place CLI upgrade, toggle it off and on once to restart the background sidecar). 2. Open <strong>Context</strong> (<code>Session | Project | Global</code>) and/or <strong>Trace</strong> (live interaction history) from the conversation header's <code>+</code> menu or <strong>Overview → Extensions</strong>. 3. Both views share one lightweight read-only sidecar and automatically track the active conversation.</p>
+<p>---</p>
+<h3>Privacy &amp; Architecture</h3>
+<p>| Aspect | Implementation | | :--- | :--- | | <strong>Telemetry Source</strong> | Read-only access to local transcripts (<code>~/.gemini/antigravity/brain//.system_generated/logs/</code>) and per-conversation SQLite DBs (<code>~/.gemini/antigravity/conversations/.db</code>). | | <strong>Zero Hooks</strong> | Never modifies conversation files, runs lifecycle hooks, or intercepts tool approvals. | | <strong>Runtime</strong> | Zero external dependencies — runs directly on Antigravity's bundled Node.js runtime (<code>sidecar_sdk</code> + built-in <code>node:sqlite</code>). | | <strong>Settings Storage</strong> | Stored atomically in <code>$PLUGIN_DATA/settings.json</code>. | | <strong>Release Packaging</strong> | Automated via GitHub Actions CI (<code>ci.yml</code> + <code>release.yml</code>), publishing clean runtime archives (<code>agy-context.tar.gz</code>, <code>agy-context-.zip</code>, <code>install.sh</code>, <code>SHA256SUMS.txt</code>). |</p>
+<p>---</p>
+<h3>License</h3>
+<p>Licensed under the [Apache License 2.0](./LICENSE).</p></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:agy-context</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Aagy-context" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Aagy-context&amp;body=Discussion+thread+for+**AGY+Context**+%28%60plugin%3Aagy-context%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>keleus</dd>
+        <dt>Version</dt><dd>v1.0.6</dd>
+        <dt>Stars</dt><dd>★ 1</dd>
+        
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/keleus/agy-context" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">VI</div>
+    <div>
+      <a class="pname" href="../../p/visual-explainer/">visual-explainer</a>
+      <div class="powner">nicobailon/visual-explainer</div>
+    </div>
+  </div>
+  <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

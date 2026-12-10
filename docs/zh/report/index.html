@@ -49,16 +49,16 @@
 <main class="wrap">
 <article class="prose">
   <h1>Antigravity 插件生态报告</h1>
-  <p class="lead">基于当前目录中 7 款精选社区插件自动生成的结构与安全能力统计。</p>
+  <p class="lead">基于当前目录中 55 款精选社区插件自动生成的结构与安全能力统计。</p>
 
   <h2>组件形态分布</h2>
   <table>
     <thead><tr><th>组件类型</th><th class="num">数量</th><th class="num">占比</th></tr></thead>
     <tbody>
-      <tr><td>MCP Server (<code>mcp_config.json</code>)</td><td class="num">7</td><td class="num">100%</td></tr>
-      <tr><td>Interactive MCP App (SEP-1865 UI)</td><td class="num">3</td><td class="num">43%</td></tr>
-      <tr><td>Agent Skills (<code>skills/*/SKILL.md</code>)</td><td class="num">5</td><td class="num">71%</td></tr>
-      <tr><td>Lifecycle Hooks (<code>hooks.json</code>)</td><td class="num">3</td><td class="num">43%</td></tr>
+      <tr><td>MCP Server (<code>mcp_config.json</code>)</td><td class="num">18</td><td class="num">33%</td></tr>
+      <tr><td>Interactive MCP App (SEP-1865 UI)</td><td class="num">9</td><td class="num">16%</td></tr>
+      <tr><td>Agent Skills (<code>skills/*/SKILL.md</code>)</td><td class="num">45</td><td class="num">82%</td></tr>
+      <tr><td>Lifecycle Hooks (<code>hooks.json</code>)</td><td class="num">14</td><td class="num">25%</td></tr>
     </tbody>
   </table>
 
@@ -66,7 +66,7 @@
   <table>
     <thead><tr><th>分类</th><th class="num">插件数</th><th>分布</th></tr></thead>
     <tbody>
-      <tr><td>效率加速</td><td class="num">4</td><td><div class="bar-track"><div class="bar-fill" style="width:57%"></div></div></td></tr><tr><td>运维与终端</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>记忆与上下文</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>工具集</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>数据库</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>界面增强</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>插件管理</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr>
+      <tr><td>工具集</td><td class="num">20</td><td><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div></td></tr><tr><td>记忆与上下文</td><td class="num">16</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>效率加速</td><td class="num">13</td><td><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div></td></tr><tr><td>界面增强</td><td class="num">12</td><td><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div></td></tr><tr><td>运维与终端</td><td class="num">5</td><td><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div></td></tr><tr><td>测试与质量</td><td class="num">4</td><td><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></td></tr><tr><td>插件管理</td><td class="num">3</td><td><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></td></tr><tr><td>安全审计</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></td></tr><tr><td>数据库</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></td></tr><tr><td>云与部署</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></td></tr>
     </tbody>
   </table>
 
@@ -74,7 +74,7 @@
   <table>
     <thead><tr><th>能力标签</th><th class="num">插件数</th><th>占比</th></tr></thead>
     <tbody>
-      <tr><td>读取文件 (<code>fs-read</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>MCP 服务 (<code>mcp-server</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>写入文件 (<code>fs-write</code>)</td><td class="num">6</td><td>86%</td></tr><tr><td>执行命令 (<code>shell</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>网络访问 (<code>network</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>生命周期钩子 (<code>hooks</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>MCP App 面板 (<code>mcp-app</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>凭据/密钥 (<code>credentials</code>)</td><td class="num">2</td><td>29%</td></tr><tr><td>环境变量 (<code>env</code>)</td><td class="num">1</td><td>14%</td></tr>
+      <tr><td>MCP 服务 (<code>mcp-server</code>)</td><td class="num">18</td><td>33%</td></tr><tr><td>生命周期钩子 (<code>hooks</code>)</td><td class="num">14</td><td>25%</td></tr><tr><td>MCP App 面板 (<code>mcp-app</code>)</td><td class="num">9</td><td>16%</td></tr><tr><td>读取文件 (<code>fs-read</code>)</td><td class="num">7</td><td>13%</td></tr><tr><td>写入文件 (<code>fs-write</code>)</td><td class="num">6</td><td>11%</td></tr><tr><td>执行命令 (<code>shell</code>)</td><td class="num">4</td><td>7%</td></tr><tr><td>网络访问 (<code>network</code>)</td><td class="num">4</td><td>7%</td></tr><tr><td>凭据/密钥 (<code>credentials</code>)</td><td class="num">2</td><td>4%</td></tr><tr><td>环境变量 (<code>env</code>)</td><td class="num">1</td><td>2%</td></tr>
     </tbody>
   </table>
 </article>

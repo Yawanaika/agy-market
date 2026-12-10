@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Plugins — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Browse, audit, install, and update community-made Antigravity App plugins.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/agy-community-marketplace/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/agy-community-marketplace/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/agy-community-marketplace/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/agy-community-marketplace/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Community Plugins — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Browse, audit, install, and update community-made Antigravity App plugins.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-community-marketplace/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Community Plugins","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.13","description":"Browse, audit, install, and update community-made Antigravity App plugins.","url":"https://yawanaika.github.io/agy-market/p/agy-community-marketplace/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/agy-community-marketplace/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>Community Plugins</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div>
+        <h1>Community Plugins</h1>
+        <div class="powner">Domush/agy-community-marketplace · v1.0.13</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Browse, audit, install, and update community-made Antigravity App plugins.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#memory">Memory &amp; Context</a><a class="badge badge-accent" href="../../browse/#marketplace">Plugin Market</a><a class="badge badge-accent" href="../../browse/#security">Security</a>
+      <span class="badge">agy</span><span class="badge">agy-cli</span><span class="badge">agy-plugin</span><span class="badge">antigravity</span><span class="badge">antigravity-cli</span><span class="badge">antigravity-extension</span><span class="badge">antigravity-plugin</span><span class="badge">antigravity-plugins</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>agy-community-marketplace</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the agy-community-marketplace plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the agy-community-marketplace plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>npx -y antigravity-community-marketplace install</code>
+        <button class="copy-btn" type="button" data-copy="npx -y antigravity-community-marketplace install">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-accent">MCP Server</span><span class="badge badge-accent">MCP App UI</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>MCP App Interactive UI (SEP-1865)</li><li>MCP Servers: community-marketplace</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://github.com/user-attachments/assets/7cb3e8a7-40b7-45c4-8a48-6ef692d40800" target="_blank" rel="noopener"><img src="https://github.com/user-attachments/assets/7cb3e8a7-40b7-45c4-8a48-6ef692d40800" alt="Community Plugins screenshot 1" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>Antigravity Community Plugin Marketplace</h2>
+<p>&gt; <strong>Browse, security-audit, install, and update community-made Google Antigravity App plugins directly from the Antigravity sidebar—backed by a public, Ed25519-signed registry.</strong></p>
+<p><a href="https://img.shields.io/npm/v/antigravity-community-marketplace.svg" rel="noopener" target="_blank">![npm version</a>](https://www.npmjs.com/package/antigravity-community-marketplace) <a href="https://img.shields.io/badge/Registry-domush.github.io-10b981?style=flat&amp;logo=github" rel="noopener" target="_blank">![Public Registry</a>](https://domush.github.io/antigravity-plugin-registry/) <a href="https://img.shields.io/badge/License-MIT-blue.svg" rel="noopener" target="_blank">![License: MIT</a>](LICENSE) <a href="https://img.shields.io/badge/Antigravity%20App-Native%20Plugin-6366f1.svg" rel="noopener" target="_blank">![Antigravity App Compatible</a>]()</p>
+<p>🌐 <strong>Web Preview:</strong> Explore the catalog before installing: <strong><a href="https://domush.github.io/antigravity-plugin-registry/" rel="noopener" target="_blank">Browse the Community Plugin Marketplace online &amp;rarr;</a></strong> to search over 300 plugins, inspect security audit summaries, and discover what’s available right in your browser.</p>
+<p>&gt; <strong>Disclaimer:</strong> This is an independent community project and is not affiliated with or endorsed by Google. Always review audit findings before installing elevated or high-risk plugins.</p>
+<p>---</p>
+<h3>Quick Install (10 Seconds)</h3>
+<p>Install directly into Google Antigravity using <code>npx</code>:</p>
+<pre><code># Global install (available across all Antigravity workspaces)
+npx antigravity-community-marketplace install
+
+# Or per-project install (scoped to the current workspace only)
+npx antigravity-community-marketplace install --workspace</code></pre>
+<p>Restart or reload the <strong>Google Antigravity App</strong>, and <strong>Community Plugins</strong> appears immediately in your sidebar (installed into <code>~/.gemini/config/plugins/agy-community-marketplace</code>, or <code>.agents/plugins/agy-community-marketplace</code> for workspace installs).</p>
+<h4>Uninstall</h4>
+<pre><code># Remove global install
+npx antigravity-community-marketplace uninstall
+
+# Or remove per-project workspace install
+npx antigravity-community-marketplace uninstall --workspace</code></pre>
+<h4>Manual Install</h4>
+<p>1. Download and extract the latest release archive into your global plugins folder:</p>
+<ul><li><strong>macOS / Linux:</strong> <code>~/.gemini/config/plugins/agy-community-marketplace/</code></li><li><strong>Windows:</strong> <code>%USERPROFILE%\.gemini\config\plugins\agy-community-marketplace\</code></li></ul>
+<p>2. Reload or restart the Antigravity App.</p>
+<p>---</p>
+<h3>Opening the Marketplace</h3>
+<p>Click <strong>Community Plugins</strong> under <strong>Plugins</strong> in the Antigravity App left sidebar (or open it in the side panel via the <code>open_marketplace</code> tool).</p>
+<p>---</p>
+<h3>Key Features</h3>
+<ul><li><strong>Global &amp; Project Installs:</strong> Install plugins globally (<code>~/.gemini/config/plugins/</code>) or scoped to the active project (<code>.agents/plugins/</code>).</li><li><strong>Automatic Runtime Dependency Setup:</strong> Automatically installs declared Node.js runtime dependencies cleanly during plugin installations, updates, and marketplace self-updates.</li><li><strong>Non-Destructive Enable / Disable:</strong> Pause any installed plugin without deleting its files or local settings; disabled plugins move to a sibling <code>plugins-disabled/</code> folder and stop triggering collision warnings.</li><li><strong>Manual Plugin Detection &amp; Adoption:</strong> Automatically recognizes plugins you installed manually via exact tree hash or <code>.git/config</code> origin so you can track updates and denylist alerts, with opt-in adoption for name-only matches.</li><li><strong>Search, Filters &amp; Organization:</strong> Filter by category, surface (<code>Sidebar UI</code>, <code>Prompt/Rules Only</code>, <code>Local MCP</code>, <code>Shell Hooks</code>), maximum risk tier, and credential requirements; favorite or hide plugins across sessions.</li></ul>
+<p>---</p>
+<h3>Security Guarantees</h3>
+<p>Every plugin in the registry is scanned by an automated, open-source GitHub Actions pipeline before publication, and the client enforces five local safeguards:</p>
+<p>1. <strong>Ed25519-Signed Registry &amp; Rollback Protection:</strong> <code>index.json</code> and <code>denylist.json</code> are signed with Ed25519. The client verifies signatures against a pinned public key and blocks replay of older signed catalogs or denylists. 2. <strong>Immutable SHA Pinning + <code>contentTreeSha256</code>:</strong> Plugins are never downloaded from mutable branches (<code>main</code>). Every install fetches the exact audited commit archive, blocks symlinks and zip-slip paths, and verifies the deterministic SHA-256 hash of the extracted file tree before moving files into your plugins directory. 3. <strong>Emergency Denylist Kill-Switch:</strong> Revoked repositories or compromised commit SHAs are checked live before every install and surfaced as red uninstall alerts if already installed. 4. <strong>LLM Isolation:</strong> Mutating tools (install, update, toggle, uninstall) are marked <code>visibility: [&quot;app&quot;]</code> so AI agents and untrusted prompts cannot invoke them—only your clicks in the sidebar UI can modify plugins. 5. <strong>Code, Hook &amp; Prompt-Injection Auditing:</strong> Plugins are scanned with Semgrep AST rules, lifecycle hook checks, unpinned <code>npx</code>/<code>uvx</code> runtime checks, and Markdown prompt-injection heuristics (<code>SKILL.md</code>, <code>agents/*.md</code>, <code>rules/*.md</code>). Every finding links directly to the exact file and line number on GitHub.</p>
+<p>---</p>
+<h3>Permission Diffs &amp; Pre-Flight Checks</h3>
+<ul><li><strong>Mandatory Audit Gate:</strong> Clicking <strong>Update</strong>, or installing any elevated/high-risk or credential-requiring plugin, opens the <strong>Security Audit Drawer</strong> before anything is downloaded.</li><li><strong>Permission Escalation Diffs:</strong> On updates, the drawer compares your installed version's capabilities against the new version and highlights newly added permissions (such as a new <code>Shell Lifecycle Hook</code> or <code>Unpinned Remote Package</code>) in red.</li><li><strong>OS &amp; Runtime Pre-Flight:</strong> Before installing, the client checks your local <code>PATH</code> for required MCP/hook runtimes (<code>node</code>, <code>python3</code>, <code>uvx</code>, <code>docker</code>, <code>pwsh</code>) and warns if a shell hook uses POSIX-only syntax on Windows or Windows-only syntax on macOS/Linux.</li><li><strong>Live Collision Detection:</strong> Warns if a plugin registers a <code>/slash</code> command, namespaced MCP server, or custom agent that conflicts with an active local plugin.</li></ul>
+<p>---</p>
+<h3>Requirements</h3>
+<ul><li><strong>Antigravity App:</strong> v2.34.0 or newer (required for MCP App sidebar UIs)</li><li><strong>Node.js:</strong> v22 or newer available on <code>PATH</code></li></ul>
+<p>---</p>
+<h3>Troubleshooting</h3>
+<ul><li><strong>Installed or toggled plugin doesn't appear yet (or shows Pending Restart):</strong> Antigravity loads MCP servers and lifecycle hooks on startup. If an active plugin's files are currently in use during an update, the verified update is staged automatically and finishes cleanly as soon as you close or restart the Antigravity App.</li><li><strong>&quot;Select an active project path&quot; on Project install:</strong> When opened from the global sidebar, Antigravity may not attach a workspace root automatically. Click <strong>Edit</strong> in the top-right <strong>Project</strong> pill to enter your project's absolute path.</li><li><strong>&quot;Untrusted signing keyId&quot; or &quot;Marketplace Update Available&quot; (Red Banner):</strong> The registry rotated its signing key or bumped the minimum supported schema. Click <strong>Update Now</strong> in the banner (and restart the Antigravity App) or download the latest release to update <code>agy-community-marketplace</code>.</li><li><strong>&quot;Integrity mismatch&quot; on install:</strong> The downloaded archive did not match the audited <code>contentTreeSha256</code>. Your existing installation is left untouched; click <strong>Check Updates</strong> and retry, or report the plugin if the error persists.</li><li><strong>Missing runtime warning in Pre-Flight:</strong> Install the flagged binary (e.g., <code>uv</code> or <code>python3</code>), ensure it is on your system <code>PATH</code>, and restart the Antigravity App so the local MCP server picks up the updated environment.</li></ul>
+<p>---</p>
+<h3>Submitting or Reporting a Plugin</h3>
+<ul><li><strong>Submit / Refresh a Plugin:</strong> Tag your public GitHub repository with <code>agy-plugin</code> or <code>antigravity-plugin</code> and open a submission issue on <a href="https://github.com/Domush/antigravity-plugin-registry" rel="noopener" target="_blank"><code>antigravity-plugin-registry</code></a> for immediate indexing.</li><li><strong>Report a Malicious Plugin:</strong> Click <strong>Report</strong> inside any plugin's detail drawer to open a pre-filled issue with the pinned commit SHA.</li></ul></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:agy-community-marketplace</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Aagy-community-marketplace" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Aagy-community-marketplace&amp;body=Discussion+thread+for+**Community+Plugins**+%28%60plugin%3Aagy-community-marketplace%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>Domush</dd>
+        <dt>Version</dt><dd>v1.0.13</dd>
+        <dt>Stars</dt><dd>★ 4</dd>
+        <dt>Downloads</dt><dd>1,469</dd>
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/Domush/antigravity-community-marketplace" rel="noopener">GitHub Repository ↗</a>
+        <a href="https://www.npmjs.com/package/antigravity-community-marketplace" rel="noopener">npm Package ↗</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agy-market/">AGY Market</a>
+      <div class="powner">Yawanaika/agy-market</div>
+    </div>
+  </div>
+  <p>Visual community plugin marketplace &amp; manager for Google Antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">Plugin Market</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGY-Context — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Real-time context window usage, quota forecast, and multi-account switcher for Antigravity.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/context-viewer/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/context-viewer/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/context-viewer/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/context-viewer/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGY-Context — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Real-time context window usage, quota forecast, and multi-account switcher for Antigravity.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/context-viewer/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AGY-Context","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.0.16","description":"Real-time context window usage, quota forecast, and multi-account switcher for Antigravity.","url":"https://yawanaika.github.io/agy-market/p/context-viewer/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/context-viewer/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>AGY-Context</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div>
+        <h1>AGY-Context</h1>
+        <div class="powner">elviscjn-cjn/context-viewer · v1.0.16</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Real-time context window usage, quota forecast, and multi-account switcher for Antigravity.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#memory">Memory &amp; Context</a>
+      <span class="badge">antigravity</span><span class="badge">antigravity-cli</span><span class="badge">antigravity-extension</span><span class="badge">antigravity-i18n</span><span class="badge">antigravity-ide</span><span class="badge">antigravity-plugin</span><span class="badge">antigravity-plugins</span><span class="badge">context-window</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>context-viewer</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the context-viewer plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the context-viewer plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: elviscjn-cjn/antigravity-context-viewer</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: elviscjn-cjn/antigravity-context-viewer">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-accent">MCP Server</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>MCP Servers: host</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/elviscjn-cjn/antigravity-context-viewer/promo-assets/v1.0.2/zh-CN/hero.webp" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/elviscjn-cjn/antigravity-context-viewer/promo-assets/v1.0.2/zh-CN/hero.webp" alt="AGY-Context screenshot 1" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><p>&amp;nbsp;Antigravity Context Viewer</p>
+<p>简体中文 · 繁體中文 · English · 日本語 · 한국어 · Español · Français · Deutsch · Português (Brasil) · Italiano Русский · Українська · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · Türkçe · Nederlands · Polski</p>
+<p>看清 Antigravity 的每一笔上下文与 Token.</p>
+<p>给 Antigravity 桌面客户端补齐上下文监控、模型额度看板、生成速度对比、历史用量统计与原生设置增强. 开箱即用，零外部依赖，完整支持持久化安装与免改盘运行.</p>
+<p>快速安装 &amp;nbsp;·&amp;nbsp; AI 一键安装 &amp;nbsp;·&amp;nbsp; 下载 Release →</p>
+<h3>核心功能 (Features)</h3>
+<h4>会话面板与模型上下文设置</h4>
+<p>按预设或自定义布局，把最关心的 Token 构成、耗时、趋势与执行轨迹集中在一屏. 支持按模型分别保存上下文预算，清晰区分本地保存值与服务端实际预算，并在独立页签追踪上下文压缩进度.</p>
+<h4>个人用量主页、额度看板与速度对比</h4>
+<p>按累计、今日、本月与年度查看桌面端及 CLI 用量，支持 5 档活跃热力图逐格自定义调色. 顶栏与看板实时展示共享额度池的 5 小时及每周余量与重置倒计时，并基于本机历史对比各模型输出速度（tok/s）与首字延迟（TTFT）.</p>
+<h4>按模型统计、费用参考与缓存收益</h4>
+<p>按模型拆解新增输入、缓存读取与命中率. 根据已记录用量换算 API 参考金额并与订阅成本对照（仅作参考，不代表实际扣费）. 支持逐条检查实时请求与缓存复用收益.</p>
+<h4>月度趋势可视化</h4>
+<p>内置月度脉冲波形、月度周际山脊与月相刻盘三种统计视图. 一屏对比每日起伏、每周活跃分布与月度高消耗节点.</p>
+<h4>流光动效、花瓣菜单与高效对话</h4>
+<p>支持四色输入框流光自定义、顶栏圆环展开花瓣快捷菜单. 在任意回复处一键「分支到新聊天」沿用上文另起思路，并在输入框按 <code>Tab</code> 接住下一句预测.</p>
+<h4>原生设置中心与多账号增强</h4>
+<p>9 大设置分类直接融入 Antigravity 原生设置目录. 涵盖外观与多语言、五槽位顶栏与胶囊、底栏与回复统计、多账号额度管理、压缩与回答规则、免 TUN 本地代理以及更新恢复与故障诊断.</p>
+<p>展开查看全套功能界面总览图</p>
+<p>---</p>
+<h3>使用边界、平台兼容与界面语言</h3>
+<ul><li><strong>上下文与代理边界</strong>：上下文设置的实际效果取决于模型、客户端及服务端限制，不代表所有模型都能无限扩容. 模型设置列表用于配置上下文预算，不会替代客户端切换实际聊天模型. 免 TUN 功能需要可用的本地代理，不是免费网络服务.</li><li><strong>插件面板 20 种语言</strong>：面板内置 <strong>20 种界面语言</strong>（简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português (Brasil)、Italiano、Русский、Українська、العربية、हिन्दी、Bahasa Indonesia、Tiếng Việt、ไทย、Türkçe、Nederlands、Polski）即时切换与持久保存，覆盖全部页签、图表、价格账单与设置页（<code>src/renderer/i18n.js</code>）.</li><li><strong>v0.9.6–v1.0.0 周期 PR 与问题定位贡献者</strong>：感谢 <strong><a href="https://github.com/lautumn1990" rel="noopener" target="_blank">@lautumn1990</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/174" rel="noopener" target="_blank">PR #174</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/176" rel="noopener" target="_blank">PR #176</a>）、<strong><a href="https://github.com/feizaodemon" rel="noopener" target="_blank">@feizaodemon</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/177" rel="noopener" target="_blank">PR #177</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/178" rel="noopener" target="_blank">PR #178</a>）、<strong><a href="https://github.com/JacyWang1128" rel="noopener" target="_blank">@JacyWang1128</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/180" rel="noopener" target="_blank">PR #180</a>）、<strong><a href="https://github.com/mbzmr" rel="noopener" target="_blank">@mbzmr</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/182" rel="noopener" target="_blank">PR #182</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/183" rel="noopener" target="_blank">PR #183</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/190" rel="noopener" target="_blank">PR #190</a>）、<strong><a href="https://github.com/rikfish163-rgb" rel="noopener" target="_blank">@rikfish163-rgb</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/184" rel="noopener" target="_blank">PR #184</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/191" rel="noopener" target="_blank">PR #191</a>）、<strong><a href="https://github.com/Cshvee" rel="noopener" target="_blank">@Cshvee</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/185" rel="noopener" target="_blank">PR #185</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/issues/186" rel="noopener" target="_blank">Issue #186</a>）、<strong><a href="https://github.com/keaihh0325" rel="noopener" target="_blank">@keaihh0325</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/187" rel="noopener" target="_blank">PR #187</a>）、<strong><a href="https://github.com/Leo-John233" rel="noopener" target="_blank">@Leo-John233</a></strong> 与 <strong><a href="https://github.com/wyl2607" rel="noopener" target="_blank">@wyl2607</a></strong>.</li><li><strong>v1.0.1 周期 PR 与问题定位贡献者</strong>：感谢 <strong><a href="https://github.com/wenbaolu6666-design" rel="noopener" target="_blank">@wenbaolu6666-design</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/196" rel="noopener" target="_blank">PR #196</a> · <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/issues/195" rel="noopener" target="_blank">Issue #195</a>）、<strong><a href="https://github.com/rikfish163-rgb" rel="noopener" target="_blank">@rikfish163-rgb</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/pull/191" rel="noopener" target="_blank">PR #191</a>）、<strong><a href="https://github.com/awasllll0317" rel="noopener" target="_blank">@awasllll0317</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/issues/192" rel="noopener" target="_blank">Issue #192</a>）与 <strong><a href="https://github.com/EucalyZ" rel="noopener" target="_blank">@EucalyZ</a></strong>（<a href="https://github.com/elviscjn-cjn/antigravity-context-viewer/issues/193" rel="noopener" target="_blank">Issue #193</a>）.</li><li><strong>客户端汉化与授权说明</strong>：桌面端界面语言支持切换 <strong>简体中文</strong> 或 <strong>英文原版</strong>. Antigravity 界面汉化基于 <a href="https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization" rel="noopener" target="_blank">Antigravity-Chinese-Localization</a>（在 Release <code>v2.34.0</code> 基础上增量合并至 <code>v2.39.0</code>，保留既有定制与 <code>2.38.0</code> 词条），感谢 aabbWei 与 antigravity-cn-community 贡献者. 完整 MIT 许可证与版权声明见随包附带的 [<code>THIRD_PARTY_NOTICES.md</code>](THIRD_PARTY_NOTICES.md). 因外部繁体词典仓库 <code>qqxpee/antigravity2-cn</code> 未声明开源许可证，本版本未内置客户端繁體词典，繁體中文选项仅作用于插件自身面板.</li></ul>
+<p>macOS 签名保护与免改盘运行时汉化边界说明</p>
+<p>目前主要在 Windows 桌面客户端实机验证. macOS 兼容与完整性校验边界如下:</p>
+<ul><li><strong>2.34.0 窗口加载锚点 (<code>loadHubWindowUrl</code>)</strong>：已同步适配并通过跨平台安装/升级/还原自动化测试验证.</li><li><strong>macOS <code>ElectronAsarIntegrity</code> 与应用包签名</strong>：<code>node cli.js check</code> 会预检签名和 ASAR 完整性. 对启用 <code>ElectronAsarIntegrity</code> 或带发行方签名的 <code>.app</code>，<code>install</code> 和 <code>recover</code> 默认拦截改盘并推荐免改盘 <strong><code>node cli.js watch</code></strong>. 改写 <code>app.asar</code> 会影响签名验证，可能导致客户端或定时任务的 <code>language_server</code> 无法启动.</li><li><strong>CDP 免改盘运行时汉化限制</strong>：通过 <code>watch</code> / <code>live --chinese</code> / <code>chinese:enable --live</code> 或免改盘模式下的 Context Viewer 设置面板开关注入的运行时汉化完全运行于本机回环 CDP 渲染层，不修改 <code>app.asar</code> 与 <code>language_server</code>. 默认仅注入主渲染窗口与 Antigravity 内置白名单 <code>plugin://</code> 子框架（不波及第三方 Marketplace UI 插件与自定义 MCP App）；<strong>Electron 原生顶栏菜单（File/Edit/View）、系统托盘菜单与 OS 原生弹窗</strong> 无法通过 CDP 汉化；关闭免改盘汉化后需刷新（<code>Cmd/Ctrl+R</code>）或重启窗口以恢复英文原版 DOM；停用/卸载时运行 <code>node cli.js chinese:disable --live &amp;&amp; node cli.js stop-watch &amp;&amp; node cli.js autostart:disable</code> 即可完整移除，官方签名始终保持未修改状态.</li><li><strong>macOS 单原版 Dock 图标 + LaunchAgent 自动接管用法</strong>：如果不想在 Dock 中同时保留包装启动器和原版 Antigravity 两个图标，可先运行 <code>node cli.js launcher:remove</code> 移除包装启动器，Dock 仅保留官方 <code>Antigravity</code> 一个图标，然后启用常驻 LaunchAgent：<code>node cli.js autostart:enable --live-only --no-launch --relaunch --keep-alive --force</code>（如已通过 <code>chinese:enable</code> 启用简体中文会自动带上 <code>--chinese</code>，也可显式传入 <code>--chinese</code>）. 此模式点击原版 Dock 图标时会自动带调试端口接管挂载，按 <code>Cmd+Q</code> 退出时也不会自动重新弹出客户端.</li><li><strong>实机未覆盖说明</strong>：本版构建期无 macOS 物理实机，macOS 上真实冷启动、Keychain/TCC 系统签名表现与真机 <code>watch</code> 交互仍待社区实际反馈核实. IDE 专属支持正在规划开发.</li><li><strong>2.34.0–2.39.0 客户端兼容与实机验证边界</strong>：已在 Windows 11 桌面端 Antigravity <code>2.38.0</code> 与 <code>2.39.0</code> 官方原包上实机验证标准版与插件版，适配 2.39.0 合并权限菜单、新侧栏与自定义排序分组、统一搜索设置跳转、原生对话分支与用量去重、个人 Gemini API 密钥隔离、5 小时滚动限额、外置 <code>icon.ico</code> 重打包保持与 <code>PreToolUse</code> 护栏异常主动拒绝（fail-closed）. 客户端带 <code>--remote-debugging-port</code> 启动后运行 <code>node cli.js watch --live-only</code> 或 <code>node cli.js live</code> 进行免改盘挂载，全程不改写 <code>app.asar</code> 且文件 SHA-256 保持不变，支持桥接断连恢复、DOM 丢失恢复与客户端重启恢复. 免改盘模式适用功能包括右栏会话详情、内置上下文浮层入口、同口径本轮变化、独立缓存读取展示、原生消息跳转高亮、原生设置搜索、模型额度与历史用量看板及本机 CDP 运行时汉化. 限制条件为客户端需带调试端口启动并依赖本机回环桥接或后台守护进程，不包含需改写 <code>app.asar</code> 主进程钩子与预加载层的离线持久化能力.</li></ul>
+<p>---</p>
+<h3>🤖 给 AI 智能体的一键安装指令 (For AI Agents)</h3>
+<p>如果你将本仓库交给 AI 助手安装，只需对 AI 说：<strong>“读取仓库里的 <code>AGENTS.md</code> 或 <code>README.md</code>，帮我安装这个上下文查看器与 Token 看板”</strong>。</p>
+<p>AI 智能体只需在仓库根目录执行以下命令完成持久化安装，<strong>涉及主进程/预加载/新模块升级时必须完全重启客户端</strong>：</p></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:context-viewer</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Acontext-viewer" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Acontext-viewer&amp;body=Discussion+thread+for+**AGY-Context**+%28%60plugin%3Acontext-viewer%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>elviscjn-cjn</dd>
+        <dt>Version</dt><dd>v1.0.16</dd>
+        <dt>Stars</dt><dd>★ 2,907</dd>
+        
+        <dt>Listed</dt><dd>2026-12-10</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">VI</div>
+    <div>
+      <a class="pname" href="../../p/visual-explainer/">visual-explainer</a>
+      <div class="powner">nicobailon/visual-explainer</div>
+    </div>
+  </div>
+  <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

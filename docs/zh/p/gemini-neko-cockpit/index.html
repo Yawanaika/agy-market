@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 猫娘观察台 · Antigravity Observer — Google Antigravity 插件 · AGY 插件市场</title>
+<meta name="description" content="Google Antigravity（适配 2.35.2+）应用内紧贴右下角 Gemini 猫娘挂件与上下文观察窗：内置经典紫瞳与粉金异瞳两套统一基底五帧表情皮肤，无蓝色焦点边框；左键直接连续摸猫娘头即可循环切换「额度总览 → 随机/自定义台词 → 关闭」，气泡区分显示 5h 与每周重置时间且支持可配置自动收起（默认 8 秒，悬停暂停）；右键卡片支持「📅 每日 Token 统计」18 周热力图与 7/14/30 天详细分解弹窗，修复推理模型 tok/s 测速虚高；出现审查/权限/提问时切换专用确认差分、响铃并冒泡提示（不可点击穿透、4 秒自动收起）；支持每轮结束 10 秒额度播报与独立挂件设置，兼容输入框统计栏与 Sidecar 观察面板。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/p/gemini-neko-cockpit/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/gemini-neko-cockpit/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/gemini-neko-cockpit/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/gemini-neko-cockpit/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gemini 猫娘观察台 · Antigravity Observer — Google Antigravity 插件 · AGY 插件市场">
+<meta property="og:description" content="Google Antigravity（适配 2.35.2+）应用内紧贴右下角 Gemini 猫娘挂件与上下文观察窗：内置经典紫瞳与粉金异瞳两套统一基底五帧表情皮肤，无蓝色焦点边框；左键直接连续摸猫娘头即可循环切换「额度总览 → 随机/自定义台词 → 关闭」，气泡区分显示 5h 与每周重置时间且支持可配置自动收起（默认 8 秒，悬停暂停）；右键卡片支持「📅 每日 Token 统计」18 周热力图与 7/14/30 天详细分解弹窗，修复推理模型 tok/s 测速虚高；出现审查/权限/提问时切换专用确认差分、响铃并冒泡提示（不可点击穿透、4 秒自动收起）；支持每轮结束 10 秒额度播报与独立挂件设置，兼容输入框统计栏与 Sidecar 观察面板。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/gemini-neko-cockpit/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gemini 猫娘观察台 · Antigravity Observer","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.4.0","description":"Google Antigravity（适配 2.35.2+）应用内紧贴右下角 Gemini 猫娘挂件与上下文观察窗：内置经典紫瞳与粉金异瞳两套统一基底五帧表情皮肤，无蓝色焦点边框；左键直接连续摸猫娘头即可循环切换「额度总览 → 随机/自定义台词 → 关闭」，气泡区分显示 5h 与每周重置时间且支持可配置自动收起（默认 8 秒，悬停暂停）；右键卡片支持「📅 每日 Token 统计」18 周热力图与 7/14/30 天详细分解弹窗，修复推理模型 tok/s 测速虚高；出现审查/权限/提问时切换专用确认差分、响铃并冒泡提示（不可点击穿透、4 秒自动收起）；支持每轮结束 10 秒额度播报与独立挂件设置，兼容输入框统计栏与 Sidecar 观察面板。","url":"https://yawanaika.github.io/agy-market/zh/p/gemini-neko-cockpit/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/" class="active">浏览插件</a>
+      <a href="../../../zh/guides/">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../p/gemini-neko-cockpit/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../../zh/">AGY 插件市场</a> /
+  <a href="../../../zh/browse/">全部插件</a> /
+  <span>Gemini 猫娘观察台 · Antigravity Observer</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">GE</div>
+      <div>
+        <h1>Gemini 猫娘观察台 · Antigravity Observer</h1>
+        <div class="powner">yunjuanyunshu114-byte/gemini-neko-cockpit · v1.4.0</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Google Antigravity（适配 2.35.2+）应用内紧贴右下角 Gemini 猫娘挂件与上下文观察窗：内置经典紫瞳与粉金异瞳两套统一基底五帧表情皮肤，无蓝色焦点边框；左键直接连续摸猫娘头即可循环切换「额度总览 → 随机/自定义台词 → 关闭」，气泡区分显示 5h 与每周重置时间且支持可配置自动收起（默认 8 秒，悬停暂停）；右键卡片支持「📅 每日 Token 统计」18 周热力图与 7/14/30 天详细分解弹窗，修复推理模型 tok/s 测速虚高；出现审查/权限/提问时切换专用确认差分、响铃并冒泡提示（不可点击穿透、4 秒自动收起）；支持每轮结束 10 秒额度播报与独立挂件设置，兼容输入框统计栏与 Sidecar 观察面板。</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../../zh/browse/#memory">记忆与上下文</a>
+      <span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">context-observer</span><span class="badge">gemini</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>安装此插件</h2>
+      <h3>1. 在 Antigravity 内通过 AGY Market 安装（推荐）</h3>
+      <p class="lead">打开侧边栏 <b>AGY Market</b>，搜索 <code>gemini-neko-cockpit</code>，查看装前静态能力披露后点击 <b>安装</b>。</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">或者直接在对话中让 Agent 帮你安装：</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>使用 agy-market 查看并安装 gemini-neko-cockpit 插件</code>
+        <button class="copy-btn" type="button" data-copy="使用 agy-market 查看并安装 gemini-neko-cockpit 插件">复制</button>
+      </div>
+
+      <h3>2. 或通过 npm / GitHub 安装</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: yunjuanyunshu114-byte/antigravity-observer</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: yunjuanyunshu114-byte/antigravity-observer">复制</button>
+      </div>
+
+      <div class="callout-warn">安装插件等同于在本机以当前用户权限运行第三方代码。AGY Market 默认禁用 npm 构建脚本（<code>--ignore-scripts</code>），并在安装前披露静态扫描出的高权限能力组合。</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>静态能力披露</h2>
+      <div class="tags"><span class="badge badge-ok">未检测到高权限能力</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>内置组件</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>Skills: gemini-neko-cockpit</li>
+      </ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>界面截图</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/01-idle-and-stats.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/01-idle-and-stats.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 1" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/02-poke-bubble-quota.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/02-poke-bubble-quota.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 2" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/03-bubble-dialogue.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/03-bubble-dialogue.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 3" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/04-turn-end-bubble.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/04-turn-end-bubble.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 4" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/05-right-click-card.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/05-right-click-card.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 5" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/06-settings-panel.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yunjuanyunshu114-byte/antigravity-observer/main/docs/screenshots/06-settings-panel.png" alt="Gemini 猫娘观察台 · Antigravity Observer screenshot 6" loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;"><h2>Gemini 猫娘观察台 · 反重力观察窗（Antigravity Observer v1.4.0）</h2>
+<p>&gt; 专为 <strong>Google Antigravity</strong>（已实测适配 <code>2.35.2</code>）打造的应用内紧贴右下角 <strong>Gemini 猫娘桌面挂件</strong>与<strong>上下文 / Token / 额度观察窗</strong>（GitHub 仓库：<code>antigravity-observer</code>，插件 ID：<code>gemini-neko-cockpit</code>，兼容保留 <code>AG_ZH</code> 中文汉化补丁）。</p>
+<p><a href="https://img.shields.io/badge/version-v1.4.0-6366f1.svg" rel="noopener" target="_blank">![version</a>](https://github.com/yunjuanyunshu114-byte/antigravity-observer/releases) <a href="https://img.shields.io/badge/Antigravity-2.35.2-8b5cf6.svg" rel="noopener" target="_blank">![Antigravity</a>](https://github.com/yunjuanyunshu114-byte/antigravity-observer) <a href="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-10b981.svg" rel="noopener" target="_blank">![Platform</a>](#第二步执行安装) <a href="https://img.shields.io/badge/License-MIT-blue.svg" rel="noopener" target="_blank">![License: MIT</a>](./LICENSE)</p>
+<p>在 Antigravity 客户端右下角静默陪伴你的专属 <strong>Gemini 猫娘挂件</strong>——平时仅显示贴边主形象，AI 思考时自动切换「吃大米」差分，<strong>出现审查需求、权限确认或提问提示时立即切换专属「确认提醒」差分、响起提示音效并冒泡点名请求主人确认的项目（确认后自动结束并恢复原本状态）</strong>，戳一戳触发 <code>&gt;&lt;</code> 表情、Q 弹动画、音效与三段式思考气泡，<strong>每轮模型对话结束自动冒泡 10 秒播报本轮消耗额度</strong>；同时保留输入框下方紧凑统计胶囊、可滚动上下文深度观察窗以及 Sidecar 原生侧栏面板。</p>
+<p>---</p>
+<h3>📋 v1.4.0 版本特性总览</h3>
+<h4>1. 应用内紧贴右下角 Gemini 猫娘挂件</h4>
+<ul><li><strong>无打扰静默待机</strong>：紧贴窗口右下角（<code>0px</code> 贴边），平时仅展示统一无鲸鱼耳猫娘头发与蓝紫发色、透明抠图处理的 Gemini 娘主形象，不常驻额外按钮或遮挡工作区。</li><li><strong>内置两套默认皮肤一键切换</strong>：统一以干净猫娘立绘为基底制作五帧面部表情差分，可在「挂件设置」中随时切换 <strong><code>💜 经典紫瞳</code></strong> 与 <strong><code>💗💛 粉金异瞳</code></strong>。</li><li><strong>五帧表情差分自动联动</strong>：</li><li><strong>平时待机 (<code>idle</code>)</strong>：主形象立绘，伴随柔和呼吸微动；</li><li><strong>AI 思考 / 生成中 (<code>eat</code>)</strong>：自动识别会话运行态或发送按钮取消态，切换「吃大米」差分；</li><li><strong>审查 / 确认 / 提问提示 (<code>wait</code>)</strong>：实时结合 Language Server <code>waitingSteps</code>（支持跨项目工作区后台会话）与前端确认控件（<code>inline-permission-card</code>、<code>inline-card</code>、<code>ask-question</code>、<code>subagent-approve</code>、<code>Proceed</code> 审查卡等），自动切换专属鼓嘴 <code>&gt;&lt;</code> 确认提醒差分并轻跳提示；</li><li><strong>戳一下 (<code>xd</code>)</strong>：触发 <code>&gt;&lt;</code> 差分、Q 弹按压回弹与离线合成音效（含爱心/星星粒子反馈）；</li><li><strong>对话完成 / 三连戳彩蛋 (<code>grin</code>)</strong>：本轮输出完成或连续戳 3 下时触发「呲牙笑」差分与彩蛋音效。</li><li><strong>审查与确认实时提醒气泡（不可点击穿透 + 4 秒自动收起）</strong>：</li><li>当任意项目触发命令/权限审批、方案审查确认、接管确认或问题询问时，立即播放专属铃音 <code>review_alert.wav</code> 并弹出琥珀高亮边框气泡，明确显示 <strong><code>【项目名】请求主人确认啦！</code></strong> 与具体待确认类型（<code>权限/命令待确认</code>、<code>审查需求待确认</code>、<code>提问等待主人回答</code> 等）；</li><li>为避免遮挡「提交 / 确认」按钮，提醒气泡<strong>完全不可点击穿透</strong>并在 <strong>4 秒后自动收起</strong>，猫娘保持 <code>wait</code> 差分直到主人点击「Allow / Proceed / Submit / 确认」后无缝切回对应的思考（<code>eat</code>）或待机（<code>idle</code>）状态（不会误触发回合结束播报）。</li><li><strong>左键摸头循环三段式椭圆思考气泡（支持自动收起 &amp; 悬停暂停）</strong>：</li></ul>
+<p>1. <strong>第 1 次摸猫娘头（左键点击形象）</strong>：弹出椭圆思考气泡，展示当前主模型 <strong>5h / 每周剩余额度与各自独立的重置倒计时（如 <code>5h 2h28m重置 · 周剩 59.7% (5d23h)</code>，无活跃对话时不重复显示重置时间）</strong>、<strong>上下文占用</strong>与 <strong>已用 Token</strong>（同时触发 <code>&gt;&lt;</code> 差分与音效）； 2. <strong>第 2 次继续摸猫娘头（或左键单击气泡）</strong>：直接切换展示猫娘随机台词（内置台词 + 用户自定义台词，支持实时变量占位符）； 3. <strong>第 3 次继续摸猫娘头（或再次点击气泡）</strong>：收起关闭气泡（第 4 次摸头再次显示额度，如此循环）； 4. <strong>可配置自动收起（默认 8 秒）</strong>：互动气泡长时间未操作后会自动静默收起，鼠标悬停在气泡上时自动暂停倒计时，可在「⚙️ 挂件设置」中选择 <code>关闭 / 5秒 / 8秒 / 15秒 / 30秒</code>。</p>
+<ul><li><strong>每轮对话完成自动播报（10 秒自动关闭）</strong>：</li><li>每次模型思考生成结束后，自动弹出椭圆气泡展示<strong>本轮消耗额度变化（如 <code>5h -1.8%</code>）</strong>、最新剩余额度与<strong>本轮新增 Token</strong>，<strong>10 秒后自动收起</strong>（也可点击气泡提前关闭，支持在设置中开关）。</li><li><strong>右键遥测详情卡片 · 📅 每日 Token 统计 · 独立「⚙️ 挂件设置」面板</strong>：</li><li><strong>右键点击形象</strong>打开完整详情浮窗（上下文长度 + 服务端分桶构成 + 本对话 Token 与缓存命中率 + 模型 <code>5h 额度</code> / <code>周额度</code>），底部提供 <strong><code>📅 每日 Token 统计</code></strong>（近 18 周贡献热力图 + 点击单日详情 + <strong><code>📊 详情</code></strong> 7/14/30 天完整分解弹窗，感谢 PR #7 <a href="https://github.com/Akar1Sk" rel="noopener" target="_blank">@Akar1Sk</a>）、<strong><code>🔍 上下文观察窗口</code></strong>、<strong><code>🔄 刷新</code></strong> 与独立的 <strong><code>⚙️ 挂件设置</code></strong> 按钮。</li><li>修复深度推理模型把思考 Token 或轮询延迟计入生成速度导致的 <code>tok/s</code> 虚高问题（Issues #8 感谢 <a href="https://github.com/NAGOTOXIMU" rel="noopener" target="_blank">@NAGOTOXIMU</a>，改用 <code>responseOutputTokens</code> 中位数采样）、修复 Windows <code>.bat</code> 一键脚本换行（Issues #1）并完善 MIT License（Issues #2）。</li><li><strong>挂件设置支持全部个性化定制</strong>：</li><li>📏 <strong>挂件大小</strong>（<code>64px</code> ~ <code>180px</code>，默认 <code>112px</code>）与 👁 <strong>不透明度</strong>（<code>35%</code> ~ <code>100%</code>）滑块实时预览；</li><li>💭 <strong>气泡大小</strong> 按钮调节（<code>－</code> / <code>小</code> / <code>默认</code> / <code>大</code> / <code>超大</code> / <code>＋</code>，支持 <code>65%</code> ~ <code>160%</code> 实时缩放）；</li><li>🔠 <strong>气泡内字体</strong> 按钮调节（<code>－</code> / <code>小</code> / <code>默认</code> / <code>中</code> / <code>大</code> / <code>超大</code> / <code>＋</code>，支持 <code>75%</code> ~ <code>160%</code> 实时缩放）；</li><li>⏱️ <strong>互动气泡自动收起</strong> 时长切换（<code>关闭</code> / <code>5秒</code> / <code>8秒</code> / <code>15秒</code> / <code>30秒</code>）；</li><li>🎨 <strong>默认皮肤</strong>：内置 <strong><code>💜 经典紫瞳</code></strong> 与 <strong><code>💗💛 粉金异瞳</code></strong> 两套统一基底五帧差分皮肤一键切换；</li><li>🖼️ <strong>自定义形象</strong>：分别上传修改 <code>更改主形象</code> / <code>思考差分</code> / <code>戳一戳差分</code> / <code>彩蛋差分</code> / <code>确认差分</code>，支持一键 <code>↺ 恢复默认</code>；</li><li>💬 <strong>自定义气泡对话</strong>（输入框 + <code>+ 添加对话</code> 按钮，支持逐条删除与动态数据占位符）；</li><li>⚠️ <strong>审查/确认提醒开关 &amp; 确认提醒音效开关</strong>；</li><li>🔊 <strong>戳一下声音</strong>（内置 <strong>Q 弹叮咚</strong> / <strong>软萌喵呜</strong> / <strong>小黄鸭</strong> 离线合成 WAV + <strong>选本地音频</strong>，支持音量调节、静音与 60s 空闲挂起 + IME 输入法组字避让）；</li><li>📍 <strong>四分贴边停靠</strong>：直接按住拖拽至窗口任意边缘自动贴边吸附（靠左自动水平翻转），或点击按钮快速停靠 <code>右下角</code> / <code>左下角</code> / <code>右上角</code> / <code>左上角</code>。</li></ul>
+<h4>2. 输入框统计栏 · 上下文深度观察窗 · Sidecar 侧栏</h4>
+<ul><li><strong>输入框下方紧凑统计栏（支持字体大小调节）</strong>：位于 <code>[data-testid=&quot;agent-input-box&quot;]</code> 下方，紧凑显示轮次/步数、实时 <code>tok/s</code>、累计 Token、精准缓存命中率与上下文占比（可在「挂件设置」中随时显示/隐藏，并在「上下文观察窗口」内自由调节 <code>9px ~ 16px</code> 字体大小）。</li><li><strong>可滚动反重力上下文观察窗口</strong>：点击统计栏或右键详情卡的 <code>🔍 上下文观察窗口</code> 弹出完整模态分析面板，内置 <strong>🔠 底部统计栏字体</strong> 调节条，并支持切换会话查看 <code>System / Tools / Chat</code> 构成拆解、模型额度倒计时、活跃工具估算、已加载 <code>SKILL.md</code>、最重步骤 Top 5 与高频读写文件。</li><li><strong>原生 Sidecar 侧栏面板</strong>：同时注册 Antigravity <code>AUX_PANE</code> Sidecar（<code>sidecar://gemini-neko-cockpit/neko-cockpit/ui.html</code>）与配套对话 Skill。</li><li><strong>无损补丁机制</strong>：通过独立分隔块 <code>// ===== GEMINI_NEKO_HUD_BEGIN =====</code> ~ <code>END</code> 注入 <code>app.asar</code> 内的 <code>dist/main.js</code> 与 <code>dist/preload.js</code> 末尾，自动生成 <code>.bak</code> 备份并完整保留 <a href="https://github.com/yunjuanyunshu114-byte/antigravity-zh-plugin" rel="noopener" target="_blank"><code>antigravity-zh-plugin</code></a>（<code>AG_ZH</code>）汉化补丁。</li></ul>
+<p>---</p>
+<h3>📸 运行效果截图</h3>
+<p>左键第 1 次点击形象：触发 &amp;gt;&amp;lt; 差分、音效与模型额度/上下文气泡 左键第 2 次点击气泡：切换猫娘随机/自定义对话（第 3 次点击关闭） 每轮对话结束自动冒泡：触发呲牙笑彩蛋并展示本轮消耗，10 秒自动关闭 右键信息卡片：查看上下文/Token/额度详情，点击底部 ⚙️ 挂件设置 进入设置 独立挂件设置面板：挂件与气泡大小按钮、自定义形象、+ 添加对话 与音效控制 上下文深度观察窗口：支持多会话切换、服务端分桶拆解、工具与读写文件统计</p>
+<p>两套内置默认皮肤 · 五帧统一基底表情差分对比：经典紫瞳（purple）与粉金异瞳（heterochromia）各含待机（idle）、吃大米（eat）、呲牙笑（grin）、戳一下（xd）、确认提醒（wait）在浅色与深色主题下的表现</p>
+<p>---</p>
+<h3>📦 详细安装指南</h3>
+<h4>前置要求</h4>
+<p>1. 已安装 <strong>Google Antigravity 2.0</strong> 桌面客户端（Windows / macOS / Linux 通用；若安装了中文汉化补丁也可直接叠加，互不冲突）。 2. 已安装 <strong>Node.js 18+</strong>（请在终端或 PowerShell 中执行 <code>node -v</code> 确认输出版本号，例如 <code>v18.x</code> / <code>v20.x</code> / <code>v22.x</code>）。</p>
+<h4>第一步：下载源码</h4>
+<p>方式 A — 使用 Git 克隆（推荐，后续方便 <code>git pull</code> 更新）：</p>
+<pre><code>git clone https://github.com/yunjuanyunshu114-byte/antigravity-observer.git
+cd antigravity-observer</code></pre>
+<p>方式 B — 直接下载压缩包： 在 GitHub 本仓库页面右上角点击 <strong>Code → Download ZIP</strong>，解压到本地文件夹（支持含中文的目录路径）。</p>
+<h4>第二步：执行安装</h4>
+<h4>方式 1：Windows 一键双击安装（最推荐）</h4>
+<p>进入解压或克隆后的文件夹，直接双击运行：</p>
+<pre><code>双击安装观察窗补丁.bat</code></pre>
+<p>批处理脚本会自动执行以下全部操作： 1. 关闭当前可能锁定 <code>app.asar</code> 的 Antigravity 进程（若正在运行）； 2. 将 <code>plugin.json</code>、<code>sidecars/neko-cockpit/</code>、<code>assets/</code>（图标、2 套默认皮肤共 10 帧立绘、8 个音效）、<code>skills/</code> 等资源同步到 <code>%USERPROFILE%\.gemini\config\plugins\gemini-neko-cockpit</code>（若您此前保留过 <code>hud_prefs.json</code> 个人配置，会自动无损保留）； 3. 校验并通过 <code>src/asar_patcher.js</code> 安全重写 <code>app.asar</code> 末尾注入块（不破坏原有汉化与主体代码）； 4. 自动重新启动 Antigravity。</p>
+<h4>方式 2：命令行安装（Windows / macOS / Linux 通用）</h4>
+<pre><code># 1. 标准安装：部署 Sidecar 资源 + 构建并尝试写入 app.asar
+node setup.cjs</code></pre>
+<p>&gt; <strong>提示（若运行 <code>node setup.cjs</code> 时 Antigravity 处于打开状态）</strong>： &gt; - Windows 下由于 <code>app.asar</code> 被运行中的客户端占用，<code>setup.cjs</code> 会先完成 Sidecar 插件部署，并把已通过 SHA-256 校验的新版 ASAR 暂存为 <code>app.asar.neko-staged</code>； &gt; - <strong>Windows 可直接一行结束进程、写入并重启</strong>： &gt;   ``<code>bash &gt;   node setup.cjs --kill --relaunch &gt;   </code>`<code> &gt; - <strong>或者手动完全退出 Antigravity 后应用暂存包</strong>： &gt;   </code>`<code>bash &gt;   node setup.cjs --apply-staged &gt;   </code>``</p>
+<h4>其他安装选项（按需使用）</h4>
+<pre><code># Antigravity 未安装在默认路径时，手动指定其 resources 目录：
+node setup.cjs --install-dir &quot;D:\Programs\Antigravity\resources&quot;
+
+# 仅安装 Sidecar 侧栏（不改动客户端 app.asar，适合只想用右侧伴生面板的用户）：
+node setup.cjs --sidecar-only</code></pre>
+<h4>第三步：安装状态校验</h4>
+<pre><code></code></pre></div>
+    </div>
+
+    <div class="detail-box" id="discussions">
+  <h2>讨论与反馈</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">与 AGY Market 插件内共享同一条 GitHub Discussions 主题（<code>plugin:gemini-neko-cockpit</code>）。仅在你点击加载或跳转后才会连接 giscus.app 与 GitHub。</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Agemini-neko-cockpit" rel="noopener" target="_blank">在 GitHub Discussions 查看</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Agemini-neko-cockpit&amp;body=Discussion+thread+for+**Gemini+%E7%8C%AB%E5%A8%98%E8%A7%82%E5%AF%9F%E5%8F%B0+%C2%B7+Antigravity+Observer**+%28%60plugin%3Agemini-neko-cockpit%60%29.%0A" rel="noopener" target="_blank">发起讨论 / 留言</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>插件信息</h2>
+      <dl class="kv-list">
+        <dt>作者</dt><dd>yunjuanyunshu114-byte</dd>
+        <dt>版本</dt><dd>v1.4.0</dd>
+        <dt>Star 数</dt><dd>★ 215</dd>
+        
+        <dt>收录日期</dt><dd>2026-12-10</dd>
+        <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">相关链接</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/yunjuanyunshu114-byte/antigravity-observer" rel="noopener">GitHub 仓库 ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>同分类更多插件</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../../zh/p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../../zh/p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
+</li>
+<li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">VI</div>
+    <div>
+      <a class="pname" href="../../../zh/p/visual-explainer/">visual-explainer</a>
+      <div class="powner">nicobailon/visual-explainer</div>
+    </div>
+  </div>
+  <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">记忆与上下文</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
