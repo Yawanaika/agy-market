@@ -4,4 +4,6 @@ coverage/
 .DS_Store
 *.tgz
 release-assets/
+data/readmes-snapshot.json
+data/updates-snapshot.json
 .idea/

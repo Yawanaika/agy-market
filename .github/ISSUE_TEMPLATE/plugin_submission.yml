@@ -1,0 +1,65 @@
+name: Submit a Plugin / 提交插件收录
+description: Submit a Google Antigravity (AGY) plugin to be featured in AGY Market & the Web Storefront
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your Antigravity plugin!
+        Tip: If you add the `agy-plugin` or `antigravity-plugin` topic to your GitHub repo (with a valid `plugin.json`), AGY Market's daily sync will also pick it up automatically.
+
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository / GitHub 仓库地址
+      description: Full GitHub URL or owner/repo slug
+      placeholder: https://github.com/owner/my-agy-plugin
+    validations:
+      required: true
+
+  - type: input
+    id: npm
+    attributes:
+      label: npm Package Name (optional) / npm 包名（可选）
+      placeholder: my-agy-plugin
+
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Categories / 所属分类
+      options:
+        - label: database
+        - label: devops
+        - label: memory
+        - label: cloud
+        - label: productivity
+        - label: ui
+        - label: security
+        - label: testing
+        - label: marketplace
+        - label: utility
+
+  - type: textarea
+    id: description_en
+    attributes:
+      label: Short Description (English)
+      placeholder: One-sentence description of what your plugin does.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description_zh
+    attributes:
+      label: 简短介绍（中文，可选）
+      placeholder: 一句话介绍你的插件解决什么问题。
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist / 确认项
+      options:
+        - label: Repository is public and contains a valid `plugin.json`
+          required: true
+        - label: Plugin works without requiring unsafe postinstall scripts by default
+          required: true
