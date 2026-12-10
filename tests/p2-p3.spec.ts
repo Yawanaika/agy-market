@@ -442,4 +442,61 @@ describe('Release Changelog Generator', () => {
     const secondInsert = upsertChangelog(firstInsert, res.markdown, 'v1.1.0');
     expect(secondInsert.match(/## \[v1\.1\.0\]/g)?.length).toBe(1);
   });
+
+  it('keeps package.json, plugin.json, and package-lock.json aligned and blocks tag mismatch', async () => {
+    const {
+      bumpProjectVersion,
+      checkVersionConsistency,
+      computeNextVersion,
+    } = await import('../scripts/bump-version.mjs');
+
+    expect(computeNextVersion('1.0.0', 'patch')).toBe('1.0.1');
+    expect(computeNextVersion('1.0.0', 'minor')).toBe('1.1.0');
+    expect(computeNextVersion('1.0.0', 'major')).toBe('2.0.0');
+    expect(computeNextVersion('1.0.0', 'preminor', 'beta')).toBe('1.1.0-beta.1');
+    expect(computeNextVersion('1.1.0-beta.1', 'prerelease', 'beta')).toBe('1.1.0-beta.2');
+    expect(computeNextVersion('1.1.0-beta.2', 'prerelease', 'dev')).toBe('1.1.0-dev.1');
+    expect(computeNextVersion('1.0.0', 'v1.2.3-rc.1')).toBe('1.2.3-rc.1');
+
+    const root = makeTempDir('agy-bump-');
+    fs.writeFileSync(
+      path.join(root, 'package.json'),
+      JSON.stringify({ name: 'agy-market', version: '1.0.0' }, null, 2),
+    );
+    fs.writeFileSync(
+      path.join(root, 'plugin.json'),
+      JSON.stringify({ name: 'agy-market', version: '1.0.0' }, null, 2),
+    );
+    fs.writeFileSync(
+      path.join(root, 'package-lock.json'),
+      JSON.stringify(
+        { name: 'agy-market', version: '1.0.0', packages: { '': { name: 'agy-market', version: '1.0.0' } } },
+        null,
+        2,
+      ),
+    );
+
+    expect(checkVersionConsistency({ rootDir: root, expectedTag: 'v1.0.0' }).ok).toBe(true);
+
+    // Tag mismatch must fail
+    const mismatchTag = checkVersionConsistency({ rootDir: root, expectedTag: 'v1.1.0' });
+    expect(mismatchTag.ok).toBe(false);
+    expect(mismatchTag.errors.some((e: string) => e.includes('does not match package.json'))).toBe(true);
+
+    // Bump minor updates all 3 files cleanly
+    const bumped = bumpProjectVersion({ rootDir: root, target: 'minor' });
+    expect(bumped.nextVersion).toBe('1.1.0');
+    expect(bumped.tag).toBe('v1.1.0');
+    expect(bumped.updatedFiles).toEqual(['package.json', 'plugin.json', 'package-lock.json']);
+    expect(checkVersionConsistency({ rootDir: root, expectedTag: 'v1.1.0' }).ok).toBe(true);
+
+    // Drifting plugin.json must fail check
+    fs.writeFileSync(
+      path.join(root, 'plugin.json'),
+      JSON.stringify({ name: 'agy-market', version: '1.0.0' }, null, 2),
+    );
+    const drift = checkVersionConsistency({ rootDir: root });
+    expect(drift.ok).toBe(false);
+    expect(drift.errors.some((e: string) => e.includes('package.json (1.1.0) and plugin.json (1.0.0)'))).toBe(true);
+  });
 });

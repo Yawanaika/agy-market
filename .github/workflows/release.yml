@@ -41,6 +41,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Validate release tag matches package.json & plugin.json
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          node scripts/bump-version.mjs --check --tag "$TAG"
+
       - name: Verify typecheck, build, storefront & tests
         run: |
           npm run typecheck
@@ -75,6 +80,34 @@ jobs:
 
           cat release-notes.md
 
+      - name: Pack prebuilt AGY plugin archive (.tgz + .sha256)
+        id: pack
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          mkdir -p release-assets
+          RAW_TGZ="$(npm pack --pack-destination release-assets --silent | tail -n 1)"
+          ASSET="agy-market-${TAG}.tgz"
+          mv "release-assets/${RAW_TGZ}" "release-assets/${ASSET}"
+
+          # Verify required prebuilt plugin artifacts exist inside the tarball
+          TAR_LIST="$(tar -tzf "release-assets/${ASSET}")"
+          for required in \
+            "package/plugin.json" \
+            "package/mcp_config.json" \
+            "package/bin/cli.mjs" \
+            "package/dist/mcp/server.js" \
+            "package/dist/app/index.html"; do
+            echo "$TAR_LIST" | grep -qx "$required" || {
+              echo "Missing required artifact in tarball: $required" >&2
+              exit 1
+            }
+          done
+
+          (cd release-assets && sha256sum "$ASSET" > "${ASSET}.sha256")
+          echo "asset=release-assets/${ASSET}" >> "$GITHUB_OUTPUT"
+          echo "checksum=release-assets/${ASSET}.sha256" >> "$GITHUB_OUTPUT"
+          ls -lh "release-assets/${ASSET}" "release-assets/${ASSET}.sha256"
+
       - name: Commit updated CHANGELOG.md (manual dispatch opt-in)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_changelog == true }}
         run: |
@@ -86,11 +119,13 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Create or update GitHub Release with auto-generated Changelog
+      - name: Create or update GitHub Release with Changelog & prebuilt plugin archive
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
+          ASSET="${{ steps.pack.outputs.asset }}"
+          CHECKSUM="${{ steps.pack.outputs.checksum }}"
           PRERELEASE_FLAG=""
           if [ "${{ steps.meta.outputs.prerelease }}" = "true" ]; then
             PRERELEASE_FLAG="--prerelease"
@@ -101,8 +136,9 @@ jobs:
               --title "AGY Market ${TAG}" \
               --notes-file release-notes.md \
               $PRERELEASE_FLAG
+            gh release upload "$TAG" "$ASSET" "$CHECKSUM" --clobber
           else
-            gh release create "$TAG" \
+            gh release create "$TAG" "$ASSET" "$CHECKSUM" \
               --title "AGY Market ${TAG}" \
               --notes-file release-notes.md \
               $PRERELEASE_FLAG

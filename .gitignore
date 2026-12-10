@@ -3,4 +3,5 @@ dist/
 coverage/
 .DS_Store
 *.tgz
+release-assets/
 .idea/
