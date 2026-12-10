@@ -145,7 +145,11 @@ jobs:
           fi
 
       - name: Publish to npm (when NPM_TOKEN is configured)
-        if: ${{ secrets.NPM_TOKEN != '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --tag "${{ steps.meta.outputs.dist_tag }}" --access public --provenance
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret is not configured; skipping npm publish."
+            exit 0
+          fi
+          npm publish --tag "${{ steps.meta.outputs.dist_tag }}" --access public --provenance
