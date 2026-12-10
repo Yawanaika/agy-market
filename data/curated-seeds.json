@@ -1,0 +1,45 @@
+{
+  "schema": "agy-market/seeds/v1",
+  "description": "Curated GitHub repositories, search queries, and blocklist for the daily GitHub plugin sync.",
+  "searchQueries": [
+    "topic:antigravity-plugin",
+    "topic:agy-plugin",
+    "topic:google-antigravity",
+    "\"antigravity\" \"plugin.json\" in:readme,description",
+    "\"agy-\" \"antigravity\" in:name,description"
+  ],
+  "codeSearchQueries": [
+    "filename:plugin.json \"mcp_config\" OR \"antigravity\""
+  ],
+  "seeds": [
+    {
+      "github": "Yawanaika/agy-dbtool",
+      "categories": ["database", "devops"]
+    },
+    {
+      "github": "Yawanaika/agy-sshtool",
+      "categories": ["devops", "utility"]
+    },
+    {
+      "github": "Yawanaika/agy-market",
+      "categories": ["marketplace", "utility"]
+    },
+    {
+      "github": "INK-Q/agy-fast",
+      "categories": ["productivity"]
+    },
+    {
+      "github": "maxLWS/agy-memory",
+      "categories": ["memory", "productivity"]
+    },
+    {
+      "github": "Domush/antigravity-plugin-context-mode",
+      "categories": ["memory", "productivity"]
+    },
+    {
+      "github": "agy-community/agy-powertools",
+      "categories": ["ui", "productivity"]
+    }
+  ],
+  "excludedRepos": []
+}

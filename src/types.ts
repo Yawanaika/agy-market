@@ -124,7 +124,7 @@ export type SourceErrorCode = 'network' | 'timeout' | 'http' | 'invalid' | 'empt
 
 export interface SourceStatus {
   id: string;
-  kind: 'builtin' | 'npm-live' | 'remote' | 'file';
+  kind: 'builtin' | 'github-sync' | 'npm-live' | 'remote' | 'file';
   label: LocalizedText;
   where: string;
   status: 'ok' | 'failed' | 'off';

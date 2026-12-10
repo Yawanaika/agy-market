@@ -1,0 +1,110 @@
+name: Daily GitHub Plugin Sync & Web Deploy
+
+on:
+  # Daily automated discovery & refresh of Antigravity plugins on GitHub (03:15 UTC / 11:15 CST)
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+    inputs:
+      commit_snapshot:
+        description: Commit updated data/catalog-snapshot.json back to main when entries change
+        type: boolean
+        default: true
+      max_repos:
+        description: Maximum candidate repositories to inspect
+        type: number
+        default: 120
+  push:
+    branches: [main]
+    paths:
+      - 'src/catalog/**'
+      - 'data/curated-seeds.json'
+      - 'site/**'
+      - 'scripts/**'
+      - '.github/workflows/sync-and-deploy.yml'
+
+concurrency:
+  group: sync-and-deploy
+  cancel-in-progress: true
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build server catalog module
+        run: npm run build:server
+
+      - name: Sync Antigravity plugins from GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/sync-github-plugins.mjs \
+            --out data/catalog-snapshot.json \
+            --max-repos ${{ inputs.max_repos || 120 }}
+
+      - name: Validate synced catalog snapshot
+        run: node scripts/validate-catalog.mjs --file data/catalog-snapshot.json
+
+      - name: Commit snapshot if plugin catalog changed
+        if: ${{ github.event_name != 'pull_request' && (inputs.commit_snapshot == '' || inputs.commit_snapshot == true) }}
+        run: |
+          CHANGED=$(node -e '
+            const fs = require("node:fs");
+            const { execSync } = require("node:child_process");
+            let prev = null;
+            try {
+              prev = JSON.parse(execSync("git show HEAD:data/catalog-snapshot.json", { encoding: "utf8", stdio: ["pipe", "pipe", "ignore"] }));
+            } catch {}
+            const next = JSON.parse(fs.readFileSync("data/catalog-snapshot.json", "utf8"));
+            const norm = (d) => d ? JSON.stringify({ categories: d.categories, plugins: d.plugins }) : "";
+            process.stdout.write(norm(prev) === norm(next) ? "false" : "true");
+          ')
+          echo "Catalog data changed: $CHANGED"
+          if [ "$CHANGED" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/catalog-snapshot.json
+            COUNT=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync("data/catalog-snapshot.json","utf8")).count)')
+            git commit -m "chore(catalog): daily GitHub plugin sync (${COUNT} plugins) [skip ci]"
+            git push
+          fi
+
+      - name: Build bilingual Web Storefront
+        env:
+          AGY_SITE_ORIGIN: ${{ vars.AGY_SITE_ORIGIN || 'https://yawanaika.github.io/agy-market' }}
+        run: node scripts/build-site.mjs
+
+      - name: Validate published plugins.json
+        run: node scripts/validate-catalog.mjs --file docs/plugins.json
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

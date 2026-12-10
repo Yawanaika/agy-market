@@ -1,7 +1,22 @@
 import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { BUILTIN_CATALOG, BUILTIN_CATEGORIES, BUILTIN_SOURCE_LABEL } from './builtin.js';
-import { fetchWithTimeout, looksLikeHtmlErrorPage } from '../net/http.js';
+import { fetchGithubText, fetchWithTimeout, looksLikeHtmlErrorPage } from '../net/http.js';
 import { redactText } from '../store/index.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PKG_ROOT = path.resolve(__dirname, '..', '..');
+
+export const DEFAULT_PUBLIC_CATALOG_URL = 'https://yawanaika.github.io/agy-market/plugins.json';
+export const DEFAULT_GITHUB_SNAPSHOT_RAW_URL =
+  'https://raw.githubusercontent.com/Yawanaika/agy-market/main/data/catalog-snapshot.json';
+
+const GITHUB_SYNC_SOURCE_LABEL: LocalizedText = {
+  zh: 'GitHub 每日同步目录',
+  en: 'GitHub Daily Synced Catalog',
+};
 import type {
   CapabilityKind,
   CatalogPlugin,
@@ -396,6 +411,178 @@ async function loadExtraCatalog(
   };
 }
 
+function mergePluginEntry(merged: Map<string, CatalogPlugin>, item: CatalogPlugin): void {
+  const key = item.name.toLowerCase();
+  const existing = merged.get(key);
+  if (!existing) {
+    merged.set(key, item);
+    return;
+  }
+  // Enrich existing curated entry with fresher live metadata without wiping curated copy
+  if (item.version) existing.version = item.version;
+  if (typeof item.stars === 'number') existing.stars = item.stars;
+  if (typeof item.downloads === 'number') existing.downloads = item.downloads;
+  if (item.npm && !existing.npm) existing.npm = item.npm;
+  if (item.github && !existing.github) existing.github = item.github;
+  if (item.homepage && !existing.homepage) existing.homepage = item.homepage;
+  if (item.components && !existing.components) existing.components = item.components;
+  if (item.capabilities && (!existing.capabilities || existing.capabilities.length === 0)) {
+    existing.capabilities = item.capabilities;
+  }
+  if (item.keywords && item.keywords.length > 0 && (!existing.keywords || existing.keywords.length === 0)) {
+    existing.keywords = item.keywords;
+  }
+}
+
+function parseCatalogDocument(
+  rawJson: unknown,
+  source: { id: string; label: LocalizedText },
+): { plugins: CatalogPlugin[]; categories: Record<string, LocalizedText>; skipped: number } | null {
+  const rawPlugins = Array.isArray(rawJson)
+    ? rawJson
+    : rawJson && typeof rawJson === 'object' && Array.isArray((rawJson as { plugins?: unknown }).plugins)
+      ? ((rawJson as { plugins: unknown[] }).plugins)
+      : null;
+  if (!rawPlugins) return null;
+
+  const categories: Record<string, LocalizedText> = {};
+  if (rawJson && typeof rawJson === 'object' && !Array.isArray(rawJson)) {
+    const rawCats = (rawJson as { categories?: unknown }).categories;
+    if (rawCats && typeof rawCats === 'object' && !Array.isArray(rawCats)) {
+      for (const [k, v] of Object.entries(rawCats as Record<string, unknown>)) {
+        categories[k.toLowerCase()] = normalizeLocalized(v, k);
+      }
+    }
+  }
+
+  const plugins: CatalogPlugin[] = [];
+  let skipped = 0;
+  for (const item of rawPlugins) {
+    const parsed = parseExternalCatalogEntry(item, source);
+    if (parsed) plugins.push(parsed);
+    else skipped += 1;
+  }
+  return { plugins, categories, skipped };
+}
+
+function loadLocalSnapshot(
+  snapshotPath = path.join(PKG_ROOT, 'data', 'catalog-snapshot.json'),
+): { plugins: CatalogPlugin[]; categories: Record<string, LocalizedText> } | null {
+  if (!fs.existsSync(snapshotPath)) return null;
+  try {
+    const raw = JSON.parse(fs.readFileSync(snapshotPath, 'utf8')) as unknown;
+    const parsed = parseCatalogDocument(raw, { id: 'github-sync', label: GITHUB_SYNC_SOURCE_LABEL });
+    if (!parsed) return null;
+    return { plugins: parsed.plugins, categories: parsed.categories };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchPublicSyncedCatalog(
+  settings: MarketSettings,
+): Promise<{ plugins: CatalogPlugin[]; categories: Record<string, LocalizedText>; status: SourceStatus }> {
+  const primaryUrl = (process.env['AGY_MARKET_CATALOG_URL']?.trim() || DEFAULT_PUBLIC_CATALOG_URL).replace(/\/+$/, '');
+  const rawFallbackUrl = DEFAULT_GITHUB_SNAPSHOT_RAW_URL;
+  const source = { id: 'github-sync', label: GITHUB_SYNC_SOURCE_LABEL };
+
+  // In CN region, prefer proxy-capable raw GitHub snapshot first, then GitHub Pages;
+  // in global region, prefer GitHub Pages CDN first, then raw GitHub snapshot.
+  const attempts: Array<{ label: string; run: () => Promise<string> }> =
+    settings.region === 'cn'
+      ? [
+          {
+            label: rawFallbackUrl,
+            run: async () =>
+              (await fetchGithubText(rawFallbackUrl, {
+                region: settings.region,
+                customProxy: settings.githubProxy,
+                timeoutMs: 8_000,
+              })).text,
+          },
+          {
+            label: primaryUrl,
+            run: async () => {
+              const res = await fetchWithTimeout(primaryUrl, { timeoutMs: 8_000 });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const text = await res.text();
+              if (looksLikeHtmlErrorPage(res.headers.get('content-type'), text)) {
+                throw new Error('Received HTML instead of JSON');
+              }
+              return text;
+            },
+          },
+        ]
+      : [
+          {
+            label: primaryUrl,
+            run: async () => {
+              const res = await fetchWithTimeout(primaryUrl, { timeoutMs: 8_000 });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const text = await res.text();
+              if (looksLikeHtmlErrorPage(res.headers.get('content-type'), text)) {
+                throw new Error('Received HTML instead of JSON');
+              }
+              return text;
+            },
+          },
+          {
+            label: rawFallbackUrl,
+            run: async () =>
+              (await fetchGithubText(rawFallbackUrl, {
+                region: settings.region,
+                customProxy: settings.githubProxy,
+                timeoutMs: 8_000,
+              })).text,
+          },
+        ];
+
+  let lastErr = '';
+  for (const attempt of attempts) {
+    try {
+      const text = await attempt.run();
+      const rawJson = JSON.parse(text) as unknown;
+      const parsed = parseCatalogDocument(rawJson, source);
+      if (!parsed || parsed.plugins.length === 0) {
+        lastErr = 'Catalog JSON empty or invalid';
+        continue;
+      }
+      return {
+        plugins: parsed.plugins,
+        categories: parsed.categories,
+        status: {
+          id: 'github-sync',
+          kind: 'github-sync',
+          label: GITHUB_SYNC_SOURCE_LABEL,
+          where: attempt.label,
+          status: 'ok',
+          count: parsed.plugins.length,
+          skipped: parsed.skipped,
+          checkedAt: new Date().toISOString(),
+        },
+      };
+    } catch (err) {
+      lastErr = redactText(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  return {
+    plugins: [],
+    categories: {},
+    status: {
+      id: 'github-sync',
+      kind: 'github-sync',
+      label: GITHUB_SYNC_SOURCE_LABEL,
+      where: primaryUrl,
+      status: 'failed',
+      count: 0,
+      skipped: 0,
+      error: { code: 'network', detail: lastErr || 'Unavailable' },
+      checkedAt: new Date().toISOString(),
+    },
+  };
+}
+
 export class CatalogService {
   private cache: LoadedCatalog | null = null;
   private cacheExpiryMs = 0;
@@ -408,7 +595,7 @@ export class CatalogService {
   async load(
     settings: MarketSettings,
     userCatalogs: UserCatalogConfig[],
-    opts?: { forceRefresh?: boolean; skipNetwork?: boolean },
+    opts?: { forceRefresh?: boolean; skipNetwork?: boolean; snapshotPath?: string },
   ): Promise<LoadedCatalog> {
     const now = Date.now();
     if (!opts?.forceRefresh && this.cache && now < this.cacheExpiryMs) {
@@ -434,7 +621,26 @@ export class CatalogService {
       checkedAt: new Date().toISOString(),
     });
 
-    // 2. Live npm discovery (enriched onto builtin or added as new entries)
+    // 1b. Local bundled/checked-in GitHub sync snapshot (offline fallback)
+    const localSnap = loadLocalSnapshot(opts?.snapshotPath);
+    if (localSnap) {
+      Object.assign(categories, localSnap.categories);
+      for (const item of localSnap.plugins) {
+        mergePluginEntry(merged, item);
+      }
+    }
+
+    // 2. Live daily GitHub-synced public catalog (GitHub Pages + CN raw fallback)
+    if (!opts?.skipNetwork) {
+      const syncedRes = await fetchPublicSyncedCatalog(settings);
+      sources.push(syncedRes.status);
+      Object.assign(categories, syncedRes.categories);
+      for (const item of syncedRes.plugins) {
+        mergePluginEntry(merged, item);
+      }
+    }
+
+    // 3. Live npm discovery (enriched onto builtin/synced or added as new entries)
     if (!opts?.skipNetwork) {
       const npmRes = await fetchNpmDiscovery(settings);
       sources.push(npmRes.status);
@@ -450,7 +656,7 @@ export class CatalogService {
       }
     }
 
-    // 3. User-added catalogs (remote HTTPS or local JSON files)
+    // 4. User-added catalogs (remote HTTPS or local JSON files)
     for (const cfg of userCatalogs) {
       if (opts?.skipNetwork && cfg.url) continue;
       const res = await loadExtraCatalog(cfg);
