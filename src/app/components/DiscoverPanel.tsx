@@ -1,0 +1,635 @@
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Bookmark,
+  Check,
+  Download,
+  ExternalLink,
+  PackagePlus,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Star,
+  X,
+} from 'lucide-react';
+import { bridge } from '../bridge';
+import { capabilityMeta, pickLocalized, t } from '../i18n';
+import type {
+  AppServerState,
+  CatalogPlugin,
+  InstallSourceKind,
+  Locale,
+  SearchMatchResult,
+} from '../types';
+
+interface Props {
+  state: AppServerState;
+  locale: Locale;
+  initialQuery?: string;
+  initialCategory?: string;
+  onRefresh: () => Promise<void>;
+  onToast: (msg: string) => void;
+}
+
+export const DiscoverPanel: React.FC<Props> = ({
+  state,
+  locale,
+  initialQuery = '',
+  initialCategory = 'all',
+  onRefresh,
+  onToast,
+}) => {
+  const [query, setQuery] = useState(initialQuery);
+  const [smartMode, setSmartMode] = useState(false);
+  const [smartResults, setSmartResults] = useState<SearchMatchResult[] | null>(null);
+  const [smartBusy, setSmartBusy] = useState(false);
+
+  const [category, setCategory] = useState(initialCategory);
+  const [sourceId, setSourceId] = useState('all');
+  const [sort, setSort] = useState<'stars' | 'downloads' | 'newest' | 'name'>('stars');
+
+  const [recs, setRecs] = useState<SearchMatchResult[] | null>(null);
+  const [recsBusy, setRecsBusy] = useState(false);
+
+  const [detailPlugin, setDetailPlugin] = useState<CatalogPlugin | null>(null);
+  const [allowScripts, setAllowScripts] = useState(state.settings.allowLifecycleScripts);
+  const [customDir, setCustomDir] = useState('');
+  const [installingId, setInstallingId] = useState<string | null>(null);
+
+  const [directOpen, setDirectOpen] = useState(false);
+  const [directKind, setDirectKind] = useState<InstallSourceKind>('npm');
+  const [directSpec, setDirectSpec] = useState('');
+  const [directTargetDir, setDirectTargetDir] = useState('');
+  const [directLinkLocal, setDirectLinkLocal] = useState(false);
+  const [directAllowScripts, setDirectAllowScripts] = useState(false);
+
+  const installedByName = useMemo(() => {
+    const map = new Map(state.installed.map((p) => [p.name.toLowerCase(), p]));
+    return map;
+  }, [state.installed]);
+
+  const favSet = useMemo(() => new Set(state.favorites), [state.favorites]);
+
+  const runSmartSearch = async (text: string) => {
+    const clean = text.trim();
+    if (!clean) {
+      setSmartResults(null);
+      return;
+    }
+    setSmartBusy(true);
+    try {
+      const res = await bridge.callTool<{ matches?: SearchMatchResult[] }>('app_discover', {
+        op: 'find',
+        query: clean,
+        category: category === 'all' ? undefined : category,
+        sourceId: sourceId === 'all' ? undefined : sourceId,
+        limit: 30,
+      });
+      if (res.ok && res.data?.matches) {
+        setSmartResults(res.data.matches);
+      } else if (!res.ok) {
+        onToast(res.error ?? 'Smart search failed');
+      }
+    } finally {
+      setSmartBusy(false);
+    }
+  };
+
+  const loadRecommendations = async () => {
+    setRecsBusy(true);
+    try {
+      const res = await bridge.callTool<{ recommendations: SearchMatchResult[] }>('app_discover', {
+        op: 'recommend',
+        limit: 4,
+      });
+      if (res.ok && res.data?.recommendations) {
+        setRecs(res.data.recommendations);
+      }
+    } finally {
+      setRecsBusy(false);
+    }
+  };
+
+  const filteredPlugins = useMemo(() => {
+    if (smartMode && smartResults !== null && query.trim() !== '') {
+      return smartResults.map((r) => ({ plugin: r.plugin, reason: r.reason }));
+    }
+    let list = [...state.catalog];
+    if (category !== 'all') {
+      list = list.filter((p) => p.categories.includes(category));
+    }
+    if (sourceId !== 'all') {
+      list = list.filter((p) => p.source.id === sourceId);
+    }
+    const q = query.trim().toLowerCase();
+    if (q) {
+      list = list.filter((p) => {
+        const hay = `${p.name} ${p.displayName ?? ''} ${p.owner} ${p.npm ?? ''} ${p.description.zh} ${p.description.en} ${(p.keywords ?? []).join(' ')} ${p.categories.join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    list.sort((a, b) => {
+      if (sort === 'name') return a.name.localeCompare(b.name);
+      if (sort === 'downloads') return (b.downloads ?? -1) - (a.downloads ?? -1);
+      if (sort === 'newest') return (b.addedAt ?? '').localeCompare(a.addedAt ?? '');
+      return (b.stars ?? -1) - (a.stars ?? -1) || (b.downloads ?? -1) - (a.downloads ?? -1);
+    });
+    return list.map((plugin) => ({ plugin, reason: undefined as SearchMatchResult['reason'] | undefined }));
+  }, [state.catalog, category, sourceId, query, sort, smartMode, smartResults]);
+
+  const toggleFavorite = async (pluginId: string) => {
+    const res = await bridge.callTool('app_organize', { op: 'toggle_favorite', pluginId });
+    if (res.ok) await onRefresh();
+  };
+
+  const handleInstallCatalog = async (plugin: CatalogPlugin) => {
+    setInstallingId(plugin.id);
+    try {
+      const res = await bridge.callTool<{ dir: string; name: string }>('app_manage', {
+        op: 'install',
+        sourceKind: 'catalog',
+        spec: plugin.id,
+        targetDir: customDir.trim() || undefined,
+        allowLifecycleScripts: allowScripts,
+      });
+      if (res.ok) {
+        onToast(`${locale === 'zh' ? '已安装' : 'Installed'} ${plugin.displayName || plugin.name}`);
+        setDetailPlugin(null);
+        setCustomDir('');
+        await onRefresh();
+      } else {
+        onToast(res.error ?? 'Install failed');
+      }
+    } finally {
+      setInstallingId(null);
+    }
+  };
+
+  const handleDirectInstall = async () => {
+    if (!directSpec.trim()) return;
+    setInstallingId('__direct__');
+    try {
+      const res = await bridge.callTool<{ dir: string; name: string }>('app_manage', {
+        op: 'install',
+        sourceKind: directKind,
+        spec: directSpec.trim(),
+        targetDir: directTargetDir.trim() || undefined,
+        linkLocal: directKind === 'local' ? directLinkLocal : false,
+        allowLifecycleScripts: directAllowScripts,
+      });
+      if (res.ok && res.data) {
+        onToast(`${locale === 'zh' ? '已安装' : 'Installed'} ${res.data.name} (${res.data.dir})`);
+        setDirectOpen(false);
+        setDirectSpec('');
+        setDirectTargetDir('');
+        await onRefresh();
+      } else {
+        onToast(res.error ?? 'Direct install failed');
+      }
+    } finally {
+      setInstallingId(null);
+    }
+  };
+
+  const categoryEntries = useMemo(() => {
+    const used = new Set<string>();
+    for (const p of state.catalog) for (const c of p.categories) used.add(c);
+    return [...used].sort();
+  }, [state.catalog]);
+
+  return (
+    <div>
+      {/* Search & Controls */}
+      <div className="section-bar">
+        <div className="search-wrap">
+          <Search size={14} className="search-icon" />
+          <input
+            className="input"
+            value={query}
+            placeholder={smartMode ? t(locale, 'smartSearchHint') : t(locale, 'searchPlaceholder')}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              if (!smartMode) setSmartResults(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && smartMode) void runSmartSearch(query);
+            }}
+          />
+        </div>
+
+        <button
+          className={`btn ${smartMode ? 'btn-primary' : ''}`}
+          title={t(locale, 'smartSearchHint')}
+          onClick={() => {
+            const next = !smartMode;
+            setSmartMode(next);
+            if (next && query.trim()) void runSmartSearch(query);
+            if (!next) setSmartResults(null);
+          }}
+        >
+          <Sparkles size={13} />
+          {t(locale, 'smartSearch')}
+        </button>
+
+        {smartMode && (
+          <button className="btn btn-sm" disabled={smartBusy || !query.trim()} onClick={() => void runSmartSearch(query)}>
+            {smartBusy ? '…' : 'Go'}
+          </button>
+        )}
+
+        <select className="select" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
+          <option value="stars">{t(locale, 'sortStars')}</option>
+          <option value="downloads">{t(locale, 'sortDownloads')}</option>
+          <option value="newest">{t(locale, 'sortNewest')}</option>
+          <option value="name">{t(locale, 'sortName')}</option>
+        </select>
+
+        {state.sources.length > 1 && (
+          <select className="select" value={sourceId} onChange={(e) => setSourceId(e.target.value)}>
+            <option value="all">{t(locale, 'allSources')}</option>
+            {state.sources
+              .filter((s) => s.status === 'ok')
+              .map((s) => (
+                <option key={s.id} value={s.id}>
+                  {pickLocalized(s.label, locale)} ({s.count})
+                </option>
+              ))}
+          </select>
+        )}
+
+        <button className="btn" onClick={() => setDirectOpen(true)}>
+          <PackagePlus size={13} />
+          {t(locale, 'directInstall')}
+        </button>
+      </div>
+
+      {/* Category Pills */}
+      <div className="pill-row">
+        <button className={`pill ${category === 'all' ? 'active' : ''}`} onClick={() => setCategory('all')}>
+          {t(locale, 'allCategories')} ({state.catalog.length})
+        </button>
+        {categoryEntries.map((cat) => (
+          <button
+            key={cat}
+            className={`pill ${category === cat ? 'active' : ''}`}
+            onClick={() => setCategory(cat)}
+          >
+            {pickLocalized(state.categories[cat], locale, cat)}
+          </button>
+        ))}
+        <button
+          className="pill"
+          style={{ marginLeft: 'auto' }}
+          disabled={recsBusy}
+          onClick={() => void loadRecommendations()}
+        >
+          <Sparkles size={12} />
+          {t(locale, 'guessYouLike')}
+        </button>
+      </div>
+
+      {/* Guess You Like Recommendation Strip */}
+      {recs && recs.length > 0 && (
+        <div className="panel-box">
+          <div className="section-bar" style={{ marginBottom: 8, justifyContent: 'space-between' }}>
+            <div>
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Sparkles size={13} /> {t(locale, 'guessYouLike')}
+              </strong>
+              <span className="muted" style={{ marginLeft: 8 }}>
+                {t(locale, 'guessYouLikeSub')}
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button className="btn btn-sm" onClick={() => void loadRecommendations()}>
+                {t(locale, 'refreshRecs')}
+              </button>
+              <button className="btn btn-sm btn-icon" onClick={() => setRecs(null)}>
+                <X size={13} />
+              </button>
+            </div>
+          </div>
+          <div className="card-grid">
+            {recs.map((rec) => (
+              <div key={rec.plugin.id} className="card" style={{ background: 'var(--bg-primary)' }}>
+                <div className="card-head">
+                  <div className="card-title-wrap">
+                    <div className="plugin-avatar">{(rec.plugin.displayName || rec.plugin.name).slice(0, 2).toUpperCase()}</div>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="card-title">{rec.plugin.displayName || rec.plugin.name}</div>
+                      <div className="card-meta">{pickLocalized(rec.reason, locale)}</div>
+                    </div>
+                  </div>
+                  <button className="btn btn-sm btn-primary" onClick={() => setDetailPlugin(rec.plugin)}>
+                    {t(locale, 'install')}
+                  </button>
+                </div>
+                <div className="card-desc">{pickLocalized(rec.plugin.description, locale)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Main Catalog Grid */}
+      {filteredPlugins.length === 0 ? (
+        <div className="empty-state">{t(locale, 'noResults')}</div>
+      ) : (
+        <div className="card-grid">
+          {filteredPlugins.map(({ plugin, reason }) => {
+            const inst = installedByName.get(plugin.name.toLowerCase());
+            const isFav = favSet.has(plugin.id);
+            const initials = (plugin.displayName || plugin.name).replace(/^agy-/i, '').slice(0, 2).toUpperCase();
+            return (
+              <div key={plugin.id} className="card">
+                <div className="card-head">
+                  <div className="card-title-wrap">
+                    <div className="plugin-avatar">{initials}</div>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="card-title">{plugin.displayName || plugin.name}</div>
+                      <div className="card-meta">
+                        <span>@{plugin.owner}</span>
+                        {plugin.version && <span>v{plugin.version}</span>}
+                        {typeof plugin.stars === 'number' && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                            <Star size={10} /> {plugin.stars}
+                          </span>
+                        )}
+                        {typeof plugin.downloads === 'number' && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                            <Download size={10} /> {plugin.downloads}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    className={`btn btn-sm btn-icon ${isFav ? 'btn-primary' : ''}`}
+                    title={t(locale, 'tabFavorites')}
+                    onClick={() => void toggleFavorite(plugin.id)}
+                  >
+                    <Bookmark size={13} />
+                  </button>
+                </div>
+
+                {reason && <div className="badge badge-info">{pickLocalized(reason, locale)}</div>}
+
+                <div className="card-desc">{pickLocalized(plugin.description, locale)}</div>
+
+                <div className="card-tags">
+                  {plugin.components?.hasMcpApp && <span className="badge badge-info">MCP App</span>}
+                  {plugin.components?.mcpServers && plugin.components.mcpServers.length > 0 && (
+                    <span className="badge">MCP</span>
+                  )}
+                  {plugin.components?.hooks && <span className="badge">Hooks</span>}
+                  {plugin.categories.map((c) => (
+                    <span key={c} className="badge">
+                      {pickLocalized(state.categories[c], locale, c)}
+                    </span>
+                  ))}
+                  {plugin.capabilityRedLines && plugin.capabilityRedLines.length > 0 && (
+                    <span className="badge badge-warn" title={plugin.capabilityRedLines[0]}>
+                      <ShieldAlert size={10} /> {locale === 'zh' ? '含高权限' : 'Privileged'}
+                    </span>
+                  )}
+                </div>
+
+                <div className="card-footer">
+                  <span className="muted">{pickLocalized(plugin.source.label, locale)}</span>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button className="btn btn-sm" onClick={() => setDetailPlugin(plugin)}>
+                      {t(locale, 'inspect')}
+                    </button>
+                    {inst ? (
+                      <span className="badge badge-success" style={{ padding: '4px 8px' }}>
+                        <Check size={11} /> {t(locale, 'installedBadge')}
+                      </span>
+                    ) : (
+                      <button
+                        className="btn btn-sm btn-primary"
+                        disabled={installingId === plugin.id}
+                        onClick={() => setDetailPlugin(plugin)}
+                      >
+                        {installingId === plugin.id ? t(locale, 'installing') : t(locale, 'install')}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Plugin Detail & Pre-Install Capability Disclosure Modal */}
+      {detailPlugin && (
+        <div className="modal-backdrop" onClick={() => setDetailPlugin(null)}>
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>
+                {detailPlugin.displayName || detailPlugin.name}{' '}
+                {detailPlugin.version && <span className="brand-version">v{detailPlugin.version}</span>}
+              </h2>
+              <button className="btn btn-sm btn-icon" onClick={() => setDetailPlugin(null)}>
+                <X size={14} />
+              </button>
+            </div>
+
+            <p style={{ marginTop: 0 }}>{pickLocalized(detailPlugin.description, locale)}</p>
+
+            <div className="card-tags" style={{ marginBottom: 10 }}>
+              <span className="badge">@{detailPlugin.owner}</span>
+              {detailPlugin.npm && <span className="badge badge-info">npm: {detailPlugin.npm}</span>}
+              {detailPlugin.github && <span className="badge">GitHub: {detailPlugin.github}</span>}
+              <span className="badge">{pickLocalized(detailPlugin.source.label, locale)}</span>
+            </div>
+
+            {/* Static Capability Disclosure */}
+            <div className="panel-box" style={{ background: 'var(--bg-secondary)' }}>
+              <h3>
+                <ShieldAlert size={14} /> {t(locale, 'capabilitiesTitle')}
+              </h3>
+              {detailPlugin.capabilities === undefined ? (
+                <div className="muted">{t(locale, 'capabilitiesUnknown')}</div>
+              ) : detailPlugin.capabilities.length === 0 ? (
+                <div className="badge badge-success">{t(locale, 'capabilitiesNone')}</div>
+              ) : (
+                <div className="card-tags">
+                  {detailPlugin.capabilities.map((cap) => {
+                    const meta = capabilityMeta(cap, locale);
+                    return (
+                      <span
+                        key={cap}
+                        className={`badge ${meta.tone === 'warn' ? 'badge-warn' : meta.tone === 'info' ? 'badge-info' : ''}`}
+                      >
+                        {meta.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+
+              {detailPlugin.capabilityRedLines && detailPlugin.capabilityRedLines.length > 0 && (
+                <div className="alert alert-warn" style={{ marginTop: 8, marginBottom: 0 }}>
+                  <AlertTriangle size={14} style={{ flexShrink: 0 }} />
+                  <div>
+                    <strong>{t(locale, 'redlineTitle')}:</strong>
+                    {detailPlugin.capabilityRedLines.map((line, i) => (
+                      <div key={i}>{line}</div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="field-row">
+              <label>{t(locale, 'customDirLabel')}</label>
+              <input
+                className="input"
+                value={customDir}
+                placeholder={detailPlugin.name}
+                onChange={(e) => setCustomDir(e.target.value)}
+              />
+            </div>
+
+            <label className="checkbox-row">
+              <input
+                type="checkbox"
+                checked={allowScripts}
+                onChange={(e) => setAllowScripts(e.target.checked)}
+              />
+              {t(locale, 'allowScriptsLabel')}
+            </label>
+
+            <div className="alert alert-info" style={{ marginTop: 8 }}>
+              {t(locale, 'postInstallHint')}
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+              <button className="btn" onClick={() => void bridge.openExternalUrl(detailPlugin.url)}>
+                <ExternalLink size={13} /> {t(locale, 'openRepo')}
+              </button>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button className="btn" onClick={() => setDetailPlugin(null)}>
+                  {t(locale, 'cancel')}
+                </button>
+                <button
+                  className="btn btn-primary"
+                  disabled={installingId === detailPlugin.id}
+                  onClick={() => void handleInstallCatalog(detailPlugin)}
+                >
+                  {installingId === detailPlugin.id
+                    ? t(locale, 'installing')
+                    : installedByName.has(detailPlugin.name.toLowerCase())
+                      ? t(locale, 'reinstall')
+                      : t(locale, 'install')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Direct Install Modal */}
+      {directOpen && (
+        <div className="modal-backdrop" onClick={() => setDirectOpen(false)}>
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h2>{t(locale, 'directInstallTitle')}</h2>
+              <button className="btn btn-sm btn-icon" onClick={() => setDirectOpen(false)}>
+                <X size={14} />
+              </button>
+            </div>
+
+            <div className="pill-row">
+              {(['npm', 'github', 'tarball', 'local'] as InstallSourceKind[]).map((k) => (
+                <button
+                  key={k}
+                  className={`pill ${directKind === k ? 'active' : ''}`}
+                  onClick={() => setDirectKind(k)}
+                >
+                  {k === 'npm'
+                    ? t(locale, 'sourceNpm')
+                    : k === 'github'
+                      ? t(locale, 'sourceGithub')
+                      : k === 'tarball'
+                        ? t(locale, 'sourceTarball')
+                        : t(locale, 'sourceLocal')}
+                </button>
+              ))}
+            </div>
+
+            <div className="field-row">
+              <label>
+                {directKind === 'npm'
+                  ? 'npm package (e.g. agy-dbtool or agy-dbtool@1.0.2)'
+                  : directKind === 'github'
+                    ? 'GitHub repo (e.g. Yawanaika/agy-dbtool or owner/repo#main)'
+                    : directKind === 'tarball'
+                      ? 'HTTPS .tgz URL'
+                      : 'Absolute local directory or .tgz file path'}
+              </label>
+              <input
+                className="input"
+                value={directSpec}
+                onChange={(e) => setDirectSpec(e.target.value)}
+                placeholder={
+                  directKind === 'npm'
+                    ? 'agy-dbtool'
+                    : directKind === 'github'
+                      ? 'owner/repo'
+                      : directKind === 'tarball'
+                        ? 'https://github.com/.../release.tgz'
+                        : '/Users/.../my-plugin'
+                }
+              />
+            </div>
+
+            <div className="field-row">
+              <label>{t(locale, 'customDirLabel')}</label>
+              <input
+                className="input"
+                value={directTargetDir}
+                onChange={(e) => setDirectTargetDir(e.target.value)}
+                placeholder="auto"
+              />
+            </div>
+
+            {directKind === 'local' && (
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={directLinkLocal}
+                  onChange={(e) => setDirectLinkLocal(e.target.checked)}
+                />
+                {t(locale, 'linkLocalLabel')}
+              </label>
+            )}
+
+            <label className="checkbox-row">
+              <input
+                type="checkbox"
+                checked={directAllowScripts}
+                onChange={(e) => setDirectAllowScripts(e.target.checked)}
+              />
+              {t(locale, 'allowScriptsLabel')}
+            </label>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6, marginTop: 12 }}>
+              <button className="btn" onClick={() => setDirectOpen(false)}>
+                {t(locale, 'cancel')}
+              </button>
+              <button
+                className="btn btn-primary"
+                disabled={!directSpec.trim() || installingId === '__direct__'}
+                onClick={() => void handleDirectInstall()}
+              >
+                {installingId === '__direct__' ? t(locale, 'installing') : t(locale, 'install')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

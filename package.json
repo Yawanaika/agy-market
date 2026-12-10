@@ -1,0 +1,81 @@
+{
+  "name": "agy-market",
+  "version": "1.0.0",
+  "description": "Visual community plugin marketplace & manager for Google Antigravity (AGY): discover, search, static-scan, one-click install/update/uninstall, organize with groups/favorites/notes, back up & sync (JSON/WebDAV/Gist), and run health diagnostics.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yawanaika",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yawanaika/agy-market.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yawanaika/agy-market/issues"
+  },
+  "homepage": "https://github.com/Yawanaika/agy-market#readme",
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "agy",
+    "agy-plugin",
+    "antigravity-plugin",
+    "marketplace",
+    "market",
+    "plugin-manager",
+    "mcp",
+    "mcp-server",
+    "mcp-app",
+    "mcp-apps",
+    "model-context-protocol",
+    "sep-1865",
+    "ai-agent"
+  ],
+  "bin": {
+    "agy-market": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "assets/",
+    "rules/",
+    "skills/",
+    "plugin.json",
+    "mcp_config.json",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:app",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:app": "vite build",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.app.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^0.4.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^3.1.3"
+  }
+}

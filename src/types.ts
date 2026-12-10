@@ -1,0 +1,277 @@
+export type Locale = 'zh' | 'en';
+
+export type CapabilityKind =
+  | 'shell'
+  | 'network'
+  | 'fs-read'
+  | 'fs-write'
+  | 'env'
+  | 'credentials'
+  | 'dynamic-code'
+  | 'hooks'
+  | 'mcp-server'
+  | 'mcp-app';
+
+export interface LocalizedText {
+  zh: string;
+  en: string;
+  [lang: string]: string | undefined;
+}
+
+export interface PluginComponents {
+  skills: string[];
+  rules: string[];
+  agents: string[];
+  hooks: boolean;
+  mcpServers: string[];
+  hasLogo: boolean;
+  hasMcpApp: boolean;
+}
+
+export interface CatalogPlugin {
+  /** Stable unique identifier (usually plugin manifest name or catalog slug). */
+  id: string;
+  /** Plugin manifest `name` (lowercase kebab-case). */
+  name: string;
+  displayName?: string;
+  owner: string;
+  url: string;
+  homepage?: string;
+  categories: string[];
+  description: LocalizedText;
+  npm?: string | null;
+  github?: string | null;
+  tarball?: string | null;
+  version?: string | null;
+  stars?: number | null;
+  downloads?: number | null;
+  icon?: string | null;
+  screenshots?: string[];
+  keywords?: string[];
+  components?: Partial<PluginComponents>;
+  capabilities?: CapabilityKind[];
+  capabilityRedLines?: string[];
+  deprecated?: boolean;
+  replacement?: string;
+  addedAt?: string;
+  source: {
+    id: string;
+    label: LocalizedText;
+  };
+}
+
+export type InstallSourceKind = 'catalog' | 'npm' | 'github' | 'tarball' | 'local';
+
+export interface ManagedPluginMeta {
+  dir: string;
+  pluginName: string;
+  installSource: InstallSourceKind;
+  installSpec: string;
+  npm?: string;
+  github?: string;
+  tarball?: string;
+  installedAt: string;
+  updatedAt: string;
+  version?: string;
+  catalogId?: string;
+}
+
+export interface InstalledPlugin {
+  /** Directory name under ~/.gemini/config/plugins/<dir> — used for customization://<dir>. */
+  dir: string;
+  /** Manifest name from plugin.json (defaults to dir if absent). */
+  name: string;
+  displayName: string;
+  version?: string;
+  description: string;
+  path: string;
+  isSymlink: boolean;
+  symlinkTarget?: string;
+  brokenSymlink?: boolean;
+  managedByMarket: boolean;
+  isSelf: boolean;
+  installSource?: InstallSourceKind;
+  installSpec?: string;
+  npm?: string;
+  github?: string;
+  homepage?: string;
+  repository?: string;
+  author?: string;
+  installedAt?: string;
+  updatedAt?: string;
+  components: PluginComponents;
+  capabilities: CapabilityKind[];
+  capabilityRedLines: string[];
+  note?: string;
+  group?: string;
+  catalogMatchId?: string;
+  latestVersion?: string;
+  updateAvailable?: boolean;
+  changelogUrl?: string;
+  dismissedUpdateVersion?: string;
+  issues: string[];
+}
+
+export interface UserCatalogConfig {
+  id: string;
+  label?: LocalizedText;
+  url?: string;
+  file?: string;
+  enabled: boolean;
+}
+
+export type SourceErrorCode = 'network' | 'timeout' | 'http' | 'invalid' | 'empty' | 'file' | 'policy';
+
+export interface SourceStatus {
+  id: string;
+  kind: 'builtin' | 'npm-live' | 'remote' | 'file';
+  label: LocalizedText;
+  where: string;
+  status: 'ok' | 'failed' | 'off';
+  count: number;
+  skipped: number;
+  error?: {
+    code: SourceErrorCode;
+    detail: string;
+  };
+  checkedAt?: string;
+}
+
+export interface MarketSettings {
+  locale: Locale;
+  region: 'global' | 'cn';
+  githubProxy: string;
+  npmRegistry: string;
+  enableNpmDiscovery: boolean;
+  allowLifecycleScripts: boolean;
+  autoCheckIntervalHours: 0 | 6 | 12 | 72 | 168;
+}
+
+export interface MarketStateData {
+  version: 1;
+  favorites: string[];
+  groups: Record<string, string[]>;
+  groupOrder: string[];
+  notes: Record<string, string>;
+  userCatalogs: UserCatalogConfig[];
+  managed: Record<string, ManagedPluginMeta>;
+  dismissedUpdates: Record<string, string>;
+  settings: MarketSettings;
+  lastUpdateCheck?: string;
+}
+
+export interface AuditEntry {
+  ts: string;
+  action: string;
+  target?: string;
+  ok: boolean;
+  detail?: string;
+}
+
+export type DiagnosticSeverity = 'error' | 'warning' | 'info';
+
+export interface DiagnosticFinding {
+  code:
+    | 'duplicate-plugin-name'
+    | 'mcp-server-collision'
+    | 'invalid-manifest'
+    | 'invalid-logo-path'
+    | 'unknown-manifest-fields'
+    | 'missing-mcp-entrypoint'
+    | 'broken-symlink'
+    | 'missing-node-modules'
+    | 'capability-redline'
+    | 'orphan-staging-dir';
+  severity: DiagnosticSeverity;
+  pluginDir?: string;
+  pluginName?: string;
+  message: LocalizedText;
+  detail?: string;
+  fixable?: boolean;
+}
+
+export interface DiagnosticReport {
+  schema: 'agy-market/diagnostics/v1';
+  scannedAt: string;
+  pluginsDir: string;
+  pluginCount: number;
+  orphanDirs: string[];
+  findings: DiagnosticFinding[];
+  summary: {
+    errors: number;
+    warnings: number;
+    info: number;
+  };
+  repairPrompt: string;
+}
+
+export interface UpdateCheckItem {
+  dir: string;
+  name: string;
+  currentVersion: string;
+  latestVersion: string;
+  source: 'npm' | 'github';
+  updateAvailable: boolean;
+  dismissed: boolean;
+  changelogUrl?: string;
+  installSpec: string;
+}
+
+export interface MarketBackupPluginEntry {
+  dir: string;
+  name: string;
+  version?: string;
+  installSource?: InstallSourceKind;
+  installSpec?: string;
+  npm?: string;
+  github?: string;
+}
+
+export interface MarketBackup {
+  format: 'agy-market-backup';
+  version: 1;
+  createdAt: string;
+  plugins: MarketBackupPluginEntry[];
+  state: {
+    favorites: string[];
+    groups: Record<string, string[]>;
+    groupOrder: string[];
+    notes: Record<string, string>;
+    userCatalogs: UserCatalogConfig[];
+  };
+}
+
+export interface BackupRestorePreview {
+  valid: boolean;
+  error?: string;
+  createdAt?: string;
+  totalPluginsInBackup: number;
+  alreadyInstalled: string[];
+  missingPlugins: MarketBackupPluginEntry[];
+  newFavorites: number;
+  newGroups: number;
+  newNotes: number;
+  newCatalogs: number;
+}
+
+export interface SearchMatchResult {
+  plugin: CatalogPlugin;
+  score: number;
+  matchedTerms: string[];
+  reason: LocalizedText;
+}
+
+export interface CapabilityScanResult {
+  capabilities: CapabilityKind[];
+  redLines: string[];
+  filesScanned: number;
+}
+
+export interface ConfirmationChallenge {
+  challengeId: string;
+  action: string;
+  target: string;
+  summary: string;
+  risks: string[];
+  expiresAt: string;
+}

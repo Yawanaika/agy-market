@@ -1,0 +1,21 @@
+{
+  "name": "agy-market",
+  "displayName": "AGY Market",
+  "version": "1.0.0",
+  "description": "Visual community plugin marketplace & manager for Google Antigravity (AGY): discover, smart-search, static capability scan, install/update/uninstall, groups/favorites/notes, backup & sync, and plugin diagnostics.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Yawanaika",
+    "url": "https://github.com/Yawanaika"
+  },
+  "homepage": "https://github.com/Yawanaika/agy-market#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yawanaika/agy-market.git"
+  },
+  "suggestedPrompts": [
+    "Open the AGY Market console to browse, install, and manage Antigravity plugins",
+    "Find Antigravity plugins for databases, SSH terminals, or context optimization",
+    "Run plugin diagnostics to check for manifest errors, MCP collisions, and available updates"
+  ]
+}
