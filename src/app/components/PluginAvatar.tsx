@@ -23,8 +23,14 @@ function buildIconCandidates(src: string, region: 'global' | 'cn', customProxy?:
       const u = `${p}${trimmed}`;
       if (!out.includes(u)) out.push(u);
     }
+    if (!out.includes(trimmed)) out.push(trimmed);
+  } else {
+    if (!out.includes(trimmed)) out.push(trimmed);
+    for (const p of CN_PROXIES) {
+      const u = `${p}${trimmed}`;
+      if (!out.includes(u)) out.push(u);
+    }
   }
-  if (!out.includes(trimmed)) out.push(trimmed);
   return out;
 }
 

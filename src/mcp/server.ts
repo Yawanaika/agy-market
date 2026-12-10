@@ -210,11 +210,11 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'app_discover',
-    description: 'App-only: search catalog, natural find_plugin, recommendations, and live README/screenshots.',
+    description: 'App-only: search catalog, natural find_plugin, paginated catalog loading, recommendations, and live README/screenshots.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['search', 'find', 'recommend', 'readme'] },
+        op: { type: 'string', enum: ['search', 'find', 'catalog_page', 'recommend', 'readme'] },
         query: { type: 'string' },
         pluginId: { type: 'string' },
         locale: { type: 'string' },
@@ -222,6 +222,7 @@ const TOOLS: Tool[] = [
         sourceId: { type: 'string' },
         sort: { type: 'string' },
         natural: { type: 'boolean' },
+        offset: { type: 'number' },
         limit: { type: 'number' },
       },
       required: ['op'],
@@ -370,6 +371,55 @@ export function createMarketMcpServer(service: MarketService): Server {
     { capabilities: { tools: {}, resources: {} } },
   );
 
+  const APP_CATALOG_PAGE_SIZE = 350;
+
+  function buildUiMeta(): {
+    ui: {
+      prefersBorder: boolean;
+      csp: { resourceDomains: string[] };
+    };
+  } {
+    const domains = new Set<string>([
+      'https://raw.githubusercontent.com',
+      'https://avatars.githubusercontent.com',
+      'https://user-images.githubusercontent.com',
+      'https://private-user-images.githubusercontent.com',
+      'https://*.githubusercontent.com',
+      'https://github.com',
+      'https://ghfast.top',
+      'https://gh-proxy.com',
+      'https://yawanaika.github.io',
+    ]);
+    const customProxy = service.store.getState().settings.githubProxy?.trim();
+    if (customProxy) {
+      try {
+        const u = new URL(customProxy);
+        if (u.protocol === 'https:') domains.add(u.origin);
+      } catch {
+        // ignore invalid proxy URL
+      }
+    }
+    return {
+      ui: {
+        prefersBorder: false,
+        csp: {
+          resourceDomains: [...domains],
+        },
+      },
+    };
+  }
+
+  function sliceSnapshotForApp<T extends { catalog: unknown[] }>(
+    snapshot: T,
+    limit = APP_CATALOG_PAGE_SIZE,
+  ): T & { catalogTotal: number } {
+    return {
+      ...snapshot,
+      catalogTotal: snapshot.catalog.length,
+      catalog: snapshot.catalog.slice(0, limit),
+    };
+  }
+
   server.setRequestHandler(ListResourcesRequestSchema, async () => ({
     resources: [
       {
@@ -377,11 +427,7 @@ export function createMarketMcpServer(service: MarketService): Server {
         name: 'AGY Market Console',
         description: 'Interactive Antigravity Plugin Marketplace & Manager UI',
         mimeType: APP_MIME_TYPE,
-        _meta: {
-          ui: {
-            prefersBorder: false,
-          },
-        },
+        _meta: buildUiMeta(),
       },
     ],
   }));
@@ -396,7 +442,7 @@ export function createMarketMcpServer(service: MarketService): Server {
           uri: APP_RESOURCE_URI,
           mimeType: APP_MIME_TYPE,
           text: readAppHtml(),
-          _meta: { ui: { prefersBorder: false } },
+          _meta: buildUiMeta(),
         },
       ],
     };
@@ -417,7 +463,7 @@ export function createMarketMcpServer(service: MarketService): Server {
           query: typeof args.query === 'string' ? args.query : '',
           category: typeof args.category === 'string' ? args.category : 'all',
         };
-        const structured = { ...snapshot, initial };
+        const structured = { ...sliceSnapshotForApp(snapshot), initial };
         return {
           content: [
             {
@@ -696,10 +742,10 @@ export function createMarketMcpServer(service: MarketService): Server {
       if (toolName === 'app_state') {
         const op = String(args.op ?? 'get');
         if (op === 'get') {
-          return okJson(await service.getSnapshot({ skipNetwork: false }));
+          return okJson(sliceSnapshotForApp(await service.getSnapshot({ skipNetwork: false })));
         }
         if (op === 'refresh_catalog') {
-          return okJson(await service.getSnapshot({ forceRefreshCatalog: true, skipNetwork: false }));
+          return okJson(sliceSnapshotForApp(await service.getSnapshot({ forceRefreshCatalog: true, skipNetwork: false })));
         }
         if (op === 'patch_settings') {
           const patch = (args.patch ?? {}) as Partial<MarketSettings>;
@@ -748,6 +794,18 @@ export function createMarketMcpServer(service: MarketService): Server {
             limit: typeof args.limit === 'number' ? args.limit : 100,
           });
           return okJson(res);
+        }
+        if (op === 'catalog_page') {
+          const cat = await service.loadCatalog({ skipNetwork: true });
+          const offset = Math.max(0, typeof args.offset === 'number' ? Math.floor(args.offset) : 0);
+          const limit = Math.min(500, Math.max(1, typeof args.limit === 'number' ? Math.floor(args.limit) : APP_CATALOG_PAGE_SIZE));
+          const items = cat.plugins.slice(offset, offset + limit);
+          return okJson({
+            items,
+            offset,
+            total: cat.plugins.length,
+            hasMore: offset + items.length < cat.plugins.length,
+          });
         }
         if (op === 'recommend') {
           const recs = await service.getRecommendations(typeof args.limit === 'number' ? args.limit : 6);

@@ -79,6 +79,7 @@ export interface AppServerState {
   dataDir: string;
   installed: InstalledPlugin[];
   catalog: CatalogPlugin[];
+  catalogTotal?: number;
   categories: Record<string, LocalizedText>;
   sources: SourceStatus[];
   favorites: string[];

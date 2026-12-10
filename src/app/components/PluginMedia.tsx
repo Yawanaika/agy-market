@@ -21,8 +21,14 @@ function buildImageCandidates(src: string, region: 'global' | 'cn', customProxy?
       const u = `${p}${src}`;
       if (!out.includes(u)) out.push(u);
     }
+    if (!out.includes(src)) out.push(src);
+  } else {
+    if (!out.includes(src)) out.push(src);
+    for (const p of CN_PROXIES) {
+      const u = `${p}${src}`;
+      if (!out.includes(u)) out.push(u);
+    }
   }
-  if (!out.includes(src)) out.push(src);
   return out;
 }
 

@@ -158,7 +158,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '2.1.1',
     stars: 120,
     downloads: null,
-    icon: 'https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/logo.svg',
+    icon: 'https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg',
     keywords: ['context', 'fts5', 'sqlite', 'sandbox', 'logs', 'token-savings', 'hooks'],
     components: {
       skills: ['context-mode'],

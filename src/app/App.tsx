@@ -48,30 +48,69 @@ export const AppRoot: React.FC = () => {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const applyIncoming = useCallback((st: AppServerState) => {
-    setState(st);
-    if (st.settings?.locale === 'en' || st.settings?.locale === 'zh') {
-      setLocale(st.settings.locale);
+  const loadRemainingCatalogPages = useCallback(async (initialCount: number, total: number) => {
+    let offset = initialCount;
+    const accumulated: AppServerState['catalog'] = [];
+    while (offset < total) {
+      const pageRes = await bridge.callTool<{
+        items: AppServerState['catalog'];
+        total: number;
+        hasMore: boolean;
+      }>('app_discover', { op: 'catalog_page', offset, limit: 350 });
+      if (!pageRes.ok || !pageRes.data || !Array.isArray(pageRes.data.items) || pageRes.data.items.length === 0) {
+        break;
+      }
+      accumulated.push(...pageRes.data.items);
+      offset += pageRes.data.items.length;
+      if (!pageRes.data.hasMore) break;
     }
-    if (st.initial?.tab) {
-      setActiveTab(st.initial.tab);
+    if (accumulated.length > 0) {
+      setState((prev) => {
+        if (!prev) return prev;
+        const seen = new Set(prev.catalog.map((c) => c.id));
+        const extra = accumulated.filter((c) => !seen.has(c.id));
+        if (extra.length === 0) return prev;
+        return { ...prev, catalog: [...prev.catalog, ...extra] };
+      });
     }
   }, []);
 
-  const fetchState = useCallback(async (forceCatalog = false) => {
-    setRefreshing(true);
-    try {
-      const res = await bridge.callTool<AppServerState>('app_state', {
-        op: forceCatalog ? 'refresh_catalog' : 'get',
-      });
-      if (res.ok && res.data) {
-        setState(res.data);
-        if (res.data.settings?.locale) setLocale(res.data.settings.locale);
+  const applyIncoming = useCallback(
+    (st: AppServerState) => {
+      setState(st);
+      if (st.settings?.locale === 'en' || st.settings?.locale === 'zh') {
+        setLocale(st.settings.locale);
       }
-    } finally {
-      setRefreshing(false);
-    }
-  }, []);
+      if (st.initial?.tab) {
+        setActiveTab(st.initial.tab);
+      }
+      if (typeof st.catalogTotal === 'number' && st.catalogTotal > st.catalog.length) {
+        void loadRemainingCatalogPages(st.catalog.length, st.catalogTotal);
+      }
+    },
+    [loadRemainingCatalogPages],
+  );
+
+  const fetchState = useCallback(
+    async (forceCatalog = false) => {
+      setRefreshing(true);
+      try {
+        const res = await bridge.callTool<AppServerState>('app_state', {
+          op: forceCatalog ? 'refresh_catalog' : 'get',
+        });
+        if (res.ok && res.data) {
+          setState(res.data);
+          if (res.data.settings?.locale) setLocale(res.data.settings.locale);
+          if (typeof res.data.catalogTotal === 'number' && res.data.catalogTotal > res.data.catalog.length) {
+            void loadRemainingCatalogPages(res.data.catalog.length, res.data.catalogTotal);
+          }
+        }
+      } finally {
+        setRefreshing(false);
+      }
+    },
+    [loadRemainingCatalogPages],
+  );
 
   useEffect(() => {
     bridge.setListeners({
