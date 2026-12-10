@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse all 7 Antigravity plugins — AGY Market</title>
+<meta name="description" content="Explore all 7 Google Antigravity community plugins by category, capability, and components.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/browse/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/browse/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/browse/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/browse/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Browse all 7 Antigravity plugins — AGY Market">
+<meta property="og:description" content="Explore all 7 Google Antigravity community plugins by category, capability, and components.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/browse/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../">
+      <img src="../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../browse/" class="active">Browse Plugins</a>
+      <a href="../install/">Install Guide</a>
+      <a href="../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../zh/browse/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section style="padding: 2rem 0 0.5rem;">
+  <h1 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:850;letter-spacing:-.025em;">All Antigravity Plugins</h1>
+  <p class="lead">Every plugin in the curated directory, grouped by category. Install any of them inside Antigravity with <code>agy-market</code> or via CLI.</p>
+
+  <nav class="cats" style="justify-content:flex-start;margin:1rem 0;">
+    <a href="#database">Database<small>1</small></a><a href="#devops">DevOps &amp; SSH<small>2</small></a><a href="#productivity">Productivity<small>4</small></a><a href="#memory">Memory &amp; Context<small>2</small></a><a href="#ui">UI &amp; Workflow<small>1</small></a><a href="#marketplace">Plugin Market<small>1</small></a><a href="#utility">Utilities<small>2</small></a>
+  </nav>
+
+  <div class="filter-bar">
+    <input id="browse-q" class="filter-input" type="search" placeholder="Filter by plugin name, owner, capability, or keyword…" autocomplete="off">
+    <select id="browse-cap" class="filter-select" aria-label="All capabilities">
+      <option value="">All capabilities</option>
+      <option value="shell">Shell</option><option value="network">Network</option><option value="fs-read">FS Read</option><option value="fs-write">FS Write</option><option value="env">Env Vars</option><option value="credentials">Credentials</option><option value="dynamic-code">Dynamic Code</option><option value="hooks">Hooks</option><option value="mcp-server">MCP Server</option><option value="mcp-app">MCP App UI</option>
+    </select>
+    <button id="browse-mcpapp" class="chip" type="button">Has MCP App UI</button>
+  </div>
+  <div id="browse-count" class="filter-meta">Showing 7 of 7 plugins</div>
+  <div id="browse-empty" class="detail-box" hidden style="text-align:center;color:var(--ink2);">No plugins match the current filter.</div>
+</section>
+
+<section class="section browse-cat" id="database">
+  <div class="section-head">
+    <h2>Database <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(1)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-dbtool agy db tool yawanaika agy-dbtool database devops database mysql postgresql sqlite redis mongodb sql mcp-app network fs-read fs-write credentials mcp-server mcp-app antigravity 专属多数据库 mcp 服务与交互式控制台：支持 mysql、postgresql、sqlite、redis、mongodb，提供项目级 ro/rw 授权、高危确认、codemirror sql 控制台与跨库数据迁移。 multi-database mcp server &amp; interactive mcp app console for google antigravity: mysql, postgresql, sqlite, redis, and mongodb with project-scoped ro/rw grants, danger confirmation, codemirror sql console, and cross-db data transfer." data-cats="database,devops" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-dbtool/">AGY DB Tool</a>
+      <div class="powner">Yawanaika/agy-dbtool</div>
+    </div>
+  </div>
+  <p>Multi-database MCP server &amp; interactive MCP App console for Google Antigravity: MySQL, PostgreSQL, SQLite, Redis, and MongoDB with project-scoped ro/rw grants, danger confirmation, CodeMirror SQL console, and cross-DB data transfer.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 42</span><span>↓ 680</span><span>v1.0.2</span><span class="pc">Database</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="devops">
+  <div class="section-head">
+    <h2>DevOps &amp; SSH <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(2)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-dbtool agy db tool yawanaika agy-dbtool database devops database mysql postgresql sqlite redis mongodb sql mcp-app network fs-read fs-write credentials mcp-server mcp-app antigravity 专属多数据库 mcp 服务与交互式控制台：支持 mysql、postgresql、sqlite、redis、mongodb，提供项目级 ro/rw 授权、高危确认、codemirror sql 控制台与跨库数据迁移。 multi-database mcp server &amp; interactive mcp app console for google antigravity: mysql, postgresql, sqlite, redis, and mongodb with project-scoped ro/rw grants, danger confirmation, codemirror sql console, and cross-db data transfer." data-cats="database,devops" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-dbtool/">AGY DB Tool</a>
+      <div class="powner">Yawanaika/agy-dbtool</div>
+    </div>
+  </div>
+  <p>Multi-database MCP server &amp; interactive MCP App console for Google Antigravity: MySQL, PostgreSQL, SQLite, Redis, and MongoDB with project-scoped ro/rw grants, danger confirmation, CodeMirror SQL console, and cross-DB data transfer.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 42</span><span>↓ 680</span><span>v1.0.2</span><span class="pc">Database</span></div>
+</li>
+<li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-sshtool/">AGY SSH Tool</a>
+      <div class="powner">Yawanaika/agy-sshtool</div>
+    </div>
+  </div>
+  <p>Native SSH &amp; SFTP MCP server and interactive xterm.js console for Google Antigravity: persistent ssh2 pool, ProxyJump, visual SFTP browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 38</span><span>↓ 540</span><span>v1.0.3</span><span class="pc">DevOps &amp; SSH</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="productivity">
+  <div class="section-head">
+    <h2>Productivity <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(4)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">FA</div>
+    <div>
+      <a class="pname" href="../p/agy-fast/">agy-fast</a>
+      <div class="powner">INK-Q/agy-fast</div>
+    </div>
+  </div>
+  <p>Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 96</span><span>v0.3.5</span><span class="pc">Productivity</span></div>
+</li>
+<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 84</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 120</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="agy-powertools agy powertools agy-community ui productivity ui telemetry branch subagent codex claude dashboard shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（codex / claude code / direct api）、上下文遥测与用量面板。 native ui enhancements, session branching, external subagent delegation (codex / claude code / direct api), context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-powertools/">Agy Powertools</a>
+      <div class="powner">agy-community/agy-powertools</div>
+    </div>
+  </div>
+  <p>Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 110</span><span>v2.20.0</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="memory">
+  <div class="section-head">
+    <h2>Memory &amp; Context <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(2)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 84</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 120</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="ui">
+  <div class="section-head">
+    <h2>UI &amp; Workflow <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(1)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-powertools agy powertools agy-community ui productivity ui telemetry branch subagent codex claude dashboard shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（codex / claude code / direct api）、上下文遥测与用量面板。 native ui enhancements, session branching, external subagent delegation (codex / claude code / direct api), context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-powertools/">Agy Powertools</a>
+      <div class="powner">agy-community/agy-powertools</div>
+    </div>
+  </div>
+  <p>Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 110</span><span>v2.20.0</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="marketplace">
+  <div class="section-head">
+    <h2>Plugin Market <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(1)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-market/">AGY Market</a>
+      <div class="powner">Yawanaika/agy-market</div>
+    </div>
+  </div>
+  <p>Visual community plugin marketplace &amp; manager for Google Antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 15</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">Plugin Market</span></div>
+</li>
+  </ul>
+</section>
+<section class="section browse-cat" id="utility">
+  <div class="section-head">
+    <h2>Utilities <small style="color:var(--ink3);font-size:.85rem;font-weight:500;">(2)</small></h2>
+  </div>
+  <ul class="pgrid">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-sshtool/">AGY SSH Tool</a>
+      <div class="powner">Yawanaika/agy-sshtool</div>
+    </div>
+  </div>
+  <p>Native SSH &amp; SFTP MCP server and interactive xterm.js console for Google Antigravity: persistent ssh2 pool, ProxyJump, visual SFTP browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 38</span><span>↓ 540</span><span>v1.0.3</span><span class="pc">DevOps &amp; SSH</span></div>
+</li>
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../p/agy-market/">AGY Market</a>
+      <div class="powner">Yawanaika/agy-market</div>
+    </div>
+  </div>
+  <p>Visual community plugin marketplace &amp; manager for Google Antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics.</p>
+  <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 15</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">Plugin Market</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../plugins.json">Catalog JSON: plugins.json</a> · <a href="../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+<script>
+(() => {
+  const qEl = document.getElementById('browse-q');
+  const capEl = document.getElementById('browse-cap');
+  const appBtn = document.getElementById('browse-mcpapp');
+  const countEl = document.getElementById('browse-count');
+  const emptyEl = document.getElementById('browse-empty');
+  const cats = [...document.querySelectorAll('section.browse-cat')].map((el) => ({
+    el,
+    cards: [...el.querySelectorAll('li.pcard')],
+  }));
+  let onlyApp = false;
+  const tpl = "Showing {SHOWN} of {TOTAL} plugins";
+  const totalUnique = 7;
+
+  const apply = () => {
+    const q = (qEl.value || '').trim().toLowerCase();
+    const cap = capEl.value || '';
+    const seen = new Set();
+    for (const { el, cards } of cats) {
+      let visibleInCat = 0;
+      for (const card of cards) {
+        const blob = card.dataset.search || '';
+        const caps = (card.dataset.caps || '').split(',');
+        const isApp = card.dataset.mcpapp === '1';
+        const hit = (!q || blob.includes(q)) && (!cap || caps.includes(cap)) && (!onlyApp || isApp);
+        card.hidden = !hit;
+        if (hit) {
+          visibleInCat += 1;
+          const link = card.querySelector('a.pname');
+          if (link) seen.add(link.getAttribute('href'));
+        }
+      }
+      el.hidden = visibleInCat === 0;
+    }
+    countEl.textContent = tpl.replace('{SHOWN}', String(seen.size)).replace('{TOTAL}', String(totalUnique));
+    emptyEl.hidden = seen.size > 0;
+  };
+
+  qEl.addEventListener('input', apply);
+  capEl.addEventListener('change', apply);
+  appBtn.addEventListener('click', () => {
+    onlyApp = !onlyApp;
+    appBtn.classList.toggle('active', onlyApp);
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

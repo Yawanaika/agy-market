@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Guide — AGY Market</title>
+<meta name="description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/install/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/install/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/install/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/install/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install Guide — AGY Market">
+<meta property="og:description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/install/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../">
+      <img src="../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../browse/">Browse Plugins</a>
+      <a href="../install/" class="active">Install Guide</a>
+      <a href="../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../zh/install/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="prose">
+  <h1>Install & Troubleshooting Guide</h1>
+  <p class="lead">Get AGY Market running in Google Antigravity in under a minute, host your own catalog, and fix common plugin issues.</p>
+
+  <h2>1. Install via npm (Recommended)</h2>
+  <pre><code>npm install -g agy-market
+agy-market install</code></pre>
+  <p>This copies the plugin bundle to <code>~/.gemini/config/plugins/agy-market</code> while keeping persistent state in <code>~/.gemini/antigravity/plugin_data/agy-market</code>.</p>
+
+  <h2>2. Local Source Symlink Mode (Development)</h2>
+  <pre><code>git clone https://github.com/Yawanaika/agy-market.git
+cd agy-market
+npm install
+npm run build
+node bin/cli.mjs install --link</code></pre>
+
+  <h2>3. Enable & Launch the Console</h2>
+  <ul>
+    <li>Open Antigravity <strong>Customizations</strong> and ensure <strong>AGY Market</strong> is enabled.</li>
+    <li>Open <strong>AGY Market</strong> from the left sidebar or the side-pane <code>+</code> menu.</li>
+    <li>Or ask your agent directly: “Open AGY Market” or “Find an Antigravity plugin for SSH terminals”.</li>
+  </ul>
+
+  <h2>4. Build & Preview the Web Storefront</h2>
+  <pre><code>npm run build:site
+npm run serve:site   # or: agy-market web --port 4173</code></pre>
+  <p>The generated <code>docs/</code> folder is a zero-dependency static site plus <code>plugins.json</code> ready for GitHub Pages or Cloudflare Pages.</p>
+
+  <h2>5. Troubleshooting</h2>
+  <ul>
+    <li><strong>MCP server fails with <code>initialize: EOF</code></strong>: Ensure <code>npm run build</code> ran and symlinked entrypoints resolve via <code>fs.realpathSync</code> (already handled in <code>agy-market</code>).</li>
+    <li><strong>Plugin not showing up</strong>: Run <strong>Diagnostics</strong> in AGY Market to catch duplicate <code>plugin.json</code> names (silently dropped by Antigravity) or missing build artifacts.</li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../plugins.json">Catalog JSON: plugins.json</a> · <a href="../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

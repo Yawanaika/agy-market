@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agy-fast — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/agy-fast/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/agy-fast/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/agy-fast/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/agy-fast/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="agy-fast — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-fast/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"agy-fast","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.5","description":"Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.","url":"https://yawanaika.github.io/agy-market/p/agy-fast/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/agy-fast/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>agy-fast</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">FA</div>
+      <div>
+        <h1>agy-fast</h1>
+        <div class="powner">INK-Q/agy-fast · v0.3.5</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#productivity">Productivity</a>
+      <span class="badge">performance</span><span class="badge">latency</span><span class="badge">batch</span><span class="badge">search</span><span class="badge">edit</span><span class="badge">outline</span><span class="badge">productivity</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>agy-fast</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the agy-fast plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the agy-fast plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: INK-Q/agy-fast</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: INK-Q/agy-fast">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-warn">Shell</span><span class="badge badge-accent">FS Read</span><span class="badge badge-warn">FS Write</span><span class="badge badge-accent">Hooks</span><span class="badge badge-accent">MCP Server</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>MCP Servers: fast</li><li>Rules: rules/AGENTS.md</li><li>Lifecycle Hooks (hooks.json)</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>INK-Q</dd>
+        <dt>Version</dt><dd>v0.3.5</dd>
+        <dt>Stars</dt><dd>★ 96</dd>
+        
+        <dt>Listed</dt><dd>2026-12-01</dd>
+        <dt>Catalog Source</dt><dd>Curated AGY Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/INK-Q/agy-fast" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">ME</div>
+    <div>
+      <a class="pname" href="../../p/agy-memory/">agy-memory</a>
+      <div class="powner">maxLWS/agy-memory</div>
+    </div>
+  </div>
+  <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 84</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">CO</div>
+    <div>
+      <a class="pname" href="../../p/context-mode/">Context Mode</a>
+      <div class="powner">Domush/context-mode</div>
+    </div>
+  </div>
+  <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
+  <div class="pmeta"><span>★ 120</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+</li>
+<li class="pcard" data-search="agy-powertools agy powertools agy-community ui productivity ui telemetry branch subagent codex claude dashboard shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（codex / claude code / direct api）、上下文遥测与用量面板。 native ui enhancements, session branching, external subagent delegation (codex / claude code / direct api), context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar">AG</div>
+    <div>
+      <a class="pname" href="../../p/agy-powertools/">Agy Powertools</a>
+      <div class="powner">agy-community/agy-powertools</div>
+    </div>
+  </div>
+  <p>Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 110</span><span>v2.20.0</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

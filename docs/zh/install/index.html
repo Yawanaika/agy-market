@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装指南 — AGY 插件市场</title>
+<meta name="description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/install/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/install/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/install/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/install/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="安装指南 — AGY 插件市场">
+<meta property="og:description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/install/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../zh/">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../zh/browse/">浏览插件</a>
+      <a href="../../zh/install/" class="active">安装指南</a>
+      <a href="../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../install/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="prose">
+  <h1>安装与使用指南</h1>
+  <p class="lead">一分钟将 AGY Market 装进 Google Antigravity，并了解如何管理目录源、开发调试和排查常见启动问题。</p>
+
+  <h2>1. 通过 npm 安装（推荐）</h2>
+  <pre><code>npm install -g agy-market
+agy-market install</code></pre>
+  <p>安装命令会将插件包复制到 <code>~/.gemini/config/plugins/agy-market</code>（数据持久化目录位于 <code>~/.gemini/antigravity/plugin_data/agy-market</code>）。</p>
+
+  <h2>2. 本地源码软链接开发</h2>
+  <pre><code>git clone https://github.com/Yawanaika/agy-market.git
+cd agy-market
+npm install
+npm run build
+node bin/cli.mjs install --link</code></pre>
+
+  <h2>3. 启用与打开可视化市场</h2>
+  <ul>
+    <li>打开 Antigravity 的 <strong>Customizations</strong> 页面，确认 <strong>AGY Market</strong> 已开启。</li>
+    <li>在左侧边栏或辅助面板的 <code>+</code> 菜单中选择 <strong>AGY Market</strong> 即可打开交互式控制台。</li>
+    <li>也可以直接在对话中说：「打开 AGY Market」或「帮我找一个数据库插件」。</li>
+  </ul>
+
+  <h2>4. 预览或托管 Web 展示端</h2>
+  <pre><code>npm run build:site
+npm run serve:site   # 或 agy-market web --port 4173</code></pre>
+  <p>生成的 <code>docs/</code> 目录包含完整双语静态站和 <code>plugins.json</code>，可直接部署到 GitHub Pages 或 Cloudflare Pages。</p>
+
+  <h2>5. 常见问题排查</h2>
+  <ul>
+    <li><strong>MCP 服务启动报 <code>initialize: EOF</code></strong>：确认已执行 <code>npm run build</code> 且插件入口支持软链接真实路径解析（<code>agy-market</code> 已内置 <code>fs.realpathSync</code> 保护）。</li>
+    <li><strong>插件装好但未出现</strong>：在 AGY Market 的「诊断」页检查是否存在同名 <code>plugin.json</code> 冲突（Antigravity 会静默丢弃后发现的同名插件）。</li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../plugins.json">目录索引：plugins.json</a> · <a href="../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

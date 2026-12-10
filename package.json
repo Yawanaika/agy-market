@@ -39,6 +39,8 @@
     "assets/",
     "rules/",
     "skills/",
+    "site/",
+    "scripts/",
     "plugin.json",
     "mcp_config.json",
     "README.md",
@@ -55,10 +57,12 @@
     "build": "npm run build:server && npm run build:app",
     "build:server": "tsc -p tsconfig.server.json",
     "build:app": "vite build",
+    "build:site": "node scripts/build-site.mjs",
+    "serve:site": "node scripts/serve-site.mjs",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.app.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+    "prepublishOnly": "npm run typecheck && npm run build && npm run build:site && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

@@ -32,11 +32,23 @@ node bin/cli.mjs install --link
 
 Then open Antigravity **Customizations** to enable **AGY Market**, or open the **AGY Market** entrypoint from the sidebar / side-pane `+` menu.
 
+## Web Storefront (Static Showcase Site)
+
+Inspired by `dshmarket.com`, `agy-market` includes a bilingual (English + Chinese) static web storefront generator with instant filtering, per-plugin detail pages, static capability disclosures, ecosystem stats report, dark/light theme toggle, and a machine-readable `plugins.json` catalog feed:
+
+```bash
+npm run build:site      # Generates static site + plugins.json in docs/
+npm run serve:site      # Local preview at http://127.0.0.1:4173/ (and /zh/)
+# Or via CLI:
+node bin/cli.mjs web --port 4173
+```
+
 ## Development
 
 ```bash
 npm run typecheck
 npm run build
+npm run build:site
 npm test
 ```
 

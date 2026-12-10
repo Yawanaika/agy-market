@@ -1,0 +1,462 @@
+{
+  "schema": "agy-market/catalog/v1",
+  "generatedAt": "2026-12-10T12:04:51.042Z",
+  "count": 7,
+  "categories": {
+    "database": {
+      "zh": "数据库",
+      "en": "Database"
+    },
+    "devops": {
+      "zh": "运维与终端",
+      "en": "DevOps & SSH"
+    },
+    "productivity": {
+      "zh": "效率加速",
+      "en": "Productivity"
+    },
+    "memory": {
+      "zh": "记忆与上下文",
+      "en": "Memory & Context"
+    },
+    "ui": {
+      "zh": "界面增强",
+      "en": "UI & Workflow"
+    },
+    "cloud": {
+      "zh": "云与部署",
+      "en": "Cloud & Deploy"
+    },
+    "marketplace": {
+      "zh": "插件管理",
+      "en": "Plugin Market"
+    },
+    "security": {
+      "zh": "安全审计",
+      "en": "Security"
+    },
+    "testing": {
+      "zh": "测试与质量",
+      "en": "Testing & QA"
+    },
+    "utility": {
+      "zh": "工具集",
+      "en": "Utilities"
+    }
+  },
+  "plugins": [
+    {
+      "id": "agy-dbtool",
+      "name": "agy-dbtool",
+      "displayName": "AGY DB Tool",
+      "owner": "Yawanaika",
+      "url": "https://github.com/Yawanaika/agy-dbtool",
+      "homepage": "https://github.com/Yawanaika/agy-dbtool#readme",
+      "categories": [
+        "database",
+        "devops"
+      ],
+      "description": {
+        "zh": "Antigravity 专属多数据库 MCP 服务与交互式控制台：支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB，提供项目级 ro/rw 授权、高危确认、CodeMirror SQL 控制台与跨库数据迁移。",
+        "en": "Multi-database MCP server & interactive MCP App console for Google Antigravity: MySQL, PostgreSQL, SQLite, Redis, and MongoDB with project-scoped ro/rw grants, danger confirmation, CodeMirror SQL console, and cross-DB data transfer."
+      },
+      "npm": "agy-dbtool",
+      "github": "Yawanaika/agy-dbtool",
+      "version": "1.0.2",
+      "stars": 42,
+      "downloads": 680,
+      "keywords": [
+        "database",
+        "mysql",
+        "postgresql",
+        "sqlite",
+        "redis",
+        "mongodb",
+        "sql",
+        "mcp-app"
+      ],
+      "components": {
+        "skills": [
+          "db-admin"
+        ],
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "mcpServers": [
+          "dbtool"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": true
+      },
+      "capabilities": [
+        "network",
+        "fs-read",
+        "fs-write",
+        "credentials",
+        "mcp-server",
+        "mcp-app"
+      ],
+      "capabilityRedLines": [
+        "Reads credentials/secrets and makes network connections / 读取凭据或密钥并具备联网能力"
+      ],
+      "addedAt": "2026-12-08",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "agy-sshtool",
+      "name": "agy-sshtool",
+      "displayName": "AGY SSH Tool",
+      "owner": "Yawanaika",
+      "url": "https://github.com/Yawanaika/agy-sshtool",
+      "homepage": "https://github.com/Yawanaika/agy-sshtool#readme",
+      "categories": [
+        "devops",
+        "utility"
+      ],
+      "description": {
+        "zh": "原生 SSH & SFTP MCP 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、ProxyJump 跳板机、可视化 SFTP 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。",
+        "en": "Native SSH & SFTP MCP server and interactive xterm.js console for Google Antigravity: persistent ssh2 pool, ProxyJump, visual SFTP browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs."
+      },
+      "npm": "agy-sshtool",
+      "github": "Yawanaika/agy-sshtool",
+      "version": "1.0.3",
+      "stars": 38,
+      "downloads": 540,
+      "keywords": [
+        "ssh",
+        "sftp",
+        "terminal",
+        "xterm",
+        "tunnel",
+        "proxyjump",
+        "linux",
+        "devops",
+        "mcp-app"
+      ],
+      "components": {
+        "skills": [
+          "ssh-admin"
+        ],
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "mcpServers": [
+          "sshtool"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": true
+      },
+      "capabilities": [
+        "network",
+        "fs-read",
+        "fs-write",
+        "credentials",
+        "mcp-server",
+        "mcp-app"
+      ],
+      "capabilityRedLines": [
+        "Reads credentials/secrets and makes network connections / 读取凭据或密钥并具备联网能力"
+      ],
+      "addedAt": "2026-12-09",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "agy-fast",
+      "name": "agy-fast",
+      "displayName": "agy-fast",
+      "owner": "INK-Q",
+      "url": "https://github.com/INK-Q/agy-fast",
+      "homepage": "https://github.com/INK-Q/agy-fast",
+      "categories": [
+        "productivity"
+      ],
+      "description": {
+        "zh": "大幅降低 Antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。",
+        "en": "Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots."
+      },
+      "npm": null,
+      "github": "INK-Q/agy-fast",
+      "version": "0.3.5",
+      "stars": 96,
+      "downloads": null,
+      "keywords": [
+        "performance",
+        "latency",
+        "batch",
+        "search",
+        "edit",
+        "outline",
+        "productivity"
+      ],
+      "components": {
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "hooks": true,
+        "mcpServers": [
+          "fast"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": false
+      },
+      "capabilities": [
+        "shell",
+        "fs-read",
+        "fs-write",
+        "hooks",
+        "mcp-server"
+      ],
+      "addedAt": "2026-12-01",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "agy-memory",
+      "name": "agy-memory",
+      "displayName": "agy-memory",
+      "owner": "maxLWS",
+      "url": "https://github.com/maxLWS/agy-memory",
+      "homepage": "https://github.com/maxLWS/agy-memory",
+      "categories": [
+        "memory",
+        "productivity"
+      ],
+      "description": {
+        "zh": "面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。",
+        "en": "Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions."
+      },
+      "npm": null,
+      "github": "maxLWS/agy-memory",
+      "version": "0.4.2",
+      "stars": 84,
+      "downloads": null,
+      "keywords": [
+        "memory",
+        "blackboard",
+        "history",
+        "archive",
+        "conversations",
+        "search",
+        "swarm"
+      ],
+      "components": {
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "hooks": true,
+        "mcpServers": [
+          "memory"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": false
+      },
+      "capabilities": [
+        "fs-read",
+        "fs-write",
+        "hooks",
+        "mcp-server"
+      ],
+      "addedAt": "2026-12-02",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "context-mode",
+      "name": "context-mode",
+      "displayName": "Context Mode",
+      "owner": "Domush",
+      "url": "https://github.com/Domush/antigravity-plugin-context-mode",
+      "homepage": "https://github.com/Domush/antigravity-plugin-context-mode#readme",
+      "categories": [
+        "memory",
+        "productivity"
+      ],
+      "description": {
+        "zh": "Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。",
+        "en": "Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat."
+      },
+      "npm": null,
+      "github": "Domush/antigravity-plugin-context-mode",
+      "version": "2.1.1",
+      "stars": 120,
+      "downloads": null,
+      "keywords": [
+        "context",
+        "fts5",
+        "sqlite",
+        "sandbox",
+        "logs",
+        "token-savings",
+        "hooks"
+      ],
+      "components": {
+        "skills": [
+          "context-mode"
+        ],
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "hooks": true,
+        "mcpServers": [
+          "ctx"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": false
+      },
+      "capabilities": [
+        "shell",
+        "fs-read",
+        "fs-write",
+        "hooks",
+        "mcp-server"
+      ],
+      "addedAt": "2026-12-03",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "agy-powertools",
+      "name": "agy-powertools",
+      "displayName": "Agy Powertools",
+      "owner": "agy-community",
+      "url": "https://github.com/agy-community/agy-powertools",
+      "categories": [
+        "ui",
+        "productivity"
+      ],
+      "description": {
+        "zh": "Antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（Codex / Claude Code / Direct API）、上下文遥测与用量面板。",
+        "en": "Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0."
+      },
+      "npm": null,
+      "github": "agy-community/agy-powertools",
+      "version": "2.20.0",
+      "stars": 110,
+      "downloads": null,
+      "keywords": [
+        "ui",
+        "telemetry",
+        "branch",
+        "subagent",
+        "codex",
+        "claude",
+        "dashboard"
+      ],
+      "components": {
+        "skills": [
+          "branch-session",
+          "external-subagent"
+        ],
+        "mcpServers": [
+          "external"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": false
+      },
+      "capabilities": [
+        "shell",
+        "network",
+        "fs-read",
+        "env",
+        "mcp-server"
+      ],
+      "capabilityRedLines": [
+        "Executes shell commands and makes network connections / 可执行本地命令并联网"
+      ],
+      "addedAt": "2026-12-05",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    },
+    {
+      "id": "agy-market",
+      "name": "agy-market",
+      "displayName": "AGY Market",
+      "owner": "Yawanaika",
+      "url": "https://github.com/Yawanaika/agy-market",
+      "homepage": "https://github.com/Yawanaika/agy-market#readme",
+      "categories": [
+        "marketplace",
+        "utility"
+      ],
+      "description": {
+        "zh": "Google Antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。",
+        "en": "Visual community plugin marketplace & manager for Google Antigravity: multi-source discovery, smart search & recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics."
+      },
+      "npm": "agy-market",
+      "github": "Yawanaika/agy-market",
+      "version": "1.0.0",
+      "stars": 15,
+      "downloads": 120,
+      "keywords": [
+        "market",
+        "marketplace",
+        "plugin-manager",
+        "discovery",
+        "backup",
+        "diagnostics",
+        "mcp-app"
+      ],
+      "components": {
+        "skills": [
+          "agy-market"
+        ],
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "mcpServers": [
+          "market"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": true
+      },
+      "capabilities": [
+        "shell",
+        "network",
+        "fs-read",
+        "fs-write",
+        "mcp-server",
+        "mcp-app"
+      ],
+      "addedAt": "2026-12-10",
+      "source": {
+        "id": "builtin",
+        "label": {
+          "zh": "内置精选目录",
+          "en": "Curated AGY Catalog"
+        }
+      }
+    }
+  ]
+}

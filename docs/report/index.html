@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem Report — AGY Market</title>
+<meta name="description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/report/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/report/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/report/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/report/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecosystem Report — AGY Market">
+<meta property="og:description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/report/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../">
+      <img src="../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../browse/">Browse Plugins</a>
+      <a href="../install/">Install Guide</a>
+      <a href="../report/" class="active">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../zh/report/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="prose">
+  <h1>Antigravity Plugin Ecosystem Report</h1>
+  <p class="lead">Automatically generated breakdown of categories, bundled components, and static capability disclosures across 7 curated plugins.</p>
+
+  <h2>Component Adoption</h2>
+  <table>
+    <thead><tr><th>Component</th><th class="num">Plugins</th><th class="num">Share</th></tr></thead>
+    <tbody>
+      <tr><td>MCP Server (<code>mcp_config.json</code>)</td><td class="num">7</td><td class="num">100%</td></tr>
+      <tr><td>Interactive MCP App (SEP-1865 UI)</td><td class="num">3</td><td class="num">43%</td></tr>
+      <tr><td>Agent Skills (<code>skills/*/SKILL.md</code>)</td><td class="num">5</td><td class="num">71%</td></tr>
+      <tr><td>Lifecycle Hooks (<code>hooks.json</code>)</td><td class="num">3</td><td class="num">43%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Categories</h2>
+  <table>
+    <thead><tr><th>Category</th><th class="num">Count</th><th>Distribution</th></tr></thead>
+    <tbody>
+      <tr><td>Productivity</td><td class="num">4</td><td><div class="bar-track"><div class="bar-fill" style="width:57%"></div></div></td></tr><tr><td>DevOps &amp; SSH</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>Memory &amp; Context</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>Utilities</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>Database</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>UI &amp; Workflow</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>Plugin Market</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Static Capability Breakdown</h2>
+  <table>
+    <thead><tr><th>Capability</th><th class="num">Count</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><td>FS Read (<code>fs-read</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>MCP Server (<code>mcp-server</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>FS Write (<code>fs-write</code>)</td><td class="num">6</td><td>86%</td></tr><tr><td>Shell (<code>shell</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>Network (<code>network</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>Hooks (<code>hooks</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>MCP App UI (<code>mcp-app</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>Credentials (<code>credentials</code>)</td><td class="num">2</td><td>29%</td></tr><tr><td>Env Vars (<code>env</code>)</td><td class="num">1</td><td>14%</td></tr>
+    </tbody>
+  </table>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../plugins.json">Catalog JSON: plugins.json</a> · <a href="../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

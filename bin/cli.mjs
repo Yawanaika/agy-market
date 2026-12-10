@@ -35,6 +35,7 @@ Usage:
   agy-market uninstall [options]   Remove installed AGY plugin bundle (preserves user data)
   agy-market status [options]      Show installation status and data directory
   agy-market serve [args...]       Start the MCP stdio server directly (e.g. --data-dir=...)
+  agy-market web [--port 4173]     Build (if needed) and preview the bilingual Web Storefront locally
 
 Options:
   --target <dir>                   Override plugin install directory
@@ -186,6 +187,26 @@ function cmdServe(args) {
   });
 }
 
+function cmdWeb(args) {
+  const serveScript = path.join(PKG_ROOT, 'scripts', 'serve-site.mjs');
+  if (!fs.existsSync(serveScript)) {
+    console.error('[agy-market] Web storefront script not found at scripts/serve-site.mjs.');
+    process.exit(1);
+  }
+  const child = spawn(process.execPath, [serveScript, ...args], {
+    stdio: 'inherit',
+  });
+  for (const sig of ['SIGINT', 'SIGTERM']) {
+    process.on(sig, () => {
+      if (!child.killed) child.kill(sig);
+    });
+  }
+  child.on('exit', (code, signal) => {
+    if (signal) process.kill(process.pid, signal);
+    process.exit(code ?? 0);
+  });
+}
+
 const argv = process.argv.slice(2);
 const cmd = argv[0];
 const rest = argv.slice(1);
@@ -202,6 +223,8 @@ if (!cmd || cmd === '-h' || cmd === '--help' || cmd === 'help') {
   cmdStatus(rest);
 } else if (cmd === 'serve') {
   cmdServe(rest);
+} else if (cmd === 'web') {
+  cmdWeb(rest);
 } else {
   console.error(`[agy-market] Unknown command: ${cmd}`);
   printHelp();

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 36" fill="none">
+  <defs>
+    <linearGradient id="wm-bg" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="url(#wm-bg)"/>
+  <path d="M8.5 13C8.5 11.343 9.843 10 11.5 10H24.5C26.157 10 27.5 11.343 27.5 13V13.8C27.5 14.9 26.6 15.8 25.5 15.8H10.5C9.4 15.8 8.5 14.9 8.5 13.8V13Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="9.5" y="18" width="7.6" height="9.5" rx="2.2" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="19.3" y="18" width="7.2" height="4.2" rx="1.6" fill="#93C5FD"/>
+  <rect x="19.3" y="23.8" width="7.2" height="3.7" rx="1.5" fill="#FFFFFF" fill-opacity="0.88"/>
+  <circle cx="13.3" cy="22.8" r="1.7" fill="#2563EB"/>
+  <text x="44" y="24.5" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="18" font-weight="800" letter-spacing="-0.02em">agy-market</text>
+</svg>

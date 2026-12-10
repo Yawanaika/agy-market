@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yawanaika.github.io/agy-market/sitemap.xml

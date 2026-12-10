@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私与安全 — AGY 插件市场</title>
+<meta name="description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/privacy/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/privacy/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/privacy/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="隐私与安全 — AGY 插件市场">
+<meta property="og:description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/privacy/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../zh/">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../zh/browse/">浏览插件</a>
+      <a href="../../zh/install/">安装指南</a>
+      <a href="../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../privacy/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="prose">
+  <h1>隐私与安全说明</h1>
+  <p class="lead">AGY Market 默认零遥测、零追踪，所有本地状态只保存在你的设备中。</p>
+  <h2>本地数据存放位置</h2>
+  <ul>
+    <li>插件目录：<code>~/.gemini/config/plugins/</code></li>
+    <li>市场数据（收藏、分组、备注、自定义目录源与脱敏审计日志）：<code>~/.gemini/antigravity/plugin_data/agy-market/</code>（文件权限 <code>0600</code>）。</li>
+  </ul>
+  <h2>安全边界</h2>
+  <ul>
+    <li><strong>永不手改 config.json</strong>：绝不直接写入 <code>~/.gemini/config/config.json</code>。</li>
+    <li><strong>构建脚本默认禁用</strong>：通过 npm 安装插件依赖时默认附加 <code>--ignore-scripts</code>。</li>
+    <li><strong>AI 写入二次确认</strong>：通过 MCP 工具执行安装、更新、卸载、恢复与清理时，强制校验一次性 SHA-256 <code>challengeId</code>。</li>
+    <li><strong>云同步防护</strong>：WebDAV 仅允许 HTTPS 且解析 DNS 拒绝内网/回环 IP（防 SSRF），密码不落盘浏览器；GitHub Gist 鉴权请求始终直连 <code>api.github.com</code>，绝不经过第三方加速代理。</li>
+    <li><strong>日志脱敏</strong>：导出的诊断日志会自动打码用户 Home 路径、GitHub/npm Token 与 Bearer 凭据。</li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../plugins.json">目录索引：plugins.json</a> · <a href="../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

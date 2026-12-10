@@ -32,11 +32,23 @@ node bin/cli.mjs install --link
 
 随后在 Antigravity 的 **Customizations** 页面启用 **AGY Market**，即可从左侧边栏或侧边栏 `+` 菜单一键打开可视化市场控制台。
 
+## Web 展示端（静态插件商店站点）
+
+参考 `dshmarket.com`，`agy-market` 内置中英双语静态 Web 展示端生成器，支持首页精选与最新收录、全部插件即时筛选、独立插件详情页与装前能力披露、生态统计报告、亮/暗主题切换，并同步输出可被 AGY Market 直接订阅的 `plugins.json`：
+
+```bash
+npm run build:site      # 在 docs/ 生成完整静态站与 plugins.json
+npm run serve:site      # 本地预览 http://127.0.0.1:4173/（中文页 /zh/）
+# 或通过 CLI：
+node bin/cli.mjs web --port 4173
+```
+
 ## 开发与测试
 
 ```bash
 npm run typecheck
 npm run build
+npm run build:site
 npm test
 ```
 

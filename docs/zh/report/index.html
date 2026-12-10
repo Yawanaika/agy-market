@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生态报告 — AGY 插件市场</title>
+<meta name="description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/report/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/report/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/report/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/report/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生态报告 — AGY 插件市场">
+<meta property="og:description" content="在 Google Antigravity 内直接逛社区插件、中英智能找插件、装前静态能力与安全扫描、一键安装更新，并提供分组备注、备份同步与冲突诊断。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/report/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../zh/">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../zh/browse/">浏览插件</a>
+      <a href="../../zh/install/">安装指南</a>
+      <a href="../../zh/report/" class="active">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../report/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="prose">
+  <h1>Antigravity 插件生态报告</h1>
+  <p class="lead">基于当前目录中 7 款精选社区插件自动生成的结构与安全能力统计。</p>
+
+  <h2>组件形态分布</h2>
+  <table>
+    <thead><tr><th>组件类型</th><th class="num">数量</th><th class="num">占比</th></tr></thead>
+    <tbody>
+      <tr><td>MCP Server (<code>mcp_config.json</code>)</td><td class="num">7</td><td class="num">100%</td></tr>
+      <tr><td>Interactive MCP App (SEP-1865 UI)</td><td class="num">3</td><td class="num">43%</td></tr>
+      <tr><td>Agent Skills (<code>skills/*/SKILL.md</code>)</td><td class="num">5</td><td class="num">71%</td></tr>
+      <tr><td>Lifecycle Hooks (<code>hooks.json</code>)</td><td class="num">3</td><td class="num">43%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>分类统计</h2>
+  <table>
+    <thead><tr><th>分类</th><th class="num">插件数</th><th>分布</th></tr></thead>
+    <tbody>
+      <tr><td>效率加速</td><td class="num">4</td><td><div class="bar-track"><div class="bar-fill" style="width:57%"></div></div></td></tr><tr><td>运维与终端</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>记忆与上下文</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>工具集</td><td class="num">2</td><td><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div></td></tr><tr><td>数据库</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>界面增强</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr><tr><td>插件管理</td><td class="num">1</td><td><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></td></tr>
+    </tbody>
+  </table>
+
+  <h2>静态能力披露分布</h2>
+  <table>
+    <thead><tr><th>能力标签</th><th class="num">插件数</th><th>占比</th></tr></thead>
+    <tbody>
+      <tr><td>读取文件 (<code>fs-read</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>MCP 服务 (<code>mcp-server</code>)</td><td class="num">7</td><td>100%</td></tr><tr><td>写入文件 (<code>fs-write</code>)</td><td class="num">6</td><td>86%</td></tr><tr><td>执行命令 (<code>shell</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>网络访问 (<code>network</code>)</td><td class="num">4</td><td>57%</td></tr><tr><td>生命周期钩子 (<code>hooks</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>MCP App 面板 (<code>mcp-app</code>)</td><td class="num">3</td><td>43%</td></tr><tr><td>凭据/密钥 (<code>credentials</code>)</td><td class="num">2</td><td>29%</td></tr><tr><td>环境变量 (<code>env</code>)</td><td class="num">1</td><td>14%</td></tr>
+    </tbody>
+  </table>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../plugins.json">目录索引：plugins.json</a> · <a href="../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
