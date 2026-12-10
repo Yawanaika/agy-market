@@ -181,33 +181,115 @@ export function applyRestoreState(
   return { merged, missingPlugins: preview.missingPlugins };
 }
 
-// --- WebDAV Sync (HTTPS only, SSRF-protected; password stays ephemeral in memory) ---
+// --- WebDAV Sync (HTTPS only, SSRF-protected; supports custom headers & optional remembered 0600 credentials) ---
 
-function webdavHeaders(username?: string, password?: string): Record<string, string> {
+const HEADER_NAME_RE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+const FORBIDDEN_CUSTOM_HEADERS = new Set([
+  'host',
+  'content-length',
+  'transfer-encoding',
+  'connection',
+  'keep-alive',
+  'upgrade',
+  'te',
+  'trailer',
+  'proxy-authorization',
+]);
+const MAX_CUSTOM_HEADERS = 20;
+
+export function sanitizeWebdavHeaders(raw?: Record<string, unknown>): Record<string, string> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const entries = Object.entries(raw);
+  if (entries.length > MAX_CUSTOM_HEADERS) {
+    throw new Error(`Too many custom WebDAV headers (max ${MAX_CUSTOM_HEADERS}) / 自定义 Header 数量超出上限`);
+  }
+  const out: Record<string, string> = {};
+  const seenLower = new Map<string, string>();
+  for (const [rawKey, rawVal] of entries) {
+    const key = rawKey.trim();
+    if (!key) continue;
+    if (!HEADER_NAME_RE.test(key)) {
+      throw new Error(`Invalid WebDAV header name "${key}" / 无效的 Header 名称`);
+    }
+    const lower = key.toLowerCase();
+    if (FORBIDDEN_CUSTOM_HEADERS.has(lower)) {
+      throw new Error(`Forbidden WebDAV header "${key}" / 不允许设置受保护的 Header "${key}"`);
+    }
+    const val = typeof rawVal === 'string' ? rawVal.trim() : String(rawVal ?? '').trim();
+    if (/[\r\n\0]/.test(val)) {
+      throw new Error(`Header "${key}" contains invalid control characters / Header 值包含非法换行符`);
+    }
+    if (!val) continue;
+    const prevKey = seenLower.get(lower);
+    if (prevKey && prevKey !== key) delete out[prevKey];
+    seenLower.set(lower, key);
+    out[key] = val;
+  }
+  return out;
+}
+
+export function buildWebdavHeaders(opts: {
+  username?: string;
+  password?: string;
+  headers?: Record<string, string>;
+  defaultContentType?: string;
+}): Record<string, string> {
+  const custom = sanitizeWebdavHeaders(opts.headers);
+  const customLowerKeys = new Set(Object.keys(custom).map((k) => k.toLowerCase()));
   const headers: Record<string, string> = {};
-  if (username || password) {
-    const token = Buffer.from(`${username ?? ''}:${password ?? ''}`, 'utf8').toString('base64');
+
+  if (opts.defaultContentType && !customLowerKeys.has('content-type')) {
+    headers['Content-Type'] = opts.defaultContentType;
+  }
+
+  // Only add Basic Authorization when caller did not already provide a custom Authorization header
+  if ((opts.username || opts.password) && !customLowerKeys.has('authorization')) {
+    const token = Buffer.from(`${opts.username ?? ''}:${opts.password ?? ''}`, 'utf8').toString('base64');
     headers['Authorization'] = `Basic ${token}`;
   }
-  return headers;
+
+  return { ...headers, ...custom };
+}
+
+function webdavSecretsToRedact(opts: { password?: string; headers?: Record<string, string> }): string[] {
+  const secrets: string[] = [];
+  if (opts.password) secrets.push(opts.password);
+  if (opts.headers) {
+    for (const v of Object.values(opts.headers)) {
+      if (typeof v === 'string' && v.length >= 4) secrets.push(v);
+    }
+  }
+  return secrets;
 }
 
 export async function pushBackupWebDav(
   backup: MarketBackup,
-  opts: { url: string; username?: string; password?: string },
+  opts: {
+    url: string;
+    username?: string;
+    password?: string;
+    headers?: Record<string, string>;
+    fetchImpl?: typeof fetch;
+  },
 ): Promise<{ ok: boolean; status: number }> {
   const parsed = await assertSafeRemoteHttpsUrl(opts.url);
-  const res = await fetchWithTimeout(parsed.toString(), {
+  const reqHeaders = buildWebdavHeaders({
+    username: opts.username,
+    password: opts.password,
+    headers: opts.headers,
+    defaultContentType: 'application/json; charset=utf-8',
+  });
+  const init: RequestInit & { timeoutMs?: number } = {
     method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      ...webdavHeaders(opts.username, opts.password),
-    },
+    headers: reqHeaders,
     body: JSON.stringify(backup, null, 2),
     timeoutMs: 20_000,
-  });
+  };
+  const res = opts.fetchImpl
+    ? await opts.fetchImpl(parsed.toString(), init)
+    : await fetchWithTimeout(parsed.toString(), init);
   if (!res.ok) {
-    throw new Error(redactText(`WebDAV upload failed (HTTP ${res.status})`, [opts.password ?? '']));
+    throw new Error(redactText(`WebDAV upload failed (HTTP ${res.status})`, webdavSecretsToRedact(opts)));
   }
   return { ok: true, status: res.status };
 }
@@ -216,15 +298,25 @@ export async function pullBackupWebDav(opts: {
   url: string;
   username?: string;
   password?: string;
+  headers?: Record<string, string>;
+  fetchImpl?: typeof fetch;
 }): Promise<MarketBackup> {
   const parsed = await assertSafeRemoteHttpsUrl(opts.url);
-  const res = await fetchWithTimeout(parsed.toString(), {
-    method: 'GET',
-    headers: webdavHeaders(opts.username, opts.password),
-    timeoutMs: 20_000,
+  const reqHeaders = buildWebdavHeaders({
+    username: opts.username,
+    password: opts.password,
+    headers: opts.headers,
   });
+  const init: RequestInit & { timeoutMs?: number } = {
+    method: 'GET',
+    headers: reqHeaders,
+    timeoutMs: 20_000,
+  };
+  const res = opts.fetchImpl
+    ? await opts.fetchImpl(parsed.toString(), init)
+    : await fetchWithTimeout(parsed.toString(), init);
   if (!res.ok) {
-    throw new Error(redactText(`WebDAV download failed (HTTP ${res.status})`, [opts.password ?? '']));
+    throw new Error(redactText(`WebDAV download failed (HTTP ${res.status})`, webdavSecretsToRedact(opts)));
   }
   const json = await res.json();
   const checked = validateBackupDocument(json);

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Plugin Discussions & Q&A / 插件讨论与问答
+    url: https://github.com/Yawanaika/agy-market/discussions
+    about: Ask questions, share plugin presets, or discuss community plugins. / 提问、分享插件组合预设或讨论社区插件。
+  - name: Submit a Community Plugin / 推荐收录社区插件
+    url: https://github.com/Yawanaika/agy-market/blob/main/data/curated-seeds.json
+    about: Add your Antigravity plugin repository to data/curated-seeds.json via Pull Request. / 通过 PR 将你的 Antigravity 插件仓库添加到精选种子列表。

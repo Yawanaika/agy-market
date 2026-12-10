@@ -257,6 +257,8 @@ export interface WebdavSecretStatus {
   remembered: boolean;
   url?: string;
   username?: string;
+  /** Names (never values) of remembered custom WebDAV headers. */
+  headerNames?: string[];
   autoBackupIntervalHours: 0 | 24 | 72 | 168;
   lastAutoBackupAt?: string;
   lastAutoBackupError?: string;

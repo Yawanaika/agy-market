@@ -19,7 +19,7 @@ import {
 } from './backup/snapshot.js';
 import {
   clearWebdavSecret,
-  getWebdavPasswordFor,
+  getWebdavAuthFor,
   readWebdavSecret,
   readWebdavSecretMeta,
   writeWebdavSecret,
@@ -210,6 +210,7 @@ export class MarketService {
         url: secret.url,
         username: secret.username,
         password: secret.password,
+        headers: secret.headers,
       })
         .then(() => {
           this.store.setLastWebdavBackup({ ok: true });
@@ -693,15 +694,22 @@ export class MarketService {
       remembered: meta.remembered,
       ...(meta.url ? { url: meta.url } : {}),
       ...(meta.username !== undefined ? { username: meta.username } : {}),
+      ...(meta.headerNames ? { headerNames: meta.headerNames } : {}),
       autoBackupIntervalHours: st.settings.webdavAutoBackupIntervalHours ?? 0,
       ...(st.lastWebdavBackupAt ? { lastAutoBackupAt: st.lastWebdavBackupAt } : {}),
       ...(st.lastWebdavBackupError ? { lastAutoBackupError: st.lastWebdavBackupError } : {}),
     };
   }
 
-  saveWebdavSecret(opts: { url: string; username: string; password: string }): WebdavSecretStatus {
+  saveWebdavSecret(opts: {
+    url: string;
+    username: string;
+    password?: string;
+    headers?: Record<string, string>;
+  }): WebdavSecretStatus {
     writeWebdavSecret(this.store.dataDir, opts);
-    this.store.log('webdav_secret_save', true, opts.url, `remembered for user "${opts.username}"`, [opts.password]);
+    const secrets = [opts.password ?? '', ...Object.values(opts.headers ?? {})];
+    this.store.log('webdav_secret_save', true, opts.url, `remembered for user "${opts.username}"`, secrets);
     this.reconfigureWebdavAutoBackupScheduler();
     return this.getWebdavStatus();
   }
@@ -713,55 +721,90 @@ export class MarketService {
     return this.getWebdavStatus();
   }
 
+  private mergeWebdavHeaders(
+    remembered?: Record<string, string>,
+    provided?: Record<string, string>,
+  ): Record<string, string> | undefined {
+    const merged: Record<string, string> = {};
+    const lowerToKey = new Map<string, string>();
+    for (const source of [remembered, provided]) {
+      if (!source) continue;
+      for (const [k, v] of Object.entries(source)) {
+        const key = k.trim();
+        const val = typeof v === 'string' ? v.trim() : '';
+        if (!key || !val) continue;
+        const lower = key.toLowerCase();
+        const prev = lowerToKey.get(lower);
+        if (prev && prev !== key) delete merged[prev];
+        lowerToKey.set(lower, key);
+        merged[key] = val;
+      }
+    }
+    return Object.keys(merged).length > 0 ? merged : undefined;
+  }
+
   async webdavPush(opts: {
     url: string;
     username?: string;
     password?: string;
+    headers?: Record<string, string>;
     remember?: boolean;
     selectedDirs?: string[];
   }) {
+    const savedAuth = getWebdavAuthFor(this.store.dataDir, opts.url, opts.username ?? '');
     const effectivePassword =
-      opts.password && opts.password.length > 0
-        ? opts.password
-        : getWebdavPasswordFor(this.store.dataDir, opts.url, opts.username ?? '') ?? undefined;
+      opts.password && opts.password.length > 0 ? opts.password : savedAuth?.password;
+    const effectiveHeaders = this.mergeWebdavHeaders(savedAuth?.headers, opts.headers);
     const backup = this.exportBackup(opts.selectedDirs);
     const res = await pushBackupWebDav(backup, {
       url: opts.url,
       username: opts.username,
       password: effectivePassword,
+      headers: effectiveHeaders,
     });
-    if (opts.remember && effectivePassword) {
+    if (opts.remember && (effectivePassword || (effectiveHeaders && Object.keys(effectiveHeaders).length > 0))) {
       writeWebdavSecret(this.store.dataDir, {
         url: opts.url,
         username: opts.username ?? '',
         password: effectivePassword,
+        headers: effectiveHeaders,
       });
       this.reconfigureWebdavAutoBackupScheduler();
     }
     this.store.setLastWebdavBackup({ ok: true });
-    this.store.log('webdav_push', true, opts.url, `HTTP ${res.status}`, [effectivePassword ?? '']);
+    const secrets = [effectivePassword ?? '', ...Object.values(effectiveHeaders ?? {})];
+    this.store.log('webdav_push', true, opts.url, `HTTP ${res.status}`, secrets);
     return res;
   }
 
-  async webdavPull(opts: { url: string; username?: string; password?: string; remember?: boolean }) {
+  async webdavPull(opts: {
+    url: string;
+    username?: string;
+    password?: string;
+    headers?: Record<string, string>;
+    remember?: boolean;
+  }) {
+    const savedAuth = getWebdavAuthFor(this.store.dataDir, opts.url, opts.username ?? '');
     const effectivePassword =
-      opts.password && opts.password.length > 0
-        ? opts.password
-        : getWebdavPasswordFor(this.store.dataDir, opts.url, opts.username ?? '') ?? undefined;
+      opts.password && opts.password.length > 0 ? opts.password : savedAuth?.password;
+    const effectiveHeaders = this.mergeWebdavHeaders(savedAuth?.headers, opts.headers);
     const backup = await pullBackupWebDav({
       url: opts.url,
       username: opts.username,
       password: effectivePassword,
+      headers: effectiveHeaders,
     });
-    if (opts.remember && effectivePassword) {
+    if (opts.remember && (effectivePassword || (effectiveHeaders && Object.keys(effectiveHeaders).length > 0))) {
       writeWebdavSecret(this.store.dataDir, {
         url: opts.url,
         username: opts.username ?? '',
         password: effectivePassword,
+        headers: effectiveHeaders,
       });
       this.reconfigureWebdavAutoBackupScheduler();
     }
-    this.store.log('webdav_pull', true, opts.url, `fetched ${backup.plugins.length} plugin(s)`, [effectivePassword ?? '']);
+    const secrets = [effectivePassword ?? '', ...Object.values(effectiveHeaders ?? {})];
+    this.store.log('webdav_pull', true, opts.url, `fetched ${backup.plugins.length} plugin(s)`, secrets);
     return { backup, preview: this.previewBackupRestore(backup) };
   }
 

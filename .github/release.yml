@@ -1,0 +1,32 @@
+# GitHub native Release Notes categorization (backup alongside scripts/generate-changelog.mjs)
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+      - ignore-for-release
+    authors:
+      - github-actions[bot]
+      - dependabot[bot]
+  categories:
+    - title: Breaking Changes / 破坏性变更
+      labels:
+        - breaking-change
+        - breaking
+    - title: Features / 新增功能
+      labels:
+        - enhancement
+        - feature
+    - title: Bug Fixes / 问题修复
+      labels:
+        - bug
+        - fix
+    - title: Security / 安全加固
+      labels:
+        - security
+    - title: Documentation / 文档与指南
+      labels:
+        - documentation
+        - docs
+    - title: Other Changes / 其他变更
+      labels:
+        - "*"

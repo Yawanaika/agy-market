@@ -1,0 +1,115 @@
+name: Release & Auto Changelog
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.1.0 or v1.2.0-beta.1)
+        type: string
+        required: true
+      commit_changelog:
+        description: Commit updated CHANGELOG.md back to main
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Verify typecheck, build, storefront & tests
+        run: |
+          npm run typecheck
+          npm run build
+          npm run build:site
+          npm run validate:catalog -- --file docs/plugins.json
+          npm run check:site-health
+          npm test
+
+      - name: Resolve release metadata & generate Changelog
+        id: meta
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          # Detect prerelease channel (matches src/channels/index.ts: stable / beta / dev)
+          if echo "$TAG" | grep -qE -- '-dev(\.|[0-9]|$)'; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "dist_tag=dev" >> "$GITHUB_OUTPUT"
+          elif echo "$TAG" | grep -qE -- '-(alpha|beta|rc)'; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "dist_tag=beta" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+          fi
+
+          node scripts/generate-changelog.mjs \
+            --tag "$TAG" \
+            --out release-notes.md \
+            ${{ inputs.commit_changelog && '--update-changelog' || '' }}
+
+          cat release-notes.md
+
+      - name: Commit updated CHANGELOG.md (manual dispatch opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_changelog == true }}
+        run: |
+          if ! git diff --quiet CHANGELOG.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add CHANGELOG.md
+            git commit -m "chore(release): update changelog for ${{ steps.meta.outputs.tag }} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Create or update GitHub Release with auto-generated Changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          PRERELEASE_FLAG=""
+          if [ "${{ steps.meta.outputs.prerelease }}" = "true" ]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" \
+              --title "AGY Market ${TAG}" \
+              --notes-file release-notes.md \
+              $PRERELEASE_FLAG
+          else
+            gh release create "$TAG" \
+              --title "AGY Market ${TAG}" \
+              --notes-file release-notes.md \
+              $PRERELEASE_FLAG
+          fi
+
+      - name: Publish to npm (when NPM_TOKEN is configured)
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --tag "${{ steps.meta.outputs.dist_tag }}" --access public --provenance

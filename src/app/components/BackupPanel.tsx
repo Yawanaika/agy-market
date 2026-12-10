@@ -69,10 +69,21 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
   const [webdavUrl, setWebdavUrl] = useState(state.webdavStatus?.url ?? '');
   const [webdavUser, setWebdavUser] = useState(state.webdavStatus?.username ?? '');
   const [webdavPass, setWebdavPass] = useState('');
+  const [webdavHeaderRows, setWebdavHeaderRows] = useState<Array<{ key: string; value: string }>>([]);
   const [rememberWebdav, setRememberWebdav] = useState(Boolean(state.webdavStatus?.remembered));
   const [webdavAutoInterval, setWebdavAutoInterval] = useState<NonNullable<MarketSettings['webdavAutoBackupIntervalHours']>>(
     state.webdavStatus?.autoBackupIntervalHours ?? 0,
   );
+
+  const collectCustomHeaders = (): Record<string, string> | undefined => {
+    const out: Record<string, string> = {};
+    for (const row of webdavHeaderRows) {
+      const k = row.key.trim();
+      const v = row.value.trim();
+      if (k && v) out[k] = v;
+    }
+    return Object.keys(out).length > 0 ? out : undefined;
+  };
 
   const [gistToken, setGistToken] = useState('');
   const [gistId, setGistId] = useState('');
@@ -720,9 +731,71 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
               onChange={(e) => setRememberWebdav(e.target.checked)}
             />
             {locale === 'zh'
-              ? '记住密码（独立 0600 文件，仅绑定当前 URL + 用户名，永不随备份导出）'
-              : 'Remember password (separate 0600 file bound to URL + username; never exported)'}
+              ? '记住密码与自定义 Header（独立 0600 文件，仅绑定当前 URL + 用户名，永不随备份导出）'
+              : 'Remember password & custom headers (separate 0600 file bound to URL + username; never exported)'}
           </label>
+
+          {/* Custom WebDAV Headers */}
+          <div className="field-row" style={{ marginTop: 6 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+              <label style={{ margin: 0 }}>
+                {locale === 'zh' ? '自定义 HTTP Headers（可选，如 CF-Access / Bearer）' : 'Custom HTTP Headers (optional)'}
+              </label>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setWebdavHeaderRows((rows) => [...rows, { key: '', value: '' }])}
+              >
+                <Plus size={11} /> {locale === 'zh' ? '添加 Header' : 'Add Header'}
+              </button>
+            </div>
+            {state.webdavStatus?.headerNames && state.webdavStatus.headerNames.length > 0 && (
+              <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+                {locale === 'zh' ? '已安全记忆 Header（留空自动复用）：' : 'Saved headers (reused if omitted): '}
+                {state.webdavStatus.headerNames.map((name) => (
+                  <code key={name} style={{ marginRight: 5 }}>
+                    {name}
+                  </code>
+                ))}
+              </div>
+            )}
+            {webdavHeaderRows.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 4 }}>
+                {webdavHeaderRows.map((row, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                    <input
+                      className="input"
+                      style={{ flex: 1, minWidth: 110 }}
+                      value={row.key}
+                      placeholder="Header-Name (e.g. Authorization)"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setWebdavHeaderRows((prev) => prev.map((r, i) => (i === idx ? { ...r, key: val } : r)));
+                      }}
+                    />
+                    <input
+                      className="input"
+                      style={{ flex: 1.3, minWidth: 120 }}
+                      type="password"
+                      value={row.value}
+                      placeholder="Header Value"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setWebdavHeaderRows((prev) => prev.map((r, i) => (i === idx ? { ...r, value: val } : r)));
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-danger btn-icon"
+                      onClick={() => setWebdavHeaderRows((prev) => prev.filter((_, i) => i !== idx))}
+                    >
+                      <Trash2 size={11} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className="field-row" style={{ marginTop: 6 }}>
             <label>{locale === 'zh' ? '定时自动推送 WebDAV 备份' : 'Scheduled WebDAV Auto-Backup'}</label>
@@ -773,10 +846,12 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                     url: webdavUrl.trim(),
                     username: webdavUser || undefined,
                     password: webdavPass || undefined,
+                    headers: collectCustomHeaders(),
                     remember: rememberWebdav,
                   });
                   if (res.ok) {
                     setWebdavPass('');
+                    if (rememberWebdav) setWebdavHeaderRows([]);
                     onToast(locale === 'zh' ? 'WebDAV 上传成功' : 'Uploaded to WebDAV');
                     await onRefresh();
                   } else {
@@ -800,6 +875,7 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                     url: webdavUrl.trim(),
                     username: webdavUser || undefined,
                     password: webdavPass || undefined,
+                    headers: collectCustomHeaders(),
                     remember: rememberWebdav,
                   });
                   if (res.ok && res.data) {
@@ -807,6 +883,7 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                     setPreview(res.data.preview);
                     setParsedBackup(res.data.backup);
                     setWebdavPass('');
+                    if (rememberWebdav) setWebdavHeaderRows([]);
                     onToast(locale === 'zh' ? '已拉取 WebDAV 备份' : 'Pulled backup from WebDAV');
                     await onRefresh();
                   } else {
@@ -830,7 +907,8 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                     if (res.ok) {
                       setRememberWebdav(false);
                       setWebdavPass('');
-                      onToast(locale === 'zh' ? '已清除保存的 WebDAV 密码' : 'Cleared saved WebDAV secret');
+                      setWebdavHeaderRows([]);
+                      onToast(locale === 'zh' ? '已清除保存的 WebDAV 凭据' : 'Cleared saved WebDAV secret');
                       await onRefresh();
                     }
                   } finally {

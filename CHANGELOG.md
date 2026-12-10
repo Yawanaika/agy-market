@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to **AGY Market (`agy-market`)** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses [Conventional Commits](https://www.conventionalcommits.org/) for automatic release note generation (see [.github/CHANGELOG_TEMPLATE.md](.github/CHANGELOG_TEMPLATE.md)).
+
+## [Unreleased]
+
+## [v1.0.0] - 2026-12-10
+
+### Features / 新增功能
+- **core**: Native Google Antigravity plugin & SEP-1865 interactive MCP App console (`market_manager`, `open_market_console`, CLI, rules & skill).
+- **discover**: Bilingual catalog discovery, natural-language synonym search, "Guess You Like" recommendations, screenshot carousel with Lightbox zoom, live README preview, and unified GitHub Discussions (giscus).
+- **updates**: Inline Release Notes / Commit changelog preview, background periodic update checker (`6h / 12h / 3d / 7d`), and first-past-the-post automatic download region probe (`global` / `cn`).
+- **sync**: Daily scheduled GitHub plugin crawler (`sync-github-plugins.mjs`), strict catalog schema validator (`validate-catalog.mjs`), and bilingual static Web Storefront with topical guides & end-to-end health check (`check-site-health.mjs`).
+- **backup**: Portable JSON export/import, local timestamped history snapshots with one-click rollback, private GitHub Gist sync, and HTTPS WebDAV sync with remembered `0600` credentials, custom HTTP headers, and scheduled auto-backup.
+- **operations**: Live batch Operations Queue (per-item progress, failure detail, single-item retry) and pre-install/installed runtime & Node.js compatibility checks.
+- **presets & channels**: Built-in and custom plugin combination presets, plus market self-update channels (`stable` / `beta` / `dev`).
+
+### Security / 安全加固
+- **guardrails**: Default `--ignore-scripts`, static capability & red-line combination scanning, one-time SHA-256 `NEEDS_CONFIRMATION` challenges, SSRF-protected HTTPS WebDAV with secret redaction, and strict prohibition against editing `~/.gemini/config/config.json`.

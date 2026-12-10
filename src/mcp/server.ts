@@ -325,6 +325,7 @@ const TOOLS: Tool[] = [
         url: { type: 'string' },
         username: { type: 'string' },
         password: { type: 'string' },
+        headers: { type: 'object', additionalProperties: { type: 'string' } },
         remember: { type: 'boolean' },
         token: { type: 'string' },
         gistId: { type: 'string' },
@@ -878,20 +879,30 @@ export function createMarketMcpServer(service: MarketService): Server {
           return okJson(service.restoreBackup(args.backup, { requireConfirm: false }));
         }
         if (op === 'webdav_push') {
+          const customHeaders =
+            args.headers && typeof args.headers === 'object' && !Array.isArray(args.headers)
+              ? (args.headers as Record<string, string>)
+              : undefined;
           const res = await service.webdavPush({
             url: String(args.url ?? ''),
             username: typeof args.username === 'string' ? args.username : undefined,
             password: typeof args.password === 'string' ? args.password : undefined,
+            headers: customHeaders,
             remember: args.remember === true,
             selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
           });
           return okJson({ ...res, webdavStatus: service.getWebdavStatus() });
         }
         if (op === 'webdav_pull') {
+          const customHeaders =
+            args.headers && typeof args.headers === 'object' && !Array.isArray(args.headers)
+              ? (args.headers as Record<string, string>)
+              : undefined;
           const res = await service.webdavPull({
             url: String(args.url ?? ''),
             username: typeof args.username === 'string' ? args.username : undefined,
             password: typeof args.password === 'string' ? args.password : undefined,
+            headers: customHeaders,
             remember: args.remember === true,
           });
           return okJson({ ...res, webdavStatus: service.getWebdavStatus() });

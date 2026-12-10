@@ -46,6 +46,7 @@
     "mcp_config.json",
     "README.md",
     "README.zh.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "publishConfig": {
@@ -63,6 +64,7 @@
     "sync:github": "npm run build:server && node scripts/sync-github-plugins.mjs",
     "validate:catalog": "node scripts/validate-catalog.mjs",
     "check:site-health": "node scripts/check-site-health.mjs --dir docs",
+    "changelog": "node scripts/generate-changelog.mjs",
     "sync:all": "npm run sync:github && npm run validate:catalog && npm run build:site && npm run validate:catalog -- --file docs/plugins.json && npm run check:site-health",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.app.json --noEmit",
     "test": "vitest run",

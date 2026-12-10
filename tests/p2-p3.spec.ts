@@ -10,7 +10,12 @@ import {
   rollbackToSnapshot,
 } from '../src/backup/snapshot.js';
 import {
+  buildWebdavHeaders,
+  sanitizeWebdavHeaders,
+} from '../src/backup/index.js';
+import {
   clearWebdavSecret,
+  getWebdavAuthFor,
   getWebdavPasswordFor,
   readWebdavSecretMeta,
   webdavSecretPath,
@@ -182,6 +187,58 @@ describe('P2-8: Remembered WebDAV Secret (0600, URL+username bound)', () => {
     clearWebdavSecret(dataDir);
     expect(readWebdavSecretMeta(dataDir).remembered).toBe(false);
   });
+
+  it('validates custom WebDAV headers, preserves custom Authorization, and remembers header-only secrets safely', () => {
+    const root = makeTempDir('agy-webdav-headers-');
+    const dataDir = path.join(root, 'data');
+    const pluginsDir = path.join(root, 'plugins');
+    fs.mkdirSync(pluginsDir, { recursive: true });
+
+    // Reject CRLF injection & forbidden hop-by-hop headers
+    expect(() => sanitizeWebdavHeaders({ Host: 'evil.com' })).toThrow();
+    expect(() => sanitizeWebdavHeaders({ 'X-Test': 'ok\r\nEvil: 1' })).toThrow();
+    expect(() => sanitizeWebdavHeaders({ 'Bad Header': 'val' })).toThrow();
+
+    // Custom Authorization overrides Basic auth cleanly
+    const built = buildWebdavHeaders({
+      username: 'alice',
+      password: 'pw',
+      headers: {
+        Authorization: 'Bearer my-secret-jwt-token',
+        'CF-Access-Client-Id': 'client-123',
+        'CF-Access-Client-Secret': 'cf-secret-xyz',
+      },
+      defaultContentType: 'application/json; charset=utf-8',
+    });
+    expect(built['Authorization']).toBe('Bearer my-secret-jwt-token');
+    expect(built['CF-Access-Client-Id']).toBe('client-123');
+    expect(built['Content-Type']).toBe('application/json; charset=utf-8');
+
+    // Remember header-only credentials (without password) in 0600 file
+    writeWebdavSecret(dataDir, {
+      url: 'https://dav.example.com/backup.json',
+      username: '',
+      headers: {
+        'CF-Access-Client-Id': 'client-123',
+        'CF-Access-Client-Secret': 'cf-secret-xyz',
+      },
+    });
+
+    // Safe metadata exposes only headerNames, never values
+    const meta = readWebdavSecretMeta(dataDir);
+    expect(meta.remembered).toBe(true);
+    expect(meta.headerNames).toEqual(['CF-Access-Client-Id', 'CF-Access-Client-Secret']);
+    expect(JSON.stringify(meta)).not.toContain('cf-secret-xyz');
+
+    // Exact URL+username match returns saved headers; mismatched URL returns null
+    const auth = getWebdavAuthFor(dataDir, 'https://dav.example.com/backup.json', '');
+    expect(auth?.headers?.['CF-Access-Client-Secret']).toBe('cf-secret-xyz');
+    expect(getWebdavAuthFor(dataDir, 'https://other.example.com/backup.json', '')).toBeNull();
+
+    // Exported backup JSON never leaks remembered custom headers
+    const service = new MarketService({ dataDir, pluginsDir });
+    expect(JSON.stringify(service.exportBackup())).not.toContain('cf-secret-xyz');
+  });
 });
 
 describe('P2-9: Runtime & Dependency Compatibility Checker', () => {
@@ -344,5 +401,45 @@ describe('P2-10: Bilingual Web Guides & Storefront Health Check', () => {
     const failRes = checkLocalSiteDir(root, { tolerance: 0 });
     expect(failRes.ok).toBe(false);
     expect(failRes.errors.some((e: string) => e.includes('guides/capabilities/index.html'))).toBe(true);
+  });
+});
+
+describe('Release Changelog Generator', () => {
+  it('categorizes conventional commits, excludes bot sync noise, and upserts CHANGELOG.md idempotently', async () => {
+    const { generateReleaseNotes, upsertChangelog } = await import('../scripts/generate-changelog.mjs');
+    const res = generateReleaseNotes({
+      tag: 'v1.1.0',
+      fromTag: 'v1.0.0',
+      repo: 'Yawanaika/agy-market',
+      date: '2026-12-10',
+      commits: [
+        { sha: 'aaaaaaa1111', subject: 'feat(webdav): support custom HTTP headers (#12)', body: '' },
+        { sha: 'bbbbbbb2222', subject: 'fix(sync): handle offline DNS errors gracefully', body: '' },
+        { sha: 'ccccccc3333', subject: 'security(webdav): enforce 0600 mode and redact header secrets', body: '' },
+        { sha: 'ddddddd4444', subject: 'feat(api)!: rename backup endpoint', body: 'BREAKING CHANGE: old route removed' },
+        { sha: 'eeeeeee5555', subject: 'chore(catalog): daily GitHub plugin sync (12 plugins) [skip ci]', body: '' },
+        { sha: 'fffffff6666', subject: 'Merge pull request #99 from Yawanaika/main', body: '' },
+      ],
+    });
+
+    expect(res.count).toBe(4);
+    expect(res.markdown).toContain('## [v1.1.0] - 2026-12-10');
+    expect(res.markdown).toContain('### Breaking Changes / 破坏性变更');
+    expect(res.markdown).toContain('### Features / 新增功能');
+    expect(res.markdown).toContain('[#12](https://github.com/Yawanaika/agy-market/pull/12)');
+    expect(res.markdown).toContain('### Bug Fixes / 问题修复');
+    expect(res.markdown).toContain('### Security / 安全加固');
+    expect(res.markdown).not.toContain('daily GitHub plugin sync');
+    expect(res.markdown).not.toContain('Merge pull request');
+    expect(res.markdown).toContain('compare/v1.0.0...v1.1.0');
+
+    const baseChangelog = '# Changelog\n\n## [Unreleased]\n\n## [v1.0.0] - 2026-12-01\n\n- Initial release\n';
+    const firstInsert = upsertChangelog(baseChangelog, res.markdown, 'v1.1.0');
+    expect(firstInsert).toContain('## [Unreleased]\n\n## [v1.1.0] - 2026-12-10');
+    expect(firstInsert).toContain('## [v1.0.0] - 2026-12-01');
+
+    // Re-running for same tag replaces section idempotently (no duplicate headers)
+    const secondInsert = upsertChangelog(firstInsert, res.markdown, 'v1.1.0');
+    expect(secondInsert.match(/## \[v1\.1\.0\]/g)?.length).toBe(1);
   });
 });

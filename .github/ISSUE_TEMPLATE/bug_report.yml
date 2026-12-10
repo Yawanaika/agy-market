@@ -1,0 +1,84 @@
+name: Bug Report / 缺陷反馈
+description: Report a bug in AGY Market (MCP server, MCP App UI, CLI, Web Storefront, or catalog sync) / 反馈 AGY Market 的异常或缺陷
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有相同 Issue。
+        **安全提示**：粘贴日志前请确保已脱敏（推荐使用 AGY Market「诊断 → 导出脱敏日志」），**切勿包含 Token、WebDAV 密码或自定义鉴权 Header 值**。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area / 涉及模块
+      options:
+        - MCP Server & Tools (market_manager / open_market_console)
+        - MCP App UI Console (侧边栏 / 全页界面)
+        - Plugin Install / Update / Uninstall (插件安装与更新)
+        - Backup / Snapshots / WebDAV / Gist (备份、快照与云同步)
+        - Presets & Update Channels (组合预设与更新通道)
+        - Diagnostics & Compatibility (诊断与运行环境检查)
+        - Web Storefront & Daily GitHub Sync (展示站与每日同步)
+        - CLI (agy-market)
+        - Other / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description / 问题描述
+      description: Clear and concise summary of what went wrong. / 简明描述遇到的问题。
+      placeholder: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      description: Minimal steps to reproduce the issue. / 请提供可复现的最小步骤。
+      value: |
+        1. Open AGY Market / Run command '...'
+        2. Click / execute '...'
+        3. Observe error '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior / 预期行为与实际表现
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Environment / 运行环境
+      description: OS, Node.js version, agy-market version, Antigravity version, and Region/Proxy setting.
+      placeholder: "macOS 15.x / Node v22.x / agy-market v1.0.0 / region: global or cn"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Diagnostic Logs or Screenshots / 脱敏日志或截图
+      description: Paste output from Diagnostics -> Export Redacted Logs (no secrets!).
+      render: text
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checklist / 提交前确认
+      options:
+        - label: I have searched existing issues and confirmed this is not a duplicate. / 已搜索现有 Issue，确认非重复提交。
+          required: true
+        - label: I have removed all tokens, passwords, and private Header values from logs. / 已确认日志中不包含任何密钥、密码或私有 Header 值。
+          required: true
