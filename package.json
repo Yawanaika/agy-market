@@ -1,6 +1,6 @@
 {
   "name": "agy-market",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Visual community plugin marketplace & manager for Google Antigravity (AGY): discover, search, static-scan, one-click install/update/uninstall, organize with groups/favorites/notes, back up & sync (JSON/WebDAV/Gist), and run health diagnostics.",
   "type": "module",
   "license": "MIT",

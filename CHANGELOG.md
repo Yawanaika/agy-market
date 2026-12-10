@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [v1.0.2] - 2026-12-10
+
+### Bug Fixes / 问题修复
+- **mcp,ui**: declare MCP App CSP resourceDomains for plugin logos/screenshots and paginate large catalogs ([`6d29eb3`](https://github.com/Yawanaika/agy-market/commit/6d29eb362be549aeec5b251203fe134c8ff9312c))
+
+**Full Changelog**: https://github.com/Yawanaika/agy-market/compare/v1.0.1...v1.0.2
+
+
 ## [v1.0.1] - 2026-12-10
 
 ### Features / 新增功能

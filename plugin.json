@@ -1,7 +1,7 @@
 {
   "name": "agy-market",
   "displayName": "AGY Market",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Visual community plugin marketplace & manager for Google Antigravity (AGY): discover, smart-search, static capability scan, install/update/uninstall, groups/favorites/notes, backup & sync, and plugin diagnostics.",
   "logo": "assets/logo.svg",
   "author": {
