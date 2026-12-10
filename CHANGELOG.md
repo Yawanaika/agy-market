@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [v1.0.1] - 2026-12-10
+
+### Features / 新增功能
+- **sync**: prioritize antigravity-plugin/agy-plugin topic repos ahead of broad name searches ([`2eaad8a`](https://github.com/Yawanaika/agy-market/commit/2eaad8ac96354ebb3bf3ac88cab5947f7d2a6d04))
+
+### Bug Fixes / 问题修复
+- **catalog,ui**: resolve plugin logos, fix GFM README rendering, and expand GitHub sync to full paginated discovery ([`32685c7`](https://github.com/Yawanaika/agy-market/commit/32685c71190fa630348658e29b721443d4488a13))
+
+**Full Changelog**: https://github.com/Yawanaika/agy-market/compare/v1.0.0...v1.0.1
+
+
 ## [v1.0.0] - 2026-12-10
 
 ### Features / 新增功能
