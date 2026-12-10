@@ -1,6 +1,6 @@
 {
   "schema": "agy-market/catalog/v1",
-  "generatedAt": "2026-12-10T14:05:03.141Z",
+  "generatedAt": "2026-12-10T14:20:05.078Z",
   "syncedFrom": "github",
   "syncStats": {
     "candidates": 1500,
@@ -8,10 +8,10 @@
     "preservedFallback": 0,
     "skippedNonPlugin": 426,
     "discovery": {
-      "seeds": 275,
-      "repoSearch": 1682,
+      "seeds": 1072,
+      "repoSearch": 903,
       "codeSearch": 0,
-      "npm": 22
+      "npm": 4
     },
     "apiRequests": 316,
     "rateLimited": false,
@@ -78,7 +78,7 @@
       "npm": null,
       "github": "WhiteBr1ck/agy-powertools",
       "version": "2.20.0",
-      "stars": 5859,
+      "stars": 5860,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/WhiteBr1ck/agy-powertools/main/assets/logo.svg",
       "keywords": [
@@ -140,7 +140,7 @@
       "npm": "agy-fast",
       "github": "INK-Q/agy-fast",
       "version": "0.3.5",
-      "stars": 5209,
+      "stars": 5210,
       "downloads": 7660,
       "icon": "https://raw.githubusercontent.com/INK-Q/agy-fast/main/assets/logo.svg",
       "keywords": [
@@ -548,7 +548,7 @@
       },
       "npm": "agy-market",
       "github": "Yawanaika/agy-market",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "stars": 0,
       "downloads": 120,
       "icon": "https://raw.githubusercontent.com/Yawanaika/agy-market/main/assets/logo.svg",
@@ -670,7 +670,7 @@
       "npm": null,
       "github": "K-Dense-AI/scientific-agent-skills",
       "version": "2.72.0",
-      "stars": 60155,
+      "stars": 60158,
       "downloads": null,
       "icon": "https://avatars.githubusercontent.com/u/238572432?v=4&s=96",
       "keywords": [
@@ -781,7 +781,7 @@
       "npm": null,
       "github": "RMvdesi/obsidian-prism",
       "version": "1.0.9",
-      "stars": 5314,
+      "stars": 5315,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/main/assets/logo.svg",
       "keywords": [
@@ -826,7 +826,7 @@
       "npm": null,
       "github": "Nanako0129/sepia",
       "version": "0.14.0",
-      "stars": 4078,
+      "stars": 4079,
       "downloads": null,
       "icon": "https://avatars.githubusercontent.com/u/44753291?v=4&s=96",
       "keywords": [
@@ -874,7 +874,7 @@
       "npm": null,
       "github": "elviscjn-cjn/antigravity-context-viewer",
       "version": "1.0.16",
-      "stars": 2910,
+      "stars": 2912,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/elviscjn-cjn/antigravity-context-viewer/main/assets/logo.png",
       "screenshots": [
@@ -1062,7 +1062,7 @@
       "npm": null,
       "github": "jame581/GodotPrompter",
       "version": "1.18.0",
-      "stars": 1035,
+      "stars": 1036,
       "downloads": null,
       "icon": "https://avatars.githubusercontent.com/u/21112138?v=4&s=96",
       "keywords": [
@@ -1560,7 +1560,7 @@
       "npm": null,
       "github": "zou172866/Antigravity-agy-dart",
       "version": "1.21.16",
-      "stars": 390,
+      "stars": 391,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/zou172866/Antigravity-agy-dart/main/assets/logo.svg",
       "screenshots": [
@@ -2137,7 +2137,7 @@
       "npm": "explainer-video",
       "github": "kaomei/explainer-video",
       "version": "4.0.0",
-      "stars": 202,
+      "stars": 203,
       "downloads": 120,
       "icon": "https://raw.githubusercontent.com/kaomei/explainer-video/main/assets/logo.svg",
       "keywords": [
@@ -2426,7 +2426,7 @@
       "npm": null,
       "github": "jtaroreh/agystack",
       "version": "0.17.0",
-      "stars": 156,
+      "stars": 157,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/jtaroreh/agystack/main/assets/logo.svg",
       "keywords": [
@@ -3264,6 +3264,94 @@
       }
     },
     {
+      "id": "antigravity-prism-viewer",
+      "name": "antigravity-prism-viewer",
+      "displayName": "Antigravity Prism Viewer",
+      "owner": "Andrew-liu",
+      "url": "https://github.com/Andrew-liu/antigravity-prism-viewer",
+      "categories": [
+        "ui"
+      ],
+      "description": {
+        "zh": "Pure UI & Usage Analytics Suite for Antigravity Desktop & CLI — 4-icon recolorable telemetry bar, fullscreen optical dashboard, request log & cache-anomaly diagnostics, and zero model/harness constraints.",
+        "en": "Pure UI & Usage Analytics Suite for Antigravity Desktop & CLI — 4-icon recolorable telemetry bar, fullscreen optical dashboard, request log & cache-anomaly diagnostics, and zero model/harness constraints."
+      },
+      "npm": null,
+      "github": "Andrew-liu/antigravity-prism-viewer",
+      "version": "2.0.6",
+      "stars": 78,
+      "downloads": null,
+      "icon": "https://raw.githubusercontent.com/Andrew-liu/antigravity-prism-viewer/main/assets/logo.svg",
+      "keywords": [
+        "antigravity",
+        "antigravity-prism-viewer",
+        "optical-ui",
+        "usage-dashboard",
+        "telemetry",
+        "cache-anomaly",
+        "agy-cli"
+      ],
+      "components": {
+        "hasLogo": true
+      },
+      "addedAt": "2026-12-10",
+      "source": {
+        "id": "github-sync",
+        "label": {
+          "zh": "GitHub 每日同步目录",
+          "en": "GitHub Daily Synced Catalog"
+        }
+      }
+    },
+    {
+      "id": "skillsaw",
+      "name": "skillsaw",
+      "displayName": "skillsaw",
+      "owner": "stbenjam",
+      "url": "https://github.com/stbenjam/skillsaw",
+      "homepage": "https://skillsaw.org/",
+      "categories": [
+        "memory"
+      ],
+      "description": {
+        "zh": "A configurable linter for agent skills, plugins, and AI coding assistant context",
+        "en": "A configurable linter for agent skills, plugins, and AI coding assistant context"
+      },
+      "npm": null,
+      "github": "stbenjam/skillsaw",
+      "version": "1.0.0",
+      "stars": 78,
+      "downloads": null,
+      "icon": "https://avatars.githubusercontent.com/u/429763?v=4&s=96",
+      "keywords": [
+        "agent",
+        "agents",
+        "agents-skills",
+        "agentskill",
+        "agentskills",
+        "agentsmd",
+        "ai",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "cursor",
+        "grok",
+        "linter",
+        "muse",
+        "skill",
+        "skill-md",
+        "skills"
+      ],
+      "addedAt": "2026-12-10",
+      "source": {
+        "id": "github-sync",
+        "label": {
+          "zh": "GitHub 每日同步目录",
+          "en": "GitHub Daily Synced Catalog"
+        }
+      }
+    },
+    {
       "id": "agent-bridge",
       "name": "agent-bridge",
       "displayName": "agent-bridge",
@@ -3323,94 +3411,6 @@
       },
       "capabilities": [
         "hooks"
-      ],
-      "addedAt": "2026-12-10",
-      "source": {
-        "id": "github-sync",
-        "label": {
-          "zh": "GitHub 每日同步目录",
-          "en": "GitHub Daily Synced Catalog"
-        }
-      }
-    },
-    {
-      "id": "antigravity-prism-viewer",
-      "name": "antigravity-prism-viewer",
-      "displayName": "Antigravity Prism Viewer",
-      "owner": "Andrew-liu",
-      "url": "https://github.com/Andrew-liu/antigravity-prism-viewer",
-      "categories": [
-        "ui"
-      ],
-      "description": {
-        "zh": "Pure UI & Usage Analytics Suite for Antigravity Desktop & CLI — 4-icon recolorable telemetry bar, fullscreen optical dashboard, request log & cache-anomaly diagnostics, and zero model/harness constraints.",
-        "en": "Pure UI & Usage Analytics Suite for Antigravity Desktop & CLI — 4-icon recolorable telemetry bar, fullscreen optical dashboard, request log & cache-anomaly diagnostics, and zero model/harness constraints."
-      },
-      "npm": null,
-      "github": "Andrew-liu/antigravity-prism-viewer",
-      "version": "2.0.6",
-      "stars": 77,
-      "downloads": null,
-      "icon": "https://raw.githubusercontent.com/Andrew-liu/antigravity-prism-viewer/main/assets/logo.svg",
-      "keywords": [
-        "antigravity",
-        "antigravity-prism-viewer",
-        "optical-ui",
-        "usage-dashboard",
-        "telemetry",
-        "cache-anomaly",
-        "agy-cli"
-      ],
-      "components": {
-        "hasLogo": true
-      },
-      "addedAt": "2026-12-10",
-      "source": {
-        "id": "github-sync",
-        "label": {
-          "zh": "GitHub 每日同步目录",
-          "en": "GitHub Daily Synced Catalog"
-        }
-      }
-    },
-    {
-      "id": "skillsaw",
-      "name": "skillsaw",
-      "displayName": "skillsaw",
-      "owner": "stbenjam",
-      "url": "https://github.com/stbenjam/skillsaw",
-      "homepage": "https://skillsaw.org/",
-      "categories": [
-        "memory"
-      ],
-      "description": {
-        "zh": "A configurable linter for agent skills, plugins, and AI coding assistant context",
-        "en": "A configurable linter for agent skills, plugins, and AI coding assistant context"
-      },
-      "npm": null,
-      "github": "stbenjam/skillsaw",
-      "version": "1.0.0",
-      "stars": 77,
-      "downloads": null,
-      "icon": "https://avatars.githubusercontent.com/u/429763?v=4&s=96",
-      "keywords": [
-        "agent",
-        "agents",
-        "agents-skills",
-        "agentskill",
-        "agentskills",
-        "agentsmd",
-        "ai",
-        "antigravity",
-        "claude-code",
-        "codex",
-        "cursor",
-        "grok",
-        "linter",
-        "muse",
-        "skill",
-        "skill-md",
-        "skills"
       ],
       "addedAt": "2026-12-10",
       "source": {
@@ -4128,11 +4128,11 @@
         "zh": "Learning mode for AI coding assistants. The agent teaches and shows code in chat, and you type every line yourself.",
         "en": "Learning mode for AI coding assistants. The agent teaches and shows code in chat, and you type every line yourself."
       },
-      "npm": null,
+      "npm": "no-vibe",
       "github": "rizukirr/no-vibe",
       "version": "4.4.0",
       "stars": 53,
-      "downloads": null,
+      "downloads": 900,
       "icon": "https://avatars.githubusercontent.com/u/230007457?v=4&s=96",
       "keywords": [
         "ai-agents",
@@ -4155,6 +4155,18 @@
         "ai-tutor",
         "no-vibe",
         "education"
+      ],
+      "components": {
+        "hooks": true,
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "skills": [
+          "no-vibe"
+        ]
+      },
+      "capabilities": [
+        "hooks"
       ],
       "addedAt": "2026-12-10",
       "source": {
@@ -5500,7 +5512,7 @@
       },
       "npm": null,
       "github": "Ivan0967pro/Rudex",
-      "version": "6.4.3",
+      "version": "6.4.4",
       "stars": 26,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/Ivan0967pro/Rudex/main/assets/logo.svg",
@@ -7939,12 +7951,19 @@
         "zh": "Interactive CLI plugin manager (like Claude Code) for the antigravity-cli.",
         "en": "Interactive CLI plugin manager (like Claude Code) for the antigravity-cli."
       },
-      "npm": null,
+      "npm": "@beidawuli/antigravity-plugin-manager",
       "github": "AI-Safeter/antigravity-cli-plugin",
       "version": "3.3.1",
       "stars": 10,
-      "downloads": null,
+      "downloads": 134,
       "icon": "https://avatars.githubusercontent.com/u/285617960?v=4&s=96",
+      "screenshots": [
+        "https://raw.githubusercontent.com/AI-Safeter/antigravity-cli-plugin/main/images/main_menu.png",
+        "https://raw.githubusercontent.com/AI-Safeter/antigravity-cli-plugin/main/images/browse_categories.png",
+        "https://raw.githubusercontent.com/AI-Safeter/antigravity-cli-plugin/main/images/search_plugins.png",
+        "https://raw.githubusercontent.com/AI-Safeter/antigravity-cli-plugin/main/images/installed_plugins.png",
+        "https://raw.githubusercontent.com/AI-Safeter/antigravity-cli-plugin/main/images/manage_sources.png"
+      ],
       "keywords": [
         "antigravity",
         "antigravity-cli",
@@ -10249,6 +10268,63 @@
       }
     },
     {
+      "id": "nowledge-mem-google-antigravity",
+      "name": "nowledge-mem-google-antigravity",
+      "displayName": "Nowledge Mem",
+      "owner": "nowledge-co",
+      "url": "https://github.com/nowledge-co/nowledge-mem-google-antigravity",
+      "homepage": "https://abn.is/void/bringing-your-k-nowledge-to-antigravity/",
+      "categories": [
+        "memory"
+      ],
+      "description": {
+        "zh": "Persistent personal knowledge graph for Antigravity with startup context, distilled memories, thread capture, and skills.",
+        "en": "Persistent personal knowledge graph for Antigravity with startup context, distilled memories, thread capture, and skills."
+      },
+      "npm": null,
+      "github": "nowledge-co/nowledge-mem-google-antigravity",
+      "version": "0.1.10",
+      "stars": 6,
+      "downloads": null,
+      "icon": "https://raw.githubusercontent.com/nowledge-co/nowledge-mem-google-antigravity/main/assets/logo.png",
+      "keywords": [
+        "antigravity",
+        "antigravity-plugin",
+        "antigravity-skills",
+        "google-antigravity-plugin",
+        "nowledge-mem",
+        "google-antigravity",
+        "memory",
+        "knowledge-base",
+        "agent-skills"
+      ],
+      "components": {
+        "mcpServers": [
+          "nowledge-mem"
+        ],
+        "hasLogo": true,
+        "hooks": true,
+        "rules": [
+          "rules/AGENTS.md"
+        ],
+        "skills": [
+          "nowledge-mem-google-antigravity"
+        ]
+      },
+      "capabilities": [
+        "mcp-server",
+        "hooks"
+      ],
+      "addedAt": "2026-12-10",
+      "source": {
+        "id": "github-sync",
+        "label": {
+          "zh": "GitHub 每日同步目录",
+          "en": "GitHub Daily Synced Catalog"
+        }
+      }
+    },
+    {
       "id": "rolebox",
       "name": "rolebox",
       "displayName": "rolebox",
@@ -10262,12 +10338,20 @@
         "zh": "Agent plugin for major harnesses — DeepSeek Harness (DSH), OpenCode, Pi and Codex: define custom AI agent roles with per-role prompts, models, skills, permissions, memory and multi-agent orchestration.",
         "en": "Agent plugin for major harnesses — DeepSeek Harness (DSH), OpenCode, Pi and Codex: define custom AI agent roles with per-role prompts, models, skills, permissions, memory and multi-agent orchestration."
       },
-      "npm": null,
+      "npm": "rolebox",
       "github": "EricMoin/rolebox",
       "version": "2.7.0",
       "stars": 6,
-      "downloads": null,
+      "downloads": 3548,
       "icon": "https://avatars.githubusercontent.com/u/61308504?v=4&s=96",
+      "screenshots": [
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/banner.png",
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/screenshots/role-picker.png",
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/gifs/role-switch.gif",
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/screenshots/roles-settings.png",
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/screenshots/graph-declare.png",
+        "https://raw.githubusercontent.com/EricMoin/rolebox/main/assets/screenshots/graph-verified.png"
+      ],
       "keywords": [
         "agent-orchestration",
         "ai-agent",
@@ -10300,6 +10384,12 @@
         "cordis",
         "deepseek-harness-plugin"
       ],
+      "components": {
+        "hasLogo": true,
+        "skills": [
+          "skill"
+        ]
+      },
       "addedAt": "2026-12-10",
       "source": {
         "id": "github-sync",
@@ -11176,63 +11266,6 @@
       }
     },
     {
-      "id": "nowledge-mem-google-antigravity",
-      "name": "nowledge-mem-google-antigravity",
-      "displayName": "Nowledge Mem",
-      "owner": "nowledge-co",
-      "url": "https://github.com/nowledge-co/nowledge-mem-google-antigravity",
-      "homepage": "https://abn.is/void/bringing-your-k-nowledge-to-antigravity/",
-      "categories": [
-        "memory"
-      ],
-      "description": {
-        "zh": "Persistent personal knowledge graph for Antigravity with startup context, distilled memories, thread capture, and skills.",
-        "en": "Persistent personal knowledge graph for Antigravity with startup context, distilled memories, thread capture, and skills."
-      },
-      "npm": null,
-      "github": "nowledge-co/nowledge-mem-google-antigravity",
-      "version": "0.1.10",
-      "stars": 5,
-      "downloads": null,
-      "icon": "https://raw.githubusercontent.com/nowledge-co/nowledge-mem-google-antigravity/main/assets/logo.png",
-      "keywords": [
-        "antigravity",
-        "antigravity-plugin",
-        "antigravity-skills",
-        "google-antigravity-plugin",
-        "nowledge-mem",
-        "google-antigravity",
-        "memory",
-        "knowledge-base",
-        "agent-skills"
-      ],
-      "components": {
-        "mcpServers": [
-          "nowledge-mem"
-        ],
-        "hasLogo": true,
-        "hooks": true,
-        "rules": [
-          "rules/AGENTS.md"
-        ],
-        "skills": [
-          "nowledge-mem-google-antigravity"
-        ]
-      },
-      "capabilities": [
-        "mcp-server",
-        "hooks"
-      ],
-      "addedAt": "2026-12-10",
-      "source": {
-        "id": "github-sync",
-        "label": {
-          "zh": "GitHub 每日同步目录",
-          "en": "GitHub Daily Synced Catalog"
-        }
-      }
-    },
-    {
       "id": "peephole",
       "name": "peephole",
       "displayName": "peephole",
@@ -12051,6 +12084,56 @@
           "design-detox"
         ]
       },
+      "addedAt": "2026-12-10",
+      "source": {
+        "id": "github-sync",
+        "label": {
+          "zh": "GitHub 每日同步目录",
+          "en": "GitHub Daily Synced Catalog"
+        }
+      }
+    },
+    {
+      "id": "doc-preview",
+      "name": "doc-preview",
+      "displayName": "Doc Preview",
+      "owner": "NPC-xiaoming",
+      "url": "https://github.com/NPC-xiaoming/antigravity-doc-preview",
+      "categories": [
+        "utility"
+      ],
+      "description": {
+        "zh": "Preview Word (.docx/.doc/.rtf), Excel (.xlsx/.xls/.csv), PowerPoint (.pptx/.ppt), PDF, images, and Markdown directly in Antigravity's side pane.",
+        "en": "Preview Word (.docx/.doc/.rtf), Excel (.xlsx/.xls/.csv), PowerPoint (.pptx/.ppt), PDF, images, and Markdown directly in Antigravity's side pane."
+      },
+      "npm": null,
+      "github": "NPC-xiaoming/antigravity-doc-preview",
+      "version": "1.1.0",
+      "stars": 4,
+      "downloads": null,
+      "icon": "https://raw.githubusercontent.com/NPC-xiaoming/antigravity-doc-preview/main/assets/logo.svg",
+      "keywords": [
+        "antigravity",
+        "antigravity-plugin",
+        "document-preview",
+        "docx",
+        "mcp",
+        "mcp-apps",
+        "pdf",
+        "pptx",
+        "xlsx"
+      ],
+      "components": {
+        "mcpServers": [
+          "doc-preview"
+        ],
+        "hasLogo": true,
+        "hasMcpApp": true
+      },
+      "capabilities": [
+        "mcp-server",
+        "mcp-app"
+      ],
       "addedAt": "2026-12-10",
       "source": {
         "id": "github-sync",
@@ -13528,6 +13611,11 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/harysuryanto/antigravity-devices/main/assets/logo.svg",
+      "screenshots": [
+        "https://raw.githubusercontent.com/harysuryanto/antigravity-devices/main/docs/images/device-picker.png",
+        "https://raw.githubusercontent.com/harysuryanto/antigravity-devices/main/docs/images/live-preview-tabs.png",
+        "https://raw.githubusercontent.com/harysuryanto/antigravity-devices/main/docs/images/live-preview-tabs-dark.png"
+      ],
       "keywords": [
         "agy",
         "android",
@@ -13620,6 +13708,14 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/logo.svg",
+      "screenshots": [
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/hero-light.png",
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/nav-get-light.png",
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/nav-showcase-light.png",
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/nav-presets-light.png",
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/nav-formats-light.png",
+        "https://raw.githubusercontent.com/mugonk/antigravity-wallpaper-engine/main/assets/readme/nav-faq-light.png"
+      ],
       "keywords": [
         "antigravity-plugin",
         "token-monitor",
@@ -13959,9 +14055,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/BotChixiaoye/antigravity-cache-monitor/main/assets/logo.svg",
-      "screenshots": [
-        "https://raw.githubusercontent.com/BotChixiaoye/antigravity-cache-monitor/main/assets/screenshot.png"
-      ],
       "keywords": [
         "antigravity",
         "antigravity-plugin",
@@ -14179,56 +14272,6 @@
       }
     },
     {
-      "id": "doc-preview",
-      "name": "doc-preview",
-      "displayName": "Doc Preview",
-      "owner": "NPC-xiaoming",
-      "url": "https://github.com/NPC-xiaoming/antigravity-doc-preview",
-      "categories": [
-        "utility"
-      ],
-      "description": {
-        "zh": "Preview Word (.docx/.doc/.rtf), Excel (.xlsx/.xls/.csv), PowerPoint (.pptx/.ppt), PDF, images, and Markdown directly in Antigravity's side pane.",
-        "en": "Preview Word (.docx/.doc/.rtf), Excel (.xlsx/.xls/.csv), PowerPoint (.pptx/.ppt), PDF, images, and Markdown directly in Antigravity's side pane."
-      },
-      "npm": null,
-      "github": "NPC-xiaoming/antigravity-doc-preview",
-      "version": "1.1.0",
-      "stars": 3,
-      "downloads": null,
-      "icon": "https://raw.githubusercontent.com/NPC-xiaoming/antigravity-doc-preview/main/assets/logo.svg",
-      "keywords": [
-        "antigravity",
-        "antigravity-plugin",
-        "document-preview",
-        "docx",
-        "mcp",
-        "mcp-apps",
-        "pdf",
-        "pptx",
-        "xlsx"
-      ],
-      "components": {
-        "mcpServers": [
-          "doc-preview"
-        ],
-        "hasLogo": true,
-        "hasMcpApp": true
-      },
-      "capabilities": [
-        "mcp-server",
-        "mcp-app"
-      ],
-      "addedAt": "2026-12-10",
-      "source": {
-        "id": "github-sync",
-        "label": {
-          "zh": "GitHub 每日同步目录",
-          "en": "GitHub Daily Synced Catalog"
-        }
-      }
-    },
-    {
       "id": "flake-news",
       "name": "flake-news",
       "displayName": "Flake News",
@@ -14247,12 +14290,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/himanshu5trpth/flake-news/main/assets/logo.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/himanshu5trpth/flake-news/main/assets/overview.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/flake-news/main/assets/demo.gif",
-        "https://raw.githubusercontent.com/himanshu5trpth/flake-news/main/assets/architecture.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/flake-news/main/assets/logo.png"
-      ],
       "keywords": [
         "ai-agent-skill",
         "antigravity-plugin",
@@ -14343,12 +14380,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/himanshu5trpth/keyboard-warrior/main/assets/logo.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/himanshu5trpth/keyboard-warrior/main/assets/overview.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/keyboard-warrior/main/assets/demo.gif",
-        "https://raw.githubusercontent.com/himanshu5trpth/keyboard-warrior/main/assets/architecture.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/keyboard-warrior/main/assets/logo.png"
-      ],
       "keywords": [
         "a11y",
         "accessibility",
@@ -14441,9 +14472,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/himanshu5trpth/license-to-chill/main/assets/logo.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/himanshu5trpth/license-to-chill/main/assets/architecture.png"
-      ],
       "keywords": [
         "ai-agent-skill",
         "antigravity-plugin",
@@ -14487,12 +14515,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/himanshu5trpth/log-and-disorder/main/assets/logo.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/himanshu5trpth/log-and-disorder/main/assets/overview.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/log-and-disorder/main/assets/demo.gif",
-        "https://raw.githubusercontent.com/himanshu5trpth/log-and-disorder/main/assets/architecture.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/log-and-disorder/main/assets/logo.png"
-      ],
       "keywords": [
         "ai-agent-skill",
         "antigravity-plugin",
@@ -14537,12 +14559,6 @@
       "stars": 3,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/himanshu5trpth/lost-in-translation/main/assets/logo.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/himanshu5trpth/lost-in-translation/main/assets/overview.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/lost-in-translation/main/assets/demo.gif",
-        "https://raw.githubusercontent.com/himanshu5trpth/lost-in-translation/main/assets/architecture.png",
-        "https://raw.githubusercontent.com/himanshu5trpth/lost-in-translation/main/assets/logo.png"
-      ],
       "keywords": [
         "ai-agent-skill",
         "antigravity-plugin",
@@ -15479,7 +15495,7 @@
     {
       "id": "agy-prism-ui",
       "name": "agy-prism-ui",
-      "displayName": "agy-prism-ui",
+      "displayName": "Agy Prism UI",
       "owner": "Chiron-404",
       "url": "https://github.com/Chiron-404/agy-prism-ui",
       "categories": [
@@ -15491,10 +15507,10 @@
       },
       "npm": null,
       "github": "Chiron-404/agy-prism-ui",
-      "version": null,
+      "version": "2.1.4",
       "stars": 2,
       "downloads": null,
-      "icon": "https://avatars.githubusercontent.com/u/361904912?v=4&s=96",
+      "icon": "https://raw.githubusercontent.com/Chiron-404/agy-prism-ui/main/agy-prism-ui/logo.svg",
       "keywords": [
         "antigravity",
         "antigravity-plugin",
@@ -15507,6 +15523,9 @@
         "token-usage",
         "ui-themes"
       ],
+      "components": {
+        "hasLogo": true
+      },
       "addedAt": "2026-12-10",
       "source": {
         "id": "github-sync",
@@ -25997,7 +26016,7 @@
       },
       "npm": null,
       "github": "oldsixxiaolv/video-annotator",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "stars": 1,
       "downloads": null,
       "icon": "https://raw.githubusercontent.com/oldsixxiaolv/video-annotator/main/logo.svg",
