@@ -36,6 +36,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '1.0.2',
     stars: 42,
     downloads: 680,
+    icon: 'https://raw.githubusercontent.com/Yawanaika/agy-dbtool/main/assets/logo.svg',
     keywords: ['database', 'mysql', 'postgresql', 'sqlite', 'redis', 'mongodb', 'sql', 'mcp-app'],
     components: {
       skills: ['db-admin'],
@@ -66,6 +67,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '1.0.3',
     stars: 38,
     downloads: 540,
+    icon: 'https://raw.githubusercontent.com/Yawanaika/agy-sshtool/main/assets/logo.svg',
     keywords: ['ssh', 'sftp', 'terminal', 'xterm', 'tunnel', 'proxyjump', 'linux', 'devops', 'mcp-app'],
     components: {
       skills: ['ssh-admin'],
@@ -96,6 +98,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '0.3.5',
     stars: 96,
     downloads: null,
+    icon: 'https://raw.githubusercontent.com/INK-Q/agy-fast/main/assets/logo.svg',
     keywords: ['performance', 'latency', 'batch', 'search', 'edit', 'outline', 'productivity'],
     components: {
       rules: ['rules/AGENTS.md'],
@@ -125,6 +128,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '0.4.2',
     stars: 84,
     downloads: null,
+    icon: 'https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg',
     keywords: ['memory', 'blackboard', 'history', 'archive', 'conversations', 'search', 'swarm'],
     components: {
       rules: ['rules/AGENTS.md'],
@@ -154,6 +158,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '2.1.1',
     stars: 120,
     downloads: null,
+    icon: 'https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/logo.svg',
     keywords: ['context', 'fts5', 'sqlite', 'sandbox', 'logs', 'token-savings', 'hooks'],
     components: {
       skills: ['context-mode'],
@@ -171,18 +176,19 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     id: 'agy-powertools',
     name: 'agy-powertools',
     displayName: 'Agy Powertools',
-    owner: 'agy-community',
-    url: 'https://github.com/agy-community/agy-powertools',
+    owner: 'WhiteBr1ck',
+    url: 'https://github.com/WhiteBr1ck/agy-powertools',
     categories: ['ui', 'productivity'],
     description: {
-      zh: 'Antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（Codex / Claude Code / Direct API）、上下文遥测与用量面板。',
-      en: 'Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.',
+      zh: 'Antigravity 2.0 原生界面与工作流增强套件：界面汉化、类 Codex 紧凑排版与阶段汇报、会话分支（branch-session）、外部子代理调度、上下文遥测与用量面板。',
+      en: 'Native UI enhancements, Codex-style stage updates and compact layout, session branching, external subagent delegation, context telemetry, and usage dashboard for Antigravity 2.0.',
     },
     npm: null,
-    github: 'agy-community/agy-powertools',
+    github: 'WhiteBr1ck/agy-powertools',
     version: '2.20.0',
-    stars: 110,
+    stars: 5857,
     downloads: null,
+    icon: 'https://raw.githubusercontent.com/WhiteBr1ck/agy-powertools/main/assets/logo.svg',
     keywords: ['ui', 'telemetry', 'branch', 'subagent', 'codex', 'claude', 'dashboard'],
     components: {
       skills: ['branch-session', 'external-subagent'],
@@ -212,6 +218,7 @@ export const BUILTIN_CATALOG: CatalogPlugin[] = [
     version: '1.0.0',
     stars: 15,
     downloads: 120,
+    icon: 'https://raw.githubusercontent.com/Yawanaika/agy-market/main/assets/logo.svg',
     keywords: ['market', 'marketplace', 'plugin-manager', 'discovery', 'backup', 'diagnostics', 'mcp-app'],
     components: {
       skills: ['agy-market'],

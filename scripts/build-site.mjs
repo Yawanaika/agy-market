@@ -196,10 +196,19 @@ ${extraScript}
 `;
 }
 
+function renderPluginAvatar(p, { large = false } = {}) {
+  const initials = (p.displayName || p.name).replace(/^(?:agy|antigravity)[-_]/i, '').slice(0, 2).toUpperCase() || 'AG';
+  const cls = `pavatar${large ? ' pavatar-lg' : ''}`;
+  const icon = typeof p.icon === 'string' && /^https:\/\//i.test(p.icon.trim()) ? p.icon.trim() : '';
+  if (!icon) {
+    return `<div class="${cls}">${esc(initials)}</div>`;
+  }
+  return `<div class="${cls} has-img"><img src="${esc(icon)}" alt="${esc(p.displayName || p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">${esc(initials)}</span></div>`;
+}
+
 function renderPluginCard(p, loc, pagePath, categories) {
   const detailPath = `${loc.urlPath}p/${p.slug}/`;
   const href = relHref(pagePath, detailPath);
-  const initials = (p.displayName || p.name).replace(/^agy-/i, '').slice(0, 2).toUpperCase();
   const primaryCat = p.categories?.[0] ?? 'utility';
   const tags = [];
   if (p.components?.hasMcpApp) tags.push('<span class="badge badge-accent">MCP App</span>');
@@ -233,7 +242,7 @@ function renderPluginCard(p, loc, pagePath, categories) {
 
   return `<li class="pcard" data-search="${esc(searchBlob)}" data-cats="${esc((p.categories ?? []).join(','))}" data-caps="${esc((p.capabilities ?? []).join(','))}" data-mcpapp="${p.components?.hasMcpApp ? '1' : '0'}">
   <div class="pcard-top">
-    <div class="pavatar">${esc(initials)}</div>
+    ${renderPluginAvatar(p)}
     <div>
       <a class="pname" href="${esc(href)}">${esc(p.displayName || p.name)}</a>
       <div class="powner">${esc(p.owner)}/${esc(p.name)}</div>
@@ -469,29 +478,145 @@ ${grouped
   return { bodyHtml, extraScript };
 }
 
-function renderSafeMarkdownHtml(markdown, maxLines = 180) {
+function decodeBasicEntities(input) {
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&middot;/g, '·')
+    .replace(/&nbsp;/g, ' ');
+}
+
+function cleanMdLineHtml(raw) {
+  let out = String(raw ?? '');
+  out = out.replace(/\[!\[[^\]]*\]\([^)]+\)\]\([^)]+\)/g, '');
+  out = out.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
+  out = out.replace(/<a\b[^>]*\bhref=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, label) => {
+    const cleanLabel = String(label).replace(/<[^>]+>/g, '').trim();
+    return cleanLabel ? `[${cleanLabel}](${href})` : '';
+  });
+  out = out.replace(/<br\s*\/?>/gi, ' · ');
+  out = out.replace(/<[^>]+>/g, '');
+  return decodeBasicEntities(out).trim();
+}
+
+function splitMdTableRow(line) {
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
+  const cells = [];
+  let cur = '';
+  let escaped = false;
+  for (let i = 0; i < trimmed.length; i += 1) {
+    const ch = trimmed[i];
+    if (escaped) {
+      cur += ch;
+      escaped = false;
+    } else if (ch === '\\') {
+      escaped = true;
+    } else if (ch === '|') {
+      cells.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function isMdTableSep(line) {
+  const t = line.trim();
+  if (!t.includes('|') && !t.includes('-')) return false;
+  const cells = splitMdTableRow(t);
+  return cells.length >= 1 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+}
+
+function isPureMdBadgeOrHtml(trimmed) {
+  if (!trimmed) return true;
+  if (/^<\/?(?:div|p|section|header|footer|center|picture|source|img|br|hr|details|summary|table|thead|tbody|tr|td|th|a)\b[^>]*>$/i.test(trimmed)) {
+    return true;
+  }
+  const rest = trimmed
+    .replace(/\[!\[[^\]]*\]\([^)]+\)\]\([^)]+\)/g, '')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .trim();
+  return rest === '';
+}
+
+function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
   if (!markdown || typeof markdown !== 'string') return '';
   const cleaned = markdown.replace(/<!--[\s\S]*?-->/g, '');
   const lines = cleaned.split(/\r?\n/).slice(0, maxLines);
+
   const inline = (txt) => {
-    let out = esc(txt);
-    out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    out = out.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener" target="_blank">$1</a>');
+    const tokenRe = /(`[^`]+`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|~~([^~]+)~~|\*([^*\n]+)\*)/g;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(txt)) !== null) {
+      if (m.index > last) out += esc(txt.slice(last, m.index));
+      const full = m[0];
+      if (full.startsWith('`') && full.endsWith('`')) {
+        out += `<code>${esc(full.slice(1, -1))}</code>`;
+      } else if (m[2] !== undefined && m[3] !== undefined) {
+        const label = m[2].replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
+        const rawHref = m[3].trim();
+        let href = null;
+        if (/^https:\/\//i.test(rawHref)) {
+          href = rawHref;
+        } else if (
+          githubSlug &&
+          rawHref &&
+          !rawHref.startsWith('#') &&
+          !rawHref.startsWith('http:') &&
+          !rawHref.startsWith('javascript:') &&
+          !rawHref.includes('..')
+        ) {
+          const cleanRel = rawHref.replace(/^\.\//, '').replace(/^\/+/, '');
+          if (cleanRel) href = `https://github.com/${githubSlug}/blob/HEAD/${cleanRel}`;
+        }
+        if (label) {
+          out += href
+            ? `<a href="${esc(href)}" rel="noopener" target="_blank">${esc(label)}</a>`
+            : esc(label);
+        }
+      } else if (m[4] !== undefined) {
+        out += `<strong>${esc(m[4])}</strong>`;
+      } else if (m[5] !== undefined) {
+        out += `<del>${esc(m[5])}</del>`;
+      } else if (m[6] !== undefined) {
+        out += `<em>${esc(m[6])}</em>`;
+      }
+      last = m.index + full.length;
+    }
+    if (last < txt.length) out += esc(txt.slice(last));
     return out;
   };
+
   const blocks = [];
   let i = 0;
   while (i < lines.length) {
     const trimmed = lines[i].trim();
-    if (!trimmed || /^<[^>]+>$/.test(trimmed) || /^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) {
+    if (isPureMdBadgeOrHtml(trimmed)) {
       i += 1;
       continue;
     }
-    if (trimmed.startsWith('```')) {
+    if (/^(?:[-*_]\s*){3,}$/.test(trimmed)) {
+      blocks.push('<hr>');
+      i += 1;
+      continue;
+    }
+    const fenceMatch = /^(`{3,}|~{3,})/.exec(trimmed);
+    if (fenceMatch) {
+      const fence = fenceMatch[1];
       const codeLines = [];
       i += 1;
-      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+      while (i < lines.length && !lines[i].trim().startsWith(fence)) {
         codeLines.push(lines[i]);
         i += 1;
       }
@@ -499,32 +624,85 @@ function renderSafeMarkdownHtml(markdown, maxLines = 180) {
       blocks.push(`<pre><code>${esc(codeLines.join('\n'))}</code></pre>`);
       continue;
     }
-    const hm = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    const hm = /^(#{1,6})\s+(.+)$/.exec(trimmed);
     if (hm) {
       const lvl = Math.min(4, hm[1].length + 1);
-      const text = hm[2].replace(/<[^>]+>/g, '').trim();
-      blocks.push(`<h${lvl}>${inline(text)}</h${lvl}>`);
+      const text = cleanMdLineHtml(hm[2].replace(/\s+#+\s*$/, ''));
+      if (text) blocks.push(`<h${lvl}>${inline(text)}</h${lvl}>`);
       i += 1;
       continue;
     }
-    if (/^[-*+]\s+/.test(trimmed)) {
-      const items = [];
-      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*+]\s+/, '').replace(/<[^>]+>/g, ''));
+    // GFM Table
+    if (trimmed.includes('|') && i + 1 < lines.length && isMdTableSep(lines[i + 1])) {
+      const headers = splitMdTableRow(trimmed).map(cleanMdLineHtml);
+      const seps = splitMdTableRow(lines[i + 1]);
+      const aligns = seps.map((c) => (c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : 'left'));
+      i += 2;
+      const rows = [];
+      while (i < lines.length) {
+        const rTrim = lines[i].trim();
+        if (!rTrim || !rTrim.includes('|') || isPureMdBadgeOrHtml(rTrim)) break;
+        rows.push(splitMdTableRow(rTrim).map(cleanMdLineHtml));
         i += 1;
       }
-      blocks.push(`<ul>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</ul>`);
+      const thead = `<thead><tr>${headers.map((h, ci) => `<th style="text-align:${aligns[ci] || 'left'}">${inline(h)}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r) => `<tr>${headers.map((_, ci) => `<td style="text-align:${aligns[ci] || 'left'}">${inline(r[ci] || '')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      blocks.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+    // Blockquote
+    if (trimmed.startsWith('>')) {
+      const qLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        const stripped = cleanMdLineHtml(lines[i].trim().replace(/^>\s?/, ''));
+        if (stripped) qLines.push(stripped);
+        i += 1;
+      }
+      if (qLines.length > 0) {
+        blocks.push(`<blockquote>${qLines.map((ql) => `<p>${inline(ql)}</p>`).join('')}</blockquote>`);
+      }
+      continue;
+    }
+    // Unordered list
+    if (/^[-*+]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+        const raw = lines[i].trim().replace(/^[-*+]\s+/, '').replace(/^\[([ xX])\]\s+/, (_, chk) => (chk.toLowerCase() === 'x' ? '☑ ' : '☐ '));
+        const clean = cleanMdLineHtml(raw);
+        if (clean) items.push(clean);
+        i += 1;
+      }
+      if (items.length > 0) blocks.push(`<ul>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</ul>`);
+      continue;
+    }
+    // Ordered list
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        const clean = cleanMdLineHtml(lines[i].trim().replace(/^\d+\.\s+/, ''));
+        if (clean) items.push(clean);
+        i += 1;
+      }
+      if (items.length > 0) blocks.push(`<ol>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</ol>`);
       continue;
     }
     const pLines = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() !== '' &&
-      !lines[i].trim().startsWith('#') &&
-      !lines[i].trim().startsWith('```') &&
-      !/^[-*+]\s+/.test(lines[i].trim())
-    ) {
-      const stripped = lines[i].replace(/<[^>]+>/g, '').trim();
+    while (i < lines.length) {
+      const curTrim = lines[i].trim();
+      if (
+        isPureMdBadgeOrHtml(curTrim) ||
+        /^(?:[-*_]\s*){3,}$/.test(curTrim) ||
+        curTrim.startsWith('#') ||
+        curTrim.startsWith('```') ||
+        curTrim.startsWith('~~~') ||
+        curTrim.startsWith('>') ||
+        /^[-*+]\s+/.test(curTrim) ||
+        /^\d+\.\s+/.test(curTrim) ||
+        (curTrim.includes('|') && i + 1 < lines.length && isMdTableSep(lines[i + 1]))
+      ) {
+        break;
+      }
+      const stripped = cleanMdLineHtml(lines[i]);
       if (stripped) pLines.push(stripped);
       i += 1;
     }
@@ -581,7 +759,7 @@ function renderPluginDetailBody(p, loc, plugins, categories, readmesByName = {})
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">${esc((p.displayName || p.name).replace(/^agy-/i, '').slice(0, 2).toUpperCase())}</div>
+      ${renderPluginAvatar(p, { large: true })}
       <div>
         <h1>${esc(p.displayName || p.name)}</h1>
         <div class="powner">${esc(p.owner)}/${esc(p.name)}${p.version ? ` · v${esc(p.version)}` : ''}</div>
@@ -654,7 +832,7 @@ function renderPluginDetailBody(p, loc, plugins, categories, readmesByName = {})
       if (!md) return '';
       return `<div class="detail-box web-readme">
       <h2>README</h2>
-      <div class="prose" style="margin-top:.6rem;">${renderSafeMarkdownHtml(md, 160)}</div>
+      <div class="prose" style="margin-top:.6rem;">${renderSafeMarkdownHtml(md, 240, p.github)}</div>
     </div>`;
     })()}
 

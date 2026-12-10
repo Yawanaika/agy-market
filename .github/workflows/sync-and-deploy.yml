@@ -13,7 +13,7 @@ on:
       max_repos:
         description: Maximum candidate repositories to inspect
         type: number
-        default: 120
+        default: 999999
   push:
     branches: [main]
     paths:
@@ -54,7 +54,7 @@ jobs:
         run: |
           node scripts/sync-github-plugins.mjs \
             --out data/catalog-snapshot.json \
-            --max-repos ${{ inputs.max_repos || 120 }}
+            --max-repos ${{ inputs.max_repos || 1200 }}
 
       - name: Validate synced catalog snapshot
         run: node scripts/validate-catalog.mjs --file data/catalog-snapshot.json

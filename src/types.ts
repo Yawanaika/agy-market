@@ -84,6 +84,7 @@ export interface InstalledPlugin {
   displayName: string;
   version?: string;
   description: string;
+  icon?: string | null;
   path: string;
   isSymlink: boolean;
   symlinkTarget?: string;

@@ -425,6 +425,10 @@ function mergePluginEntry(merged: Map<string, CatalogPlugin>, item: CatalogPlugi
   if (item.npm && !existing.npm) existing.npm = item.npm;
   if (item.github && !existing.github) existing.github = item.github;
   if (item.homepage && !existing.homepage) existing.homepage = item.homepage;
+  if (item.icon) existing.icon = item.icon;
+  if (item.screenshots && item.screenshots.length > 0 && (!existing.screenshots || existing.screenshots.length === 0)) {
+    existing.screenshots = item.screenshots;
+  }
   if (item.components && !existing.components) existing.components = item.components;
   if (item.capabilities && (!existing.capabilities || existing.capabilities.length === 0)) {
     existing.capabilities = item.capabilities;

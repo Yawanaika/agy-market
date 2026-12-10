@@ -6,7 +6,12 @@ import { BUILTIN_CATALOG, BUILTIN_CATEGORIES } from '../src/catalog/builtin.js';
 import { CatalogService } from '../src/catalog/index.js';
 import { defaultSettings } from '../src/store/index.js';
 // @ts-expect-error ESM script module without .d.ts
-import { syncGithubPlugins, isLikelyAntigravityPlugin } from '../scripts/sync-github-plugins.mjs';
+import {
+  syncGithubPlugins,
+  isLikelyAntigravityPlugin,
+  hasAgyKeywordSignal,
+  resolvePluginIcon,
+} from '../scripts/sync-github-plugins.mjs';
 // @ts-expect-error ESM script module without .d.ts
 import { validateCatalog } from '../scripts/validate-catalog.mjs';
 
@@ -238,6 +243,53 @@ describe('GitHub Daily Plugin Sync (sync-github-plugins)', () => {
         rootNames: ['src'],
       }),
     ).toBe(false);
+
+    // Rejects awesome-list aggregators without plugin.json / mcp_config.json
+    expect(
+      isLikelyAntigravityPlugin({
+        repo: {
+          name: 'awesome-antigravity-plugins',
+          full_name: 'u/awesome-antigravity-plugins',
+          description: 'Curated list of antigravity plugins',
+          topics: ['antigravity-plugin', 'awesome-list'],
+        },
+        pluginJson: null,
+        packageJson: null,
+        mcpConfig: null,
+        rootNames: ['README.md'],
+        hasReadme: true,
+      }),
+    ).toBe(false);
+
+    // Matches any of agy, agy-, antigravity, antigravity- without false-matching unrelated words
+    expect(hasAgyKeywordSignal({ repo: { name: 'my-tool', description: 'Plugin for agy workspace' } })).toBe(true);
+    expect(hasAgyKeywordSignal({ repo: { name: 'agy-capsule', description: 'HUD' } })).toBe(true);
+    expect(hasAgyKeywordSignal({ repo: { name: 'antigravity-observer', description: 'HUD' } })).toBe(true);
+    expect(hasAgyKeywordSignal({ repo: { name: 'strategy-game', description: 'A strategy board game' } })).toBe(false);
+
+    // Resolves plugin.json logo, subdir logo, and owner avatar fallback
+    expect(
+      resolvePluginIcon({
+        pluginJson: { logo: 'assets/logo.svg' },
+        githubSlug: 'WhiteBr1ck/agy-powertools',
+        branch: 'main',
+      }),
+    ).toBe('https://raw.githubusercontent.com/WhiteBr1ck/agy-powertools/main/assets/logo.svg');
+    expect(
+      resolvePluginIcon({
+        pluginJson: { logo: './icon.png' },
+        pluginDir: 'agy-capsule',
+        githubSlug: 'Lumidarin/agy-capsule',
+        branch: 'main',
+      }),
+    ).toBe('https://raw.githubusercontent.com/Lumidarin/agy-capsule/main/agy-capsule/icon.png');
+    expect(
+      resolvePluginIcon({
+        pluginJson: null,
+        githubSlug: 'foo/bar',
+        repo: { owner: { avatar_url: 'https://avatars.githubusercontent.com/u/12345' } },
+      }),
+    ).toBe('https://avatars.githubusercontent.com/u/12345?s=96');
   });
 });
 

@@ -17,6 +17,7 @@ import { bridge } from '../bridge';
 import { capabilityMeta, pickLocalized, t } from '../i18n';
 import type { AppServerState, InstalledPlugin, Locale, QueueOperationItem } from '../types';
 import { ChangelogModal } from './ChangelogModal';
+import { PluginAvatar } from './PluginAvatar';
 
 interface Props {
   state: AppServerState;
@@ -302,7 +303,13 @@ export const InstalledPanel: React.FC<Props> = ({
               <div key={p.dir} className="card">
                 <div className="card-head">
                   <div className="card-title-wrap">
-                    <div className="plugin-avatar">{p.displayName.replace(/^agy-/i, '').slice(0, 2).toUpperCase()}</div>
+                    <PluginAvatar
+                      name={p.name}
+                      displayName={p.displayName}
+                      icon={p.icon}
+                      region={state.settings.region}
+                      customProxy={state.settings.githubProxy}
+                    />
                     <div style={{ minWidth: 0 }}>
                       <div className="card-title">{p.displayName}</div>
                       <div className="card-meta">

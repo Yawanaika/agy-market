@@ -3,13 +3,18 @@
   "description": "Curated GitHub repositories, search queries, and blocklist for the daily GitHub plugin sync.",
   "searchQueries": [
     "topic:antigravity-plugin",
+    "topic:antigravity-plugins",
     "topic:agy-plugin",
     "topic:google-antigravity",
+    "topic:agy",
+    "agy- in:name",
+    "antigravity- in:name",
     "\"antigravity\" \"plugin.json\" in:readme,description",
-    "\"agy-\" \"antigravity\" in:name,description"
+    "\"agy\" \"plugin.json\" in:readme,description"
   ],
   "codeSearchQueries": [
-    "filename:plugin.json \"mcp_config\" OR \"antigravity\""
+    "filename:plugin.json \"antigravity\"",
+    "filename:plugin.json \"agy\""
   ],
   "seeds": [
     {
@@ -25,6 +30,10 @@
       "categories": ["marketplace", "utility"]
     },
     {
+      "github": "WhiteBr1ck/agy-powertools",
+      "categories": ["ui", "productivity"]
+    },
+    {
       "github": "INK-Q/agy-fast",
       "categories": ["productivity"]
     },
@@ -35,10 +44,6 @@
     {
       "github": "Domush/antigravity-plugin-context-mode",
       "categories": ["memory", "productivity"]
-    },
-    {
-      "github": "agy-community/agy-powertools",
-      "categories": ["ui", "productivity"]
     }
   ],
   "excludedRepos": []

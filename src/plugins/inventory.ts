@@ -233,6 +233,39 @@ export function scanInstalledPlugins(
 
     const compatibility = brokenSymlink ? undefined : checkPluginDirectoryCompatibility(fullPath);
 
+const ICON_MIME_BY_EXT: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+};
+const MAX_LOCAL_ICON_BYTES = 64 * 1024;
+
+function readLocalLogoDataUri(pluginDir: string, logoRel: unknown): string | null {
+  if (typeof logoRel !== 'string') return null;
+  const cleaned = logoRel.trim();
+  if (!cleaned || cleaned.startsWith('/') || /^https?:\/\//i.test(cleaned)) return null;
+  const resolvedRoot = path.resolve(pluginDir);
+  const target = path.resolve(resolvedRoot, cleaned);
+  if (!target.startsWith(`${resolvedRoot}${path.sep}`)) return null;
+  const ext = path.extname(target).toLowerCase();
+  const mime = ICON_MIME_BY_EXT[ext];
+  if (!mime) return null;
+  try {
+    const stat = fs.statSync(target);
+    if (!stat.isFile() || stat.size === 0 || stat.size > MAX_LOCAL_ICON_BYTES) return null;
+    const buf = fs.readFileSync(target);
+    return `data:${mime};base64,${buf.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
+    const localIcon = brokenSymlink ? null : readLocalLogoDataUri(fullPath, manifest?.logo);
+
     const components: PluginComponents = {
       skills: brokenSymlink ? [] : listSubdirsWithFile(path.join(fullPath, 'skills'), 'SKILL.md'),
       rules: brokenSymlink ? [] : listMarkdownFiles(path.join(fullPath, 'rules')),
@@ -263,6 +296,7 @@ export function scanInstalledPlugins(
       displayName,
       version,
       description,
+      icon: localIcon ?? catalogMatch?.icon ?? null,
       path: fullPath,
       isSymlink,
       symlinkTarget,

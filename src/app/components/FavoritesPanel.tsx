@@ -3,6 +3,7 @@ import { Bookmark, Check, ExternalLink, Search, Trash2 } from 'lucide-react';
 import { bridge } from '../bridge';
 import { pickLocalized, t } from '../i18n';
 import type { AppServerState, CatalogPlugin, Locale } from '../types';
+import { PluginAvatar } from './PluginAvatar';
 
 interface Props {
   state: AppServerState;
@@ -90,7 +91,13 @@ export const FavoritesPanel: React.FC<Props> = ({ state, locale, onRefresh, onTo
               <div key={plugin.id} className="card">
                 <div className="card-head">
                   <div className="card-title-wrap">
-                    <div className="plugin-avatar">{(plugin.displayName || plugin.name).slice(0, 2).toUpperCase()}</div>
+                    <PluginAvatar
+                      name={plugin.name}
+                      displayName={plugin.displayName}
+                      icon={plugin.icon}
+                      region={state.settings.region}
+                      customProxy={state.settings.githubProxy}
+                    />
                     <div style={{ minWidth: 0 }}>
                       <div className="card-title">{plugin.displayName || plugin.name}</div>
                       <div className="card-meta">

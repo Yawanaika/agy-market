@@ -72,15 +72,75 @@ function extractScreenshotsFromMarkdown(markdown, githubSlug, branch = 'main', l
 
 const DEFAULT_SEARCH_QUERIES = [
   'topic:antigravity-plugin',
+  'topic:antigravity-plugins',
   'topic:agy-plugin',
   'topic:google-antigravity',
+  'topic:agy',
+  'agy- in:name',
+  'antigravity- in:name',
   '"antigravity" "plugin.json" in:readme,description',
-  '"agy-" "antigravity" in:name,description',
+  '"agy" "plugin.json" in:readme,description',
 ];
 
 const DEFAULT_CODE_SEARCH_QUERIES = [
-  'filename:plugin.json "mcp_config" OR "antigravity"',
+  'filename:plugin.json "antigravity"',
+  'filename:plugin.json "agy"',
 ];
+
+const ICON_EXT_RE = /\.(?:svg|png|jpe?g|webp|gif|avif|ico)(?:[?#].*)?$/i;
+
+export function resolvePluginIcon({
+  pluginJson,
+  pluginDir = '',
+  githubSlug,
+  branch = 'main',
+  rootNames = [],
+  repo = null,
+  curated = null,
+  seedOverride = null,
+  previous = null,
+}) {
+  const resolveRaw = (raw) => {
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim().replace(/^<|>$/g, '');
+    if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('#')) return null;
+    if (/^https:\/\//i.test(trimmed)) {
+      const blob = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+)$/i.exec(trimmed);
+      if (blob) return `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}`;
+      return trimmed;
+    }
+    if (/^http:\/\//i.test(trimmed)) return null;
+    const cleaned = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
+    if (!cleaned || cleaned.includes('..') || !ICON_EXT_RE.test(cleaned)) return null;
+    const fullRel = pluginDir ? `${pluginDir.replace(/\/+$/, '')}/${cleaned}` : cleaned;
+    return `https://raw.githubusercontent.com/${githubSlug}/${encodeURIComponent(branch)}/${fullRel}`;
+  };
+
+  // 1. Explicit logo/icon from plugin.json
+  const fromManifest = resolveRaw(pluginJson?.logo) || resolveRaw(pluginJson?.icon);
+  if (fromManifest) return fromManifest;
+
+  // 2. Curated / seed override icon
+  const fromCurated = resolveRaw(curated?.icon) || resolveRaw(seedOverride?.icon);
+  if (fromCurated) return fromCurated;
+
+  // 3. Root-level logo/icon file discovered via repo contents
+  const rootLogo = (rootNames || []).find((n) => /^(?:logo|icon)\.(?:svg|png|webp|jpe?g|ico)$/i.test(String(n)));
+  if (rootLogo) {
+    return `https://raw.githubusercontent.com/${githubSlug}/${encodeURIComponent(branch)}/${rootLogo}`;
+  }
+
+  // 4. Preserved previous icon
+  const fromPrev = resolveRaw(previous?.icon);
+  if (fromPrev) return fromPrev;
+
+  // 5. Fallback to GitHub owner avatar (always HTTPS)
+  const avatar = typeof repo?.owner?.avatar_url === 'string' ? repo.owner.avatar_url.trim() : '';
+  if (/^https:\/\//i.test(avatar)) {
+    return avatar.includes('?') ? `${avatar}&s=96` : `${avatar}?s=96`;
+  }
+  return null;
+}
 
 const SYNCED_SOURCE_LABEL = {
   zh: 'GitHub 每日同步目录',
@@ -217,28 +277,68 @@ function dedupeStrings(items) {
 }
 
 /**
+ * Match any of the core ecosystem keywords: `agy`, `agy-`, `antigravity`, `antigravity-`.
+ */
+const AGY_KEYWORD_RE = /(?:^|[^a-z0-9])(agy(?:-[a-z0-9]*)?|antigravity(?:-[a-z0-9]*)?)(?:$|[^a-z0-9])/i;
+
+export function hasAgyKeywordSignal({ repo, pluginJson, packageJson }) {
+  const topics = Array.isArray(repo?.topics) ? repo.topics.map((t) => String(t).toLowerCase()) : [];
+  const pkgKeywords = Array.isArray(packageJson?.keywords)
+    ? packageJson.keywords.map((k) => String(k).toLowerCase())
+    : [];
+  const pluginKeywords = Array.isArray(pluginJson?.keywords)
+    ? pluginJson.keywords.map((k) => String(k).toLowerCase())
+    : [];
+  const allTags = new Set([...topics, ...pkgKeywords, ...pluginKeywords]);
+
+  for (const tag of allTags) {
+    if (
+      tag === 'agy' ||
+      tag === 'antigravity' ||
+      tag.startsWith('agy-') ||
+      tag.startsWith('antigravity-') ||
+      tag === 'google-antigravity'
+    ) {
+      return true;
+    }
+  }
+
+  const hay = [
+    repo?.name,
+    repo?.full_name,
+    repo?.description,
+    pluginJson?.name,
+    pluginJson?.displayName,
+    pluginJson?.description,
+    packageJson?.name,
+    packageJson?.description,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return AGY_KEYWORD_RE.test(hay);
+}
+
+/**
  * Determine whether a discovered (non-seed) GitHub repo looks like a genuine
  * Google Antigravity (AGY) plugin rather than an unrelated project that happens
- * to contain a `plugin.json` (e.g. Figma, Obsidian, Godot, WordPress, Vite).
+ * to contain a `plugin.json` (e.g. Figma, Obsidian, Godot, WordPress, Vite) or
+ * a pure awesome-list repository.
  */
-export function isLikelyAntigravityPlugin({ repo, pluginJson, packageJson, mcpConfig, rootNames }) {
-  const nameText = `${repo.name || ''} ${repo.full_name || ''}`.toLowerCase();
-  const descText = `${repo.description || ''} ${pluginJson?.description || ''} ${packageJson?.description || ''}`.toLowerCase();
-  const topics = Array.isArray(repo.topics) ? repo.topics.map((t) => String(t).toLowerCase()) : [];
+export function isLikelyAntigravityPlugin({ repo, pluginJson, packageJson, mcpConfig, rootNames, hasReadme = false }) {
+  const topics = Array.isArray(repo?.topics) ? repo.topics.map((t) => String(t).toLowerCase()) : [];
   const pkgKeywords = Array.isArray(packageJson?.keywords)
     ? packageJson.keywords.map((k) => String(k).toLowerCase())
     : [];
 
   const allTags = new Set([...topics, ...pkgKeywords]);
-  const hasExplicitAgyTag =
+  const hasExplicitPluginTopic =
     allTags.has('antigravity-plugin') ||
+    allTags.has('antigravity-plugins') ||
     allTags.has('agy-plugin') ||
-    allTags.has('google-antigravity') ||
-    allTags.has('antigravity-plugins');
+    allTags.has('agy-plugins');
 
-  const mentionsAgy =
-    hasExplicitAgyTag ||
-    /\b(antigravity|agy[-_][a-z0-9]|google\s+antigravity)\b/i.test(`${nameText} ${descText}`);
+  const hasKeyword = hasAgyKeywordSignal({ repo, pluginJson, packageJson });
 
   const hasPluginJson = Boolean(pluginJson && typeof pluginJson === 'object' && !Array.isArray(pluginJson));
   const hasValidPluginName =
@@ -246,10 +346,14 @@ export function isLikelyAntigravityPlugin({ repo, pluginJson, packageJson, mcpCo
   const hasMcpConfig = Boolean(mcpConfig && typeof mcpConfig === 'object' && mcpConfig.mcpServers);
   const rootSet = new Set((rootNames || []).map((n) => String(n).toLowerCase()));
   const hasAgyFolders =
-    rootSet.has('skills') || rootSet.has('rules') || rootSet.has('hooks') || rootSet.has('agents');
+    rootSet.has('skills') ||
+    rootSet.has('rules') ||
+    rootSet.has('hooks') ||
+    rootSet.has('agents') ||
+    rootSet.has('sidecars');
 
   // Reject clear non-AGY plugin manifests (e.g. Figma / WordPress / Minecraft / Obsidian)
-  if (hasPluginJson && !hasMcpConfig && !hasExplicitAgyTag) {
+  if (hasPluginJson && !hasMcpConfig && !hasExplicitPluginTopic) {
     if (
       'editorType' in pluginJson ||
       'networkAccess' in pluginJson ||
@@ -260,14 +364,29 @@ export function isLikelyAntigravityPlugin({ repo, pluginJson, packageJson, mcpCo
     }
   }
 
-  // Must have at least plugin.json with a valid name OR mcp_config.json + AGY folder
-  if (!hasValidPluginName && !(hasMcpConfig && hasAgyFolders)) {
+  // Reject pure awesome-list aggregators unless they actually ship a plugin manifest or MCP config
+  const repoShortName = String(repo?.name || '').toLowerCase();
+  const isAwesomeList =
+    repoShortName.startsWith('awesome-') ||
+    allTags.has('awesome-list') ||
+    allTags.has('awesome-lists');
+  if (isAwesomeList && !hasValidPluginName && !hasMcpConfig) {
     return false;
   }
 
-  // Require an Antigravity ecosystem signal so generic MCP repos aren't misclassified
-  if (mentionsAgy) return true;
-  if (hasValidPluginName && (hasMcpConfig || hasAgyFolders)) return true;
+  // Must match at least one AGY keyword (`agy`, `agy-`, `antigravity`, `antigravity-`)
+  if (!hasKeyword) {
+    return false;
+  }
+
+  // Accept if it has a valid plugin.json, mcp_config.json, AGY folder layout,
+  // or carries an explicit antigravity-plugin / agy-plugin topic with real repo content.
+  if (hasValidPluginName || hasMcpConfig || hasAgyFolders) {
+    return true;
+  }
+  if (hasExplicitPluginTopic && (Boolean(packageJson) || hasReadme || Boolean(repo?.description))) {
+    return true;
+  }
 
   return false;
 }
@@ -285,12 +404,14 @@ function createGithubClient({ fetchImpl, token, timeoutMs = 15_000 }) {
   const stats = {
     apiRequests: 0,
     rateLimited: false,
+    searchRateLimited: false,
+    coreRemaining: null,
     errors: [],
   };
 
-  async function request(url, { acceptRaw = false, isGithubApi = true } = {}) {
+  async function request(url, { acceptRaw = false, isGithubApi = true, reqTimeoutMs } = {}) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(), reqTimeoutMs ?? (isGithubApi ? timeoutMs : 6_000));
     const headers = isGithubApi
       ? { ...headersBase, ...(acceptRaw ? { Accept: 'application/vnd.github.raw+json' } : {}) }
       : { 'User-Agent': 'agy-market-sync/1.0.0' };
@@ -298,9 +419,20 @@ function createGithubClient({ fetchImpl, token, timeoutMs = 15_000 }) {
 
     try {
       const res = await fetchImpl(url, { headers, signal: controller.signal });
-      const remaining = res.headers?.get?.('x-ratelimit-remaining');
-      if (res.status === 403 && remaining === '0') {
-        stats.rateLimited = true;
+      const remainingRaw = res.headers?.get?.('x-ratelimit-remaining');
+      const resource = res.headers?.get?.('x-ratelimit-resource') || '';
+      const remaining = remainingRaw != null && remainingRaw !== '' ? Number(remainingRaw) : null;
+      if (isGithubApi && Number.isFinite(remaining)) {
+        if (resource === 'search' || url.includes('/search/')) {
+          if (remaining === 0) stats.searchRateLimited = true;
+        } else {
+          stats.coreRemaining = remaining;
+          if (remaining === 0) stats.rateLimited = true;
+        }
+      }
+      if (res.status === 403 && remaining === 0) {
+        if (url.includes('/search/')) stats.searchRateLimited = true;
+        else stats.rateLimited = true;
       }
       return res;
     } finally {
@@ -502,8 +634,10 @@ export async function syncGithubPlugins(opts = {}) {
   const enableSearch = opts.enableSearch !== false;
   const enableCodeSearch = opts.enableCodeSearch !== false && Boolean(token);
   const enableNpm = opts.enableNpm !== false;
-  const maxRepos = Number(opts.maxRepos ?? 120);
-  const concurrency = Number(opts.concurrency ?? 4);
+  const maxRepos = Number(opts.maxRepos ?? 1200);
+  const maxEnrichApiRepos = Number(opts.maxEnrichApiRepos ?? 120);
+  const maxReadmeSnapshotEntries = Number(opts.maxReadmeSnapshotEntries ?? 150);
+  const concurrency = Number(opts.concurrency ?? 24);
   const logger = opts.logger ?? console;
 
   // 1. Load builtin catalog & categories
@@ -616,34 +750,51 @@ export async function syncGithubPlugins(opts = {}) {
     npm: 0,
   };
 
-  // 4. GitHub Repository Search discovery
+  // 4. Paginated GitHub Repository Search discovery (up to 1,000 results per topic query)
   if (enableSearch) {
+    const perPage = 100;
     for (const q of seedsDoc.searchQueries) {
-      if (gh.stats.rateLimited) break;
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=30`;
-      const res = await gh.getJson(url);
-      if (!res.ok || !Array.isArray(res.data?.items)) {
-        gh.stats.errors.push(`repo-search(${q}): HTTP ${res.status}`);
-        continue;
-      }
-      for (const repo of res.data.items) {
-        if (!repo?.full_name) continue;
-        const key = repo.full_name.toLowerCase();
-        const isSeed = builtinByGithub.has(key) || seedOverrideByGithub.has(key);
-        if (!isSeed && (repo.archived || repo.disabled || repo.fork)) continue;
-        if (!candidates.has(key)) discoveryCounts.repoSearch += 1;
-        addCandidate(repo.full_name, { isSeed, repoData: repo });
+      if (gh.stats.rateLimited || gh.stats.searchRateLimited) break;
+      const isTopicQuery = /^topic:/i.test(q.trim());
+      const maxPages = isTopicQuery ? 10 : 3;
+      for (let page = 1; page <= maxPages; page += 1) {
+        if (gh.stats.rateLimited || gh.stats.searchRateLimited) break;
+        const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+        const res = await gh.getJson(url);
+        if (!res.ok || !Array.isArray(res.data?.items)) {
+          if (res.status === 403 || res.status === 429) {
+            gh.stats.searchRateLimited = true;
+          }
+          gh.stats.errors.push(`repo-search(${q}, p${page}): HTTP ${res.status}`);
+          break;
+        }
+        const items = res.data.items;
+        for (const repo of items) {
+          if (!repo?.full_name) continue;
+          const key = repo.full_name.toLowerCase();
+          const isSeed = builtinByGithub.has(key) || seedOverrideByGithub.has(key);
+          if (!isSeed && (repo.archived || repo.disabled || repo.fork)) continue;
+          if (!candidates.has(key)) discoveryCounts.repoSearch += 1;
+          addCandidate(repo.full_name, { isSeed, repoData: repo });
+        }
+        const totalCount = Number(res.data?.total_count ?? 0);
+        if (items.length < perPage || (totalCount > 0 && page * perPage >= Math.min(totalCount, 1000))) {
+          break;
+        }
       }
     }
   }
 
   // 5. GitHub Code Search discovery (requires token)
-  if (enableSearch && enableCodeSearch && !gh.stats.rateLimited) {
+  if (enableSearch && enableCodeSearch && !gh.stats.rateLimited && !gh.stats.searchRateLimited) {
     for (const q of seedsDoc.codeSearchQueries) {
-      if (gh.stats.rateLimited) break;
-      const url = `https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=30`;
+      if (gh.stats.rateLimited || gh.stats.searchRateLimited) break;
+      const url = `https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=100`;
       const res = await gh.getJson(url);
       if (!res.ok || !Array.isArray(res.data?.items)) {
+        if (res.status === 403 || res.status === 429) {
+          gh.stats.searchRateLimited = true;
+        }
         gh.stats.errors.push(`code-search(${q}): HTTP ${res.status}`);
         continue;
       }
@@ -667,10 +818,19 @@ export async function syncGithubPlugins(opts = {}) {
     }
   }
 
-  // Cap total candidates (always keeping seeds first)
+  // Cap total candidates (seeds first, then highest-starred discovered repos)
   const candidateList = [...candidates.values()]
-    .sort((a, b) => Number(b.isSeed) - Number(a.isSeed))
+    .sort((a, b) => {
+      if (a.isSeed !== b.isSeed) return Number(b.isSeed) - Number(a.isSeed);
+      const aStars = Number(a.repoData?.stargazers_count ?? previousByGithub.get(a.slug.toLowerCase())?.stars ?? -1);
+      const bStars = Number(b.repoData?.stargazers_count ?? previousByGithub.get(b.slug.toLowerCase())?.stars ?? -1);
+      return bStars - aStars;
+    })
     .slice(0, maxRepos);
+
+  logger.log?.(
+    `[agy-market] Inspecting ${candidateList.length} candidates (total discovered=${candidates.size}, repoSearch=${discoveryCounts.repoSearch}, codeSearch=${discoveryCounts.codeSearch}, npm=${discoveryCounts.npm})...`,
+  );
 
   // 7. Inspect and verify each candidate repository
   let verifiedCount = 0;
@@ -679,11 +839,15 @@ export async function syncGithubPlugins(opts = {}) {
   const readmesMap = {};
   const updatesMap = {};
 
-  const processed = await runPool(candidateList, concurrency, async (cand) => {
+  const processed = await runPool(candidateList, concurrency, async (cand, candIdx) => {
     const key = cand.slug.toLowerCase();
     const curated = builtinByGithub.get(key) ?? null;
     const seedOverride = seedOverrideByGithub.get(key) ?? null;
     const previous = previousByGithub.get(key) ?? (curated ? previousByName.get(curated.name.toLowerCase()) : null) ?? null;
+    const canSpendOptionalApi =
+      !gh.stats.rateLimited &&
+      (cand.isSeed || candIdx < maxEnrichApiRepos) &&
+      (gh.stats.coreRemaining === null || gh.stats.coreRemaining > 120);
 
     // Fetch repo metadata if we don't have it yet
     let repo = cand.repoData;
@@ -719,16 +883,37 @@ export async function syncGithubPlugins(opts = {}) {
     }
 
     const branch = repo.default_branch || 'main';
-    const [pluginJsonRaw, packageJsonRaw, mcpConfigRaw, readmeEnRaw, readmeZhRaw, rootDirRes] = await Promise.all([
-      gh.getRawFile(repo.full_name || cand.slug, branch, 'plugin.json'),
-      gh.getRawFile(repo.full_name || cand.slug, branch, 'package.json'),
-      gh.getRawFile(repo.full_name || cand.slug, branch, 'mcp_config.json'),
-      gh.getRawFile(repo.full_name || cand.slug, branch, 'README.md'),
-      gh.getRawFile(repo.full_name || cand.slug, branch, 'README.zh.md'),
-      gh.stats.rateLimited
-        ? Promise.resolve({ ok: false, data: null })
-        : gh.getJson(`https://api.github.com/repos/${repo.full_name || cand.slug}/contents`),
+    const fullSlug = repo.full_name || cand.slug;
+    const shouldFetchReadme = cand.isSeed || candIdx < maxReadmeSnapshotEntries;
+    const [pluginJsonRawRoot, packageJsonRaw, mcpConfigRaw, readmeEnRaw, readmeZhRaw, rootDirRes] = await Promise.all([
+      gh.getRawFile(fullSlug, branch, 'plugin.json'),
+      gh.getRawFile(fullSlug, branch, 'package.json'),
+      gh.getRawFile(fullSlug, branch, 'mcp_config.json'),
+      shouldFetchReadme ? gh.getRawFile(fullSlug, branch, 'README.md') : Promise.resolve(null),
+      shouldFetchReadme
+        ? gh.getRawFile(fullSlug, branch, 'README.zh.md').then((t) => t || gh.getRawFile(fullSlug, branch, 'README.zh-CN.md'))
+        : Promise.resolve(null),
+      canSpendOptionalApi
+        ? gh.getJson(`https://api.github.com/repos/${fullSlug}/contents`)
+        : Promise.resolve({ ok: false, data: null }),
     ]);
+
+    let pluginJsonRaw = pluginJsonRawRoot;
+    let pluginDir = '';
+    if (!pluginJsonRaw && repo.name && (cand.isSeed || candIdx < 200 || (repo.stargazers_count ?? 0) >= 3)) {
+      const subName = String(repo.name).trim();
+      const [subRaw, dotRaw] = await Promise.all([
+        gh.getRawFile(fullSlug, branch, `${subName}/plugin.json`),
+        gh.getRawFile(fullSlug, branch, '.antigravity/plugin.json'),
+      ]);
+      if (subRaw) {
+        pluginJsonRaw = subRaw;
+        pluginDir = subName;
+      } else if (dotRaw) {
+        pluginJsonRaw = dotRaw;
+        pluginDir = '.antigravity';
+      }
+    }
 
     const pluginJson = pluginJsonRaw ? parseJsonc(pluginJsonRaw) : null;
     const packageJson = packageJsonRaw ? parseJsonc(packageJsonRaw) : null;
@@ -738,7 +923,14 @@ export async function syncGithubPlugins(opts = {}) {
 
     if (
       !cand.isSeed &&
-      !isLikelyAntigravityPlugin({ repo, pluginJson, packageJson, mcpConfig, rootNames })
+      !isLikelyAntigravityPlugin({
+        repo,
+        pluginJson,
+        packageJson,
+        mcpConfig,
+        rootNames,
+        hasReadme: Boolean(readmeEnRaw || readmeZhRaw),
+      })
     ) {
       skippedNonPlugin += 1;
       return null;
@@ -808,12 +1000,13 @@ export async function syncGithubPlugins(opts = {}) {
       .filter((c) => validCategoryIds.has(c));
     const finalCategories = normalizedCategories.length > 0 ? normalizedCategories : ['utility'];
 
-    // Determine npm package & live stats
-    let npmName = curated?.npm ?? seedOverride?.npm ?? null;
+    // Determine npm package & live stats (prioritize seeds, top starred, and previously known npm packages)
+    const shouldCheckNpm = enableNpm && (cand.isSeed || candIdx < maxEnrichApiRepos || Boolean(previous?.npm));
+    let npmName = curated?.npm ?? seedOverride?.npm ?? previous?.npm ?? null;
     let npmVersion = null;
-    if (!npmName && packageJson && packageJson.private !== true && typeof packageJson.name === 'string') {
+    if (!npmName && shouldCheckNpm && packageJson && packageJson.private !== true && typeof packageJson.name === 'string') {
       const candidateNpm = packageJson.name.trim();
-      if (NPM_NAME_RE.test(candidateNpm) && enableNpm) {
+      if (NPM_NAME_RE.test(candidateNpm)) {
         const verified = await verifyNpmPackageExists(fetchImpl, candidateNpm);
         if (verified) {
           npmName = verified.name;
@@ -823,7 +1016,7 @@ export async function syncGithubPlugins(opts = {}) {
     }
 
     let downloads = curated?.downloads ?? previous?.downloads ?? null;
-    if (npmName && enableNpm) {
+    if (npmName && shouldCheckNpm) {
       const dl = await fetchNpmDownloads(fetchImpl, npmName);
       if (typeof dl === 'number') downloads = dl;
     }
@@ -835,7 +1028,7 @@ export async function syncGithubPlugins(opts = {}) {
       normalizeVersion(npmVersion) ||
       null;
     let latestRelease = null;
-    if (!gh.stats.rateLimited) {
+    if (canSpendOptionalApi) {
       const rel = await gh.getJson(`https://api.github.com/repos/${githubSlug}/releases/latest`);
       if (rel.ok && typeof rel.data?.tag_name === 'string') {
         if (!version) version = normalizeVersion(rel.data.tag_name);
@@ -850,7 +1043,7 @@ export async function syncGithubPlugins(opts = {}) {
     }
     version = version || previous?.version || curated?.version || null;
 
-    // Extract README screenshots & record README/updates snapshots
+    // Extract README screenshots & record README/updates snapshots (keep snapshot lean for top plugins)
     const extractedShots = dedupeStrings([
       ...(curated?.screenshots ?? []),
       ...(seedOverride?.screenshots ?? []),
@@ -858,10 +1051,13 @@ export async function syncGithubPlugins(opts = {}) {
       ...extractScreenshotsFromMarkdown(readmeEnRaw || '', githubSlug, branch, 6),
     ]).slice(0, 6);
 
-    if (readmeEnRaw || readmeZhRaw || extractedShots.length > 0) {
+    if (
+      (cand.isSeed || candIdx < maxReadmeSnapshotEntries) &&
+      (readmeEnRaw || readmeZhRaw || extractedShots.length > 0)
+    ) {
       readmesMap[rawName] = {
-        ...(readmeZhRaw ? { zh: readmeZhRaw.trim().slice(0, 24_000) } : {}),
-        ...(readmeEnRaw ? { en: readmeEnRaw.trim().slice(0, 24_000) } : {}),
+        ...(readmeZhRaw ? { zh: readmeZhRaw.trim().slice(0, 16_000) } : {}),
+        ...(readmeEnRaw ? { en: readmeEnRaw.trim().slice(0, 16_000) } : {}),
         screenshots: extractedShots,
         branch,
         fetchedAt: now.toISOString(),
@@ -874,6 +1070,18 @@ export async function syncGithubPlugins(opts = {}) {
       };
       updatesMap[rawName] = updatesMap[githubSlug];
     }
+
+    const icon = resolvePluginIcon({
+      pluginJson,
+      pluginDir,
+      githubSlug,
+      branch,
+      rootNames,
+      repo,
+      curated,
+      seedOverride,
+      previous,
+    });
 
     const capabilities = inferCapabilities({
       pluginJson,
@@ -921,7 +1129,7 @@ export async function syncGithubPlugins(opts = {}) {
       version,
       stars,
       downloads,
-      ...(curated?.icon ? { icon: curated.icon } : {}),
+      ...(icon ? { icon } : {}),
       ...(extractedShots.length > 0 ? { screenshots: extractedShots } : {}),
       ...(keywords.length > 0 ? { keywords } : {}),
       ...(components ? { components } : {}),
@@ -955,15 +1163,44 @@ export async function syncGithubPlugins(opts = {}) {
   });
 
   for (const entry of validEntries) {
-    const nameKey = entry.name.toLowerCase();
     const ghKey = entry.github ? entry.github.toLowerCase() : null;
-    const npmKey = entry.npm ? entry.npm.toLowerCase() : null;
-    if (byName.has(nameKey)) continue;
     if (ghKey && seenGithub.has(ghKey)) continue;
-    if (npmKey && seenNpm.has(npmKey)) continue;
+
+    // Disambiguate colliding community plugin names using repo slug instead of silently dropping valid repos
+    let candidateName = entry.name;
+    let nameKey = candidateName.toLowerCase();
+    if (byName.has(nameKey) && entry.github) {
+      const repoSlugName = entry.github
+        .split('/')[1]
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, '-');
+      if (repoSlugName && !byName.has(repoSlugName)) {
+        candidateName = repoSlugName;
+        nameKey = repoSlugName;
+      } else {
+        const ownerScoped = `${entry.owner}-${repoSlugName || candidateName}`
+          .toLowerCase()
+          .replace(/[^a-z0-9._-]+/g, '-');
+        if (!byName.has(ownerScoped)) {
+          candidateName = ownerScoped;
+          nameKey = ownerScoped;
+        }
+      }
+    }
+    if (byName.has(nameKey)) continue;
+
+    const npmKey = entry.npm ? entry.npm.toLowerCase() : null;
+    if (npmKey && seenNpm.has(npmKey)) {
+      entry.npm = null;
+    }
+
+    if (candidateName !== entry.name) {
+      entry.name = candidateName;
+      entry.id = candidateName;
+    }
     byName.set(nameKey, entry);
     if (ghKey) seenGithub.add(ghKey);
-    if (npmKey) seenNpm.add(npmKey);
+    if (entry.npm) seenNpm.add(entry.npm.toLowerCase());
   }
 
   // Ensure every builtin plugin is present even if offline

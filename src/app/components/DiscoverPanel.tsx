@@ -27,6 +27,7 @@ import type {
   SearchMatchResult,
 } from '../types';
 import { CommentsModal } from './CommentsModal';
+import { PluginAvatar } from './PluginAvatar';
 import { SafeMarkdown, ScreenshotCarousel } from './PluginMedia';
 
 interface Props {
@@ -370,7 +371,13 @@ export const DiscoverPanel: React.FC<Props> = ({
               <div key={rec.plugin.id} className="card" style={{ background: 'var(--bg-primary)' }}>
                 <div className="card-head">
                   <div className="card-title-wrap">
-                    <div className="plugin-avatar">{(rec.plugin.displayName || rec.plugin.name).slice(0, 2).toUpperCase()}</div>
+                    <PluginAvatar
+                      name={rec.plugin.name}
+                      displayName={rec.plugin.displayName}
+                      icon={rec.plugin.icon}
+                      region={state.settings.region}
+                      customProxy={state.settings.githubProxy}
+                    />
                     <div style={{ minWidth: 0 }}>
                       <div className="card-title">{rec.plugin.displayName || rec.plugin.name}</div>
                       <div className="card-meta">{pickLocalized(rec.reason, locale)}</div>
@@ -395,12 +402,17 @@ export const DiscoverPanel: React.FC<Props> = ({
           {filteredPlugins.map(({ plugin, reason }) => {
             const inst = installedByName.get(plugin.name.toLowerCase());
             const isFav = favSet.has(plugin.id);
-            const initials = (plugin.displayName || plugin.name).replace(/^agy-/i, '').slice(0, 2).toUpperCase();
             return (
               <div key={plugin.id} className="card">
                 <div className="card-head">
                   <div className="card-title-wrap">
-                    <div className="plugin-avatar">{initials}</div>
+                    <PluginAvatar
+                      name={plugin.name}
+                      displayName={plugin.displayName}
+                      icon={plugin.icon}
+                      region={state.settings.region}
+                      customProxy={state.settings.githubProxy}
+                    />
                     <div style={{ minWidth: 0 }}>
                       <div className="card-title">{plugin.displayName || plugin.name}</div>
                       <div className="card-meta">
@@ -489,10 +501,20 @@ export const DiscoverPanel: React.FC<Props> = ({
         <div className="modal-backdrop" onClick={() => setDetailPlugin(null)}>
           <div className="modal-dialog modal-wide" onClick={(e) => e.stopPropagation()}>
             <div className="modal-head">
-              <h2>
-                {detailPlugin.displayName || detailPlugin.name}{' '}
-                {detailPlugin.version && <span className="brand-version">v{detailPlugin.version}</span>}
-              </h2>
+              <div className="card-title-wrap">
+                <PluginAvatar
+                  name={detailPlugin.name}
+                  displayName={detailPlugin.displayName}
+                  icon={detailPlugin.icon}
+                  region={state.settings.region}
+                  customProxy={state.settings.githubProxy}
+                  size="lg"
+                />
+                <h2>
+                  {detailPlugin.displayName || detailPlugin.name}{' '}
+                  {detailPlugin.version && <span className="brand-version">v{detailPlugin.version}</span>}
+                </h2>
+              </div>
               <button className="btn btn-sm btn-icon" onClick={() => setDetailPlugin(null)}>
                 <X size={14} />
               </button>
@@ -549,7 +571,7 @@ export const DiscoverPanel: React.FC<Props> = ({
                     {locale === 'zh' ? '正在从 GitHub 获取 README 与截图…' : 'Fetching README & screenshots from GitHub…'}
                   </div>
                 ) : readmeData?.markdown ? (
-                  <SafeMarkdown markdown={readmeData.markdown} />
+                  <SafeMarkdown markdown={readmeData.markdown} github={detailPlugin.github} />
                 ) : (
                   <div className="muted" style={{ padding: '16px 0' }}>
                     {locale === 'zh'
