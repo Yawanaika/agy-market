@@ -54,7 +54,7 @@ jobs:
         run: |
           node scripts/sync-github-plugins.mjs \
             --out data/catalog-snapshot.json \
-            --max-repos ${{ inputs.max_repos || 1200 }}
+            --max-repos ${{ inputs.max_repos || 1500 }}
 
       - name: Validate synced catalog snapshot
         run: node scripts/validate-catalog.mjs --file data/catalog-snapshot.json

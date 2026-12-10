@@ -634,7 +634,7 @@ export async function syncGithubPlugins(opts = {}) {
   const enableSearch = opts.enableSearch !== false;
   const enableCodeSearch = opts.enableCodeSearch !== false && Boolean(token);
   const enableNpm = opts.enableNpm !== false;
-  const maxRepos = Number(opts.maxRepos ?? 1200);
+  const maxRepos = Number(opts.maxRepos ?? 1500);
   const maxEnrichApiRepos = Number(opts.maxEnrichApiRepos ?? 120);
   const maxReadmeSnapshotEntries = Number(opts.maxReadmeSnapshotEntries ?? 150);
   const concurrency = Number(opts.concurrency ?? 24);
@@ -713,19 +713,35 @@ export async function syncGithubPlugins(opts = {}) {
     seedOverrideByGithub.set(slug.toLowerCase(), s);
   }
 
-  // Candidate map: lower(owner/repo) -> { slug, isSeed, repoData? }
+  const PLUGIN_TOPIC_SET = new Set([
+    'antigravity-plugin',
+    'antigravity-plugins',
+    'agy-plugin',
+    'agy-plugins',
+  ]);
+  const repoHasPluginTopic = (repoData) =>
+    Array.isArray(repoData?.topics) &&
+    repoData.topics.some((t) => PLUGIN_TOPIC_SET.has(String(t).toLowerCase()));
+
+  // Candidate map: lower(owner/repo) -> { slug, isSeed, hasPluginTopic, isHighSignal, repoData? }
   const candidates = new Map();
-  const addCandidate = (rawSlug, { isSeed = false, repoData = null } = {}) => {
+  const addCandidate = (
+    rawSlug,
+    { isSeed = false, hasPluginTopic = false, isHighSignal = false, repoData = null } = {},
+  ) => {
     const slug = extractGithubSlug(rawSlug);
     if (!slug) return;
     const key = slug.toLowerCase();
     if (excludedSet.has(key)) return;
+    const topicHit = hasPluginTopic || repoHasPluginTopic(repoData);
     const existing = candidates.get(key);
     if (existing) {
       existing.isSeed = existing.isSeed || isSeed;
+      existing.hasPluginTopic = existing.hasPluginTopic || topicHit;
+      existing.isHighSignal = existing.isHighSignal || isHighSignal;
       if (repoData && !existing.repoData) existing.repoData = repoData;
     } else {
-      candidates.set(key, { slug, isSeed, repoData });
+      candidates.set(key, { slug, isSeed, hasPluginTopic: topicHit, isHighSignal, repoData });
     }
   };
 
@@ -738,7 +754,12 @@ export async function syncGithubPlugins(opts = {}) {
   // Keep previously discovered community plugins in candidate refresh set
   for (const [key, prev] of previousByGithub.entries()) {
     if (!excludedSet.has(key)) {
-      addCandidate(prev.github, { isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key) });
+      const prevKeywords = Array.isArray(prev.keywords) ? prev.keywords.map((k) => String(k).toLowerCase()) : [];
+      addCandidate(prev.github, {
+        isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key),
+        hasPluginTopic: prevKeywords.some((k) => PLUGIN_TOPIC_SET.has(k)),
+        isHighSignal: true,
+      });
     }
   }
 
@@ -750,13 +771,21 @@ export async function syncGithubPlugins(opts = {}) {
     npm: 0,
   };
 
-  // 4. Paginated GitHub Repository Search discovery (up to 1,000 results per topic query)
+  // 4. Paginated GitHub Repository Search discovery
+  // Explicit plugin topics (`topic:antigravity-plugin` / `agy-plugin`) fetch up to 10 pages (1,000 repos each);
+  // broader ecosystem / name queries stay capped to keep total Search API calls under GitHub's 30 req/min limit.
   if (enableSearch) {
     const perPage = 100;
     for (const q of seedsDoc.searchQueries) {
       if (gh.stats.rateLimited || gh.stats.searchRateLimited) break;
-      const isTopicQuery = /^topic:/i.test(q.trim());
-      const maxPages = isTopicQuery ? 10 : 3;
+      const trimmedQ = q.trim().toLowerCase();
+      const isExplicitPluginTopicQuery =
+        trimmedQ === 'topic:antigravity-plugin' ||
+        trimmedQ === 'topic:antigravity-plugins' ||
+        trimmedQ === 'topic:agy-plugin' ||
+        trimmedQ === 'topic:agy-plugins';
+      const isBroadTopicQuery = !isExplicitPluginTopicQuery && trimmedQ.startsWith('topic:');
+      const maxPages = isExplicitPluginTopicQuery ? 10 : isBroadTopicQuery ? 3 : 2;
       for (let page = 1; page <= maxPages; page += 1) {
         if (gh.stats.rateLimited || gh.stats.searchRateLimited) break;
         const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
@@ -775,7 +804,11 @@ export async function syncGithubPlugins(opts = {}) {
           const isSeed = builtinByGithub.has(key) || seedOverrideByGithub.has(key);
           if (!isSeed && (repo.archived || repo.disabled || repo.fork)) continue;
           if (!candidates.has(key)) discoveryCounts.repoSearch += 1;
-          addCandidate(repo.full_name, { isSeed, repoData: repo });
+          addCandidate(repo.full_name, {
+            isSeed,
+            hasPluginTopic: isExplicitPluginTopicQuery,
+            repoData: repo,
+          });
         }
         const totalCount = Number(res.data?.total_count ?? 0);
         if (items.length < perPage || (totalCount > 0 && page * perPage >= Math.min(totalCount, 1000))) {
@@ -803,7 +836,10 @@ export async function syncGithubPlugins(opts = {}) {
         if (!fullName) continue;
         const key = fullName.toLowerCase();
         if (!candidates.has(key)) discoveryCounts.codeSearch += 1;
-        addCandidate(fullName, { isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key) });
+        addCandidate(fullName, {
+          isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key),
+          isHighSignal: true,
+        });
       }
     }
   }
@@ -814,14 +850,23 @@ export async function syncGithubPlugins(opts = {}) {
     for (const slug of npmSlugs) {
       const key = slug.toLowerCase();
       if (!candidates.has(key)) discoveryCounts.npm += 1;
-      addCandidate(slug, { isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key) });
+      addCandidate(slug, {
+        isSeed: builtinByGithub.has(key) || seedOverrideByGithub.has(key),
+        isHighSignal: true,
+      });
     }
   }
 
-  // Cap total candidates (seeds first, then highest-starred discovered repos)
+  // Tiered candidate priority:
+  //   Tier 4: curated seeds / built-in catalog
+  //   Tier 3: explicit plugin-topic repos (`antigravity-plugin` / `agy-plugin`, including 0-star niche plugins)
+  //   Tier 2: high-signal repos (Code Search `plugin.json`, npm `agy-plugin`, or previously synced plugins)
+  //   Tier 1: broad ecosystem / name-prefix search matches
+  const candidateTier = (c) => (c.isSeed ? 4 : c.hasPluginTopic ? 3 : c.isHighSignal ? 2 : 1);
   const candidateList = [...candidates.values()]
     .sort((a, b) => {
-      if (a.isSeed !== b.isSeed) return Number(b.isSeed) - Number(a.isSeed);
+      const tierDiff = candidateTier(b) - candidateTier(a);
+      if (tierDiff !== 0) return tierDiff;
       const aStars = Number(a.repoData?.stargazers_count ?? previousByGithub.get(a.slug.toLowerCase())?.stars ?? -1);
       const bStars = Number(b.repoData?.stargazers_count ?? previousByGithub.get(b.slug.toLowerCase())?.stars ?? -1);
       return bStars - aStars;

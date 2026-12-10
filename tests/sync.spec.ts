@@ -291,6 +291,89 @@ describe('GitHub Daily Plugin Sync (sync-github-plugins)', () => {
       }),
     ).toBe('https://avatars.githubusercontent.com/u/12345?s=96');
   });
+
+  it('prioritizes explicit antigravity-plugin topic repos ahead of high-star broad name search repos', async () => {
+    const tmp = makeTempDir();
+    const outPath = path.join(tmp, 'catalog-snapshot.json');
+    const seedsPath = path.join(tmp, 'curated-seeds.json');
+
+    fs.writeFileSync(
+      seedsPath,
+      JSON.stringify({
+        searchQueries: ['topic:antigravity-plugin', 'antigravity- in:name'],
+        codeSearchQueries: [],
+        seeds: [],
+        excludedRepos: [],
+      }),
+    );
+
+    const mockFetch = async (rawUrl: string): Promise<Response> => {
+      const url = String(rawUrl);
+      if (url.includes('topic%3Aantigravity-plugin')) {
+        return jsonResponse({
+          total_count: 1,
+          items: [
+            {
+              full_name: 'indie/agy-niche-helper',
+              name: 'agy-niche-helper',
+              owner: { login: 'indie', avatar_url: 'https://avatars.githubusercontent.com/u/1' },
+              html_url: 'https://github.com/indie/agy-niche-helper',
+              description: 'Zero-star niche Antigravity plugin',
+              stargazers_count: 0,
+              default_branch: 'main',
+              topics: ['antigravity-plugin'],
+              archived: false,
+              disabled: false,
+              fork: false,
+            },
+          ],
+        });
+      }
+      if (url.includes('antigravity-%20in%3Aname')) {
+        return jsonResponse({
+          total_count: 1,
+          items: [
+            {
+              full_name: 'big/antigravity-manager-app',
+              name: 'antigravity-manager-app',
+              owner: { login: 'big', avatar_url: 'https://avatars.githubusercontent.com/u/2' },
+              html_url: 'https://github.com/big/antigravity-manager-app',
+              description: 'Popular unrelated desktop app',
+              stargazers_count: 9000,
+              default_branch: 'main',
+              topics: ['antigravity'],
+              archived: false,
+              disabled: false,
+              fork: false,
+            },
+          ],
+        });
+      }
+      if (url === 'https://raw.githubusercontent.com/indie/agy-niche-helper/main/plugin.json') {
+        return textResponse(JSON.stringify({ name: 'agy-niche-helper', version: '0.1.0', logo: 'assets/logo.svg' }));
+      }
+      return new Response('Not Found', { status: 404 });
+    };
+
+    const { snapshot } = await syncGithubPlugins({
+      outPath,
+      seedsPath,
+      fetchImpl: mockFetch,
+      token: 'ghp_test_token',
+      builtinCatalog: [],
+      builtinCategories: BUILTIN_CATEGORIES,
+      enableNpm: false,
+      enableCodeSearch: false,
+      maxRepos: 1,
+      logger: { warn: () => {}, log: () => {} },
+    });
+
+    // With maxRepos=1, the 0-star antigravity-plugin repo MUST beat the 9000-star broad-search repo
+    expect(snapshot.plugins.map((p: { name: string }) => p.name)).toEqual(['agy-niche-helper']);
+    expect(snapshot.plugins[0].icon).toBe(
+      'https://raw.githubusercontent.com/indie/agy-niche-helper/main/assets/logo.svg',
+    );
+  });
 });
 
 describe('Catalog Validator (validate-catalog)', () => {
