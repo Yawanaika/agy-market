@@ -86,6 +86,10 @@ jobs:
       - name: Build bilingual Web Storefront
         env:
           AGY_SITE_ORIGIN: ${{ vars.AGY_SITE_ORIGIN || 'https://yawanaika.github.io/agy-market' }}
+          AGY_GISCUS_REPO: ${{ vars.AGY_GISCUS_REPO || 'Yawanaika/agy-market' }}
+          AGY_GISCUS_REPO_ID: ${{ vars.AGY_GISCUS_REPO_ID || '' }}
+          AGY_GISCUS_CATEGORY: ${{ vars.AGY_GISCUS_CATEGORY || 'Plugin Discussions' }}
+          AGY_GISCUS_CATEGORY_ID: ${{ vars.AGY_GISCUS_CATEGORY_ID || '' }}
         run: node scripts/build-site.mjs
 
       - name: Validate published plugins.json

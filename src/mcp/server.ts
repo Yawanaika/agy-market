@@ -178,11 +178,11 @@ const TOOLS: Tool[] = [
   // --- App-Only Tools (hidden from model) ---
   {
     name: 'app_state',
-    description: 'App-only: get full market snapshot, patch settings, or export redacted logs.',
+    description: 'App-only: get full market snapshot, patch settings, probe download region, or export redacted logs.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['get', 'refresh_catalog', 'patch_settings', 'export_logs', 'audit_tail'] },
+        op: { type: 'string', enum: ['get', 'refresh_catalog', 'patch_settings', 'probe_region', 'export_logs', 'audit_tail'] },
         patch: { type: 'object' },
         limit: { type: 'number' },
       },
@@ -192,12 +192,14 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'app_discover',
-    description: 'App-only: search catalog, natural find_plugin, and personalized recommendations.',
+    description: 'App-only: search catalog, natural find_plugin, recommendations, and live README/screenshots.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['search', 'find', 'recommend'] },
+        op: { type: 'string', enum: ['search', 'find', 'recommend', 'readme'] },
         query: { type: 'string' },
+        pluginId: { type: 'string' },
+        locale: { type: 'string' },
         category: { type: 'string' },
         sourceId: { type: 'string' },
         sort: { type: 'string' },
@@ -210,11 +212,11 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'app_manage',
-    description: 'App-only: install, update, update_all, uninstall, check_updates, dismiss_update.',
+    description: 'App-only: install, update, update_all, uninstall, check_updates, dismiss_update, changelog.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['install', 'update', 'update_all', 'uninstall', 'check_updates', 'dismiss_update'] },
+        op: { type: 'string', enum: ['install', 'update', 'update_all', 'uninstall', 'check_updates', 'dismiss_update', 'changelog'] },
         sourceKind: { type: 'string' },
         spec: { type: 'string' },
         dir: { type: 'string' },
@@ -585,7 +587,13 @@ export function createMarketMcpServer(service: MarketService): Server {
           ) {
             service.catalog.invalidate();
           }
+          if (prev.autoCheckIntervalHours !== next.autoCheckIntervalHours) {
+            service.reconfigureAutoUpdateScheduler();
+          }
           return okJson({ settings: next });
+        }
+        if (op === 'probe_region') {
+          return okJson(await service.probeRegion({ apply: true }));
         }
         if (op === 'export_logs') {
           const locale = service.store.getState().settings.locale;
@@ -612,6 +620,11 @@ export function createMarketMcpServer(service: MarketService): Server {
         if (op === 'recommend') {
           const recs = await service.getRecommendations(typeof args.limit === 'number' ? args.limit : 6);
           return okJson({ recommendations: recs });
+        }
+        if (op === 'readme') {
+          const pluginId = String(args.pluginId ?? '');
+          const loc = args.locale === 'en' ? 'en' : args.locale === 'zh' ? 'zh' : undefined;
+          return okJson(await service.getPluginReadme(pluginId, { locale: loc }));
         }
       }
 
@@ -656,6 +669,9 @@ export function createMarketMcpServer(service: MarketService): Server {
         if (op === 'dismiss_update') {
           service.store.dismissUpdate(String(args.dir ?? ''), String(args.version ?? ''));
           return okJson({ dismissed: true });
+        }
+        if (op === 'changelog') {
+          return okJson(await service.getPluginChangelog(String(args.dir ?? '')));
         }
       }
 
@@ -791,6 +807,14 @@ async function main() {
   const dataDir = parseCliFlag(process.argv.slice(2), '--data-dir') ?? process.env['AGY_MARKET_DATA_DIR'];
   const pluginsDir = parseCliFlag(process.argv.slice(2), '--plugins-dir') ?? process.env['AGY_MARKET_PLUGINS_DIR'];
   const service = new MarketService({ dataDir, pluginsDir });
+  // Non-blocking first-run network region probe & background update scheduler
+  void service.ensureAutoRegionProbed();
+  service.reconfigureAutoUpdateScheduler();
+  for (const sig of ['SIGINT', 'SIGTERM'] as const) {
+    process.once(sig, () => {
+      service.stopAutoUpdateScheduler();
+    });
+  }
   const server = createMarketMcpServer(service);
   const transport = new StdioServerTransport();
   await server.connect(transport);

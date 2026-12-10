@@ -7,6 +7,7 @@ import type {
   ManagedPluginMeta,
   MarketSettings,
   MarketStateData,
+  RegionProbeResult,
   UserCatalogConfig,
 } from '../types.js';
 
@@ -105,6 +106,10 @@ export class MarketStore {
           ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}),
         },
         lastUpdateCheck: typeof raw.lastUpdateCheck === 'string' ? raw.lastUpdateCheck : undefined,
+        lastRegionProbe:
+          raw.lastRegionProbe && typeof raw.lastRegionProbe === 'object'
+            ? raw.lastRegionProbe
+            : undefined,
       };
       // Reconcile groupOrder with groups map
       merged.groupOrder = merged.groupOrder.filter((g) => Array.isArray(merged.groups[g]));
@@ -131,7 +136,11 @@ export class MarketStore {
   patchSettings(patch: Partial<MarketSettings>): MarketSettings {
     const next = { ...this.state.settings };
     if (patch.locale === 'zh' || patch.locale === 'en') next.locale = patch.locale;
-    if (patch.region === 'global' || patch.region === 'cn') next.region = patch.region;
+    if (patch.region === 'global' || patch.region === 'cn') {
+      next.region = patch.region;
+      next.regionDecided = true;
+    }
+    if (typeof patch.regionDecided === 'boolean') next.regionDecided = patch.regionDecided;
     if (typeof patch.githubProxy === 'string') next.githubProxy = patch.githubProxy.trim();
     if (typeof patch.npmRegistry === 'string') next.npmRegistry = patch.npmRegistry.trim();
     if (typeof patch.enableNpmDiscovery === 'boolean') next.enableNpmDiscovery = patch.enableNpmDiscovery;
@@ -153,6 +162,16 @@ export class MarketStore {
   setLastUpdateCheck(iso: string): void {
     this.state.lastUpdateCheck = iso;
     this.saveState();
+  }
+
+  recordRegionProbe(result: RegionProbeResult, applyRegion = true): MarketSettings {
+    this.state.lastRegionProbe = result;
+    if (applyRegion) {
+      this.state.settings.region = result.region;
+      this.state.settings.regionDecided = true;
+    }
+    this.saveState();
+    return { ...this.state.settings };
   }
 
   // --- Favorites ---

@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowUpCircle,
-  ExternalLink,
+  Clock,
+  FileText,
   FolderPlus,
   Link2,
   MessageSquarePlus,
@@ -13,6 +14,7 @@ import {
 import { bridge } from '../bridge';
 import { capabilityMeta, t } from '../i18n';
 import type { AppServerState, InstalledPlugin, Locale } from '../types';
+import { ChangelogModal } from './ChangelogModal';
 
 interface Props {
   state: AppServerState;
@@ -37,6 +39,13 @@ export const InstalledPanel: React.FC<Props> = ({
   const [confirmRemoveDir, setConfirmRemoveDir] = useState<string | null>(null);
   const [editingNoteDir, setEditingNoteDir] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState('');
+  const [changelogTarget, setChangelogTarget] = useState<{
+    dir: string;
+    displayName: string;
+    currentVersion?: string;
+    latestVersion?: string;
+    fallbackUrl?: string;
+  } | null>(null);
 
   const updateMap = useMemo(() => new Map(state.updates.map((u) => [u.dir, u])), [state.updates]);
 
@@ -352,11 +361,20 @@ export const InstalledPanel: React.FC<Props> = ({
                       <strong>v{upd.currentVersion} → v{upd.latestVersion}</strong>
                     </span>
                     <div style={{ display: 'flex', gap: 5 }}>
-                      {upd.changelogUrl && (
-                        <button className="btn btn-sm" onClick={() => void bridge.openExternalUrl(upd.changelogUrl!)}>
-                          <ExternalLink size={11} /> {t(locale, 'changelog')}
-                        </button>
-                      )}
+                      <button
+                        className="btn btn-sm"
+                        onClick={() =>
+                          setChangelogTarget({
+                            dir: p.dir,
+                            displayName: p.displayName,
+                            currentVersion: upd.currentVersion,
+                            latestVersion: upd.latestVersion,
+                            fallbackUrl: upd.changelogUrl,
+                          })
+                        }
+                      >
+                        <FileText size={11} /> {t(locale, 'changelog')}
+                      </button>
                       <button
                         className="btn btn-sm"
                         onClick={async () => {
@@ -382,7 +400,7 @@ export const InstalledPanel: React.FC<Props> = ({
                 )}
 
                 <div className="card-footer">
-                  <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: 5, alignItems: 'center', flexWrap: 'wrap' }}>
                     {!p.isSelf && state.groupOrder.length > 0 && (
                       <select
                         className="select"
@@ -407,6 +425,22 @@ export const InstalledPanel: React.FC<Props> = ({
                     >
                       <StickyNote size={11} /> {t(locale, 'editNote')}
                     </button>
+                    {(p.github || p.npm) && (
+                      <button
+                        className="btn btn-sm"
+                        onClick={() =>
+                          setChangelogTarget({
+                            dir: p.dir,
+                            displayName: p.displayName,
+                            currentVersion: p.version,
+                            latestVersion: upd?.latestVersion,
+                            fallbackUrl: upd?.changelogUrl ?? (p.github ? `https://github.com/${p.github}/releases` : undefined),
+                          })
+                        }
+                      >
+                        <FileText size={11} /> {t(locale, 'changelog')}
+                      </button>
+                    )}
                     {canUpdateContext && (
                       <button className="btn btn-sm" onClick={() => void attachPluginToChat(p)}>
                         <MessageSquarePlus size={11} /> {t(locale, 'attachContext')}
@@ -439,6 +473,27 @@ export const InstalledPanel: React.FC<Props> = ({
             );
           })}
         </div>
+      )}
+      {state.settings.autoCheckIntervalHours > 0 && (
+        <div className="muted" style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 10 }}>
+          <Clock size={12} />
+          {locale === 'zh'
+            ? `已开启后台定时检查更新（每 ${state.settings.autoCheckIntervalHours} 小时一次，不会自动安装或重启）`
+            : `Background update checks enabled (every ${state.settings.autoCheckIntervalHours}h; never auto-installs)`}
+          {state.lastUpdateCheck ? ` · ${state.lastUpdateCheck.slice(0, 16).replace('T', ' ')}` : ''}
+        </div>
+      )}
+
+      {changelogTarget && (
+        <ChangelogModal
+          dir={changelogTarget.dir}
+          displayName={changelogTarget.displayName}
+          currentVersion={changelogTarget.currentVersion}
+          latestVersion={changelogTarget.latestVersion}
+          fallbackUrl={changelogTarget.fallbackUrl}
+          locale={locale}
+          onClose={() => setChangelogTarget(null)}
+        />
       )}
     </div>
   );

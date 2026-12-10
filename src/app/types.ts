@@ -2,13 +2,19 @@ import type {
   BackupRestorePreview,
   CapabilityKind,
   CatalogPlugin,
+  ChangelogCommit,
+  ChangelogRelease,
   DiagnosticReport,
+  GiscusConfig,
   InstallSourceKind,
   InstalledPlugin,
   Locale,
   LocalizedText,
   MarketBackup,
   MarketSettings,
+  PluginChangelogResult,
+  PluginReadmeResult,
+  RegionProbeResult,
   SearchMatchResult,
   SourceStatus,
   UpdateCheckItem,
@@ -19,13 +25,19 @@ export type {
   BackupRestorePreview,
   CapabilityKind,
   CatalogPlugin,
+  ChangelogCommit,
+  ChangelogRelease,
   DiagnosticReport,
+  GiscusConfig,
   InstallSourceKind,
   InstalledPlugin,
   Locale,
   LocalizedText,
   MarketBackup,
   MarketSettings,
+  PluginChangelogResult,
+  PluginReadmeResult,
+  RegionProbeResult,
   SearchMatchResult,
   SourceStatus,
   UpdateCheckItem,
@@ -56,6 +68,8 @@ export interface AppServerState {
     orphanCount: number;
   };
   lastUpdateCheck?: string;
+  lastRegionProbe?: RegionProbeResult;
+  giscus: GiscusConfig;
   initial?: {
     tab?: PanelTab;
     query?: string;

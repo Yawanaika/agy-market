@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CAP_LABELS, LOCALES } from '../site/locales.mjs';
+import { renderWebCommentsSection } from '../site/comments.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -465,7 +466,73 @@ ${grouped
   return { bodyHtml, extraScript };
 }
 
-function renderPluginDetailBody(p, loc, plugins, categories) {
+function renderSafeMarkdownHtml(markdown, maxLines = 180) {
+  if (!markdown || typeof markdown !== 'string') return '';
+  const cleaned = markdown.replace(/<!--[\s\S]*?-->/g, '');
+  const lines = cleaned.split(/\r?\n/).slice(0, maxLines);
+  const inline = (txt) => {
+    let out = esc(txt);
+    out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener" target="_blank">$1</a>');
+    return out;
+  };
+  const blocks = [];
+  let i = 0;
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
+    if (!trimmed || /^<[^>]+>$/.test(trimmed) || /^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) {
+      i += 1;
+      continue;
+    }
+    if (trimmed.startsWith('```')) {
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1;
+      blocks.push(`<pre><code>${esc(codeLines.join('\n'))}</code></pre>`);
+      continue;
+    }
+    const hm = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    if (hm) {
+      const lvl = Math.min(4, hm[1].length + 1);
+      const text = hm[2].replace(/<[^>]+>/g, '').trim();
+      blocks.push(`<h${lvl}>${inline(text)}</h${lvl}>`);
+      i += 1;
+      continue;
+    }
+    if (/^[-*+]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*+]\s+/, '').replace(/<[^>]+>/g, ''));
+        i += 1;
+      }
+      blocks.push(`<ul>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</ul>`);
+      continue;
+    }
+    const pLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !lines[i].trim().startsWith('#') &&
+      !lines[i].trim().startsWith('```') &&
+      !/^[-*+]\s+/.test(lines[i].trim())
+    ) {
+      const stripped = lines[i].replace(/<[^>]+>/g, '').trim();
+      if (stripped) pLines.push(stripped);
+      i += 1;
+    }
+    if (pLines.length > 0) {
+      blocks.push(`<p>${inline(pLines.join(' '))}</p>`);
+    }
+  }
+  return blocks.join('\n');
+}
+
+function renderPluginDetailBody(p, loc, plugins, categories, readmesByName = {}) {
   const s = loc.strings;
   const pagePath = `${loc.urlPath}p/${p.slug}/`;
   const homeHref = relHref(pagePath, loc.urlPath);
@@ -564,6 +631,31 @@ function renderPluginDetailBody(p, loc, plugins, categories) {
     </div>`
         : ''
     }
+
+    ${(() => {
+      const rEntry = readmesByName[p.name] ?? readmesByName[p.name.toLowerCase()];
+      const shots = [...new Set([...(p.screenshots ?? []), ...(rEntry?.screenshots ?? [])])].slice(0, 6);
+      if (shots.length === 0) return '';
+      const heading = loc.code === 'zh' ? '界面截图' : 'Screenshots';
+      return `<div class="detail-box">
+      <h2>${esc(heading)}</h2>
+      <div class="shot-grid">
+        ${shots.map((url, idx) => `<a class="shot-card" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="${esc(p.displayName || p.name)} screenshot ${idx + 1}" loading="lazy"></a>`).join('')}
+      </div>
+    </div>`;
+    })()}
+
+    ${(() => {
+      const rEntry = readmesByName[p.name] ?? readmesByName[p.name.toLowerCase()];
+      const md = rEntry ? (loc.code === 'zh' ? rEntry.zh || rEntry.en : rEntry.en || rEntry.zh) : '';
+      if (!md) return '';
+      return `<div class="detail-box web-readme">
+      <h2>README</h2>
+      <div class="prose" style="margin-top:.6rem;">${renderSafeMarkdownHtml(md, 160)}</div>
+    </div>`;
+    })()}
+
+    ${renderWebCommentsSection({ slug: p.slug, displayName: p.displayName || p.name, loc })}
   </div>
 
   <aside>
@@ -822,6 +914,29 @@ export async function buildSite(opts = {}) {
 
   const plugins = [...merged.values()];
 
+  // Load optional readmes-snapshot.json (+ local README for agy-market itself)
+  const readmesByName = {};
+  const readmesSnapFile = path.join(ROOT, 'data', 'readmes-snapshot.json');
+  if (fs.existsSync(readmesSnapFile)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(readmesSnapFile, 'utf8'));
+      if (parsed?.readmes && typeof parsed.readmes === 'object') {
+        Object.assign(readmesByName, parsed.readmes);
+      }
+    } catch {
+      // ignore malformed readmes snapshot
+    }
+  }
+  const localReadmeEn = path.join(ROOT, 'README.md');
+  const localReadmeZh = path.join(ROOT, 'README.zh.md');
+  if (!readmesByName['agy-market'] && (fs.existsSync(localReadmeEn) || fs.existsSync(localReadmeZh))) {
+    readmesByName['agy-market'] = {
+      ...(fs.existsSync(localReadmeZh) ? { zh: fs.readFileSync(localReadmeZh, 'utf8').slice(0, 24_000) } : {}),
+      ...(fs.existsSync(localReadmeEn) ? { en: fs.readFileSync(localReadmeEn, 'utf8').slice(0, 24_000) } : {}),
+      screenshots: [],
+    };
+  }
+
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(outDir, 'assets'), { recursive: true });
 
@@ -831,7 +946,7 @@ export async function buildSite(opts = {}) {
   fs.copyFileSync(path.join(ROOT, 'site', 'assets', 'site.css'), path.join(outDir, 'assets', 'site.css'));
   fs.copyFileSync(path.join(ROOT, 'site', 'robots.txt'), path.join(outDir, 'robots.txt'));
 
-  // Emit machine-readable catalog JSON (consumable directly by agy-market custom catalog source!)
+  // Emit machine-readable catalog + optional readmes/updates JSON
   const catalogJson = {
     schema: 'agy-market/catalog/v1',
     generatedAt: new Date().toISOString(),
@@ -841,6 +956,16 @@ export async function buildSite(opts = {}) {
   };
   fs.writeFileSync(path.join(outDir, 'plugins.json'), JSON.stringify(catalogJson, null, 2));
   fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(catalogJson, null, 2));
+  if (Object.keys(readmesByName).length > 0) {
+    fs.writeFileSync(
+      path.join(outDir, 'readmes.json'),
+      JSON.stringify({ generatedAt: new Date().toISOString(), readmes: readmesByName }, null, 2),
+    );
+  }
+  const updatesSnapFile = path.join(ROOT, 'data', 'updates-snapshot.json');
+  if (fs.existsSync(updatesSnapFile)) {
+    fs.copyFileSync(updatesSnapFile, path.join(outDir, 'updates.json'));
+  }
 
   const sitemapUrls = [];
   const writePage = (urlPath, html) => {
@@ -912,7 +1037,7 @@ export async function buildSite(opts = {}) {
           title: s.P_TITLE.replace('{NAME}', p.displayName || p.name),
           description: pickDesc(p, loc.code),
           activeNav: 'browse',
-          bodyHtml: renderPluginDetailBody(p, loc, plugins, categories),
+          bodyHtml: renderPluginDetailBody(p, loc, plugins, categories, readmesByName),
           jsonLd: {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',

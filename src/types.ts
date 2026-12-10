@@ -137,9 +137,58 @@ export interface SourceStatus {
   checkedAt?: string;
 }
 
+export interface RegionProbeResult {
+  region: 'global' | 'cn';
+  winnerUrl: string;
+  elapsedMs: number;
+  probedAt: string;
+  fallback: boolean;
+}
+
+export interface GiscusConfig {
+  repo: string;
+  repoId: string;
+  category: string;
+  categoryId: string;
+  embeddedEnabled: boolean;
+}
+
+export interface PluginReadmeResult {
+  markdown: string;
+  screenshots: string[];
+  locale: Locale;
+  source: 'snapshot' | 'github' | 'none';
+  sourceUrl?: string;
+  fetchedAt: string;
+}
+
+export interface ChangelogRelease {
+  tag: string;
+  name: string;
+  publishedAt: string | null;
+  url: string | null;
+  body: string;
+}
+
+export interface ChangelogCommit {
+  sha: string;
+  message: string;
+  date: string | null;
+  url: string;
+}
+
+export interface PluginChangelogResult {
+  source: 'snapshot' | 'github-release' | 'github-commits' | 'npm' | 'none';
+  releases: ChangelogRelease[];
+  commits: ChangelogCommit[];
+  url?: string;
+  fetchedAt: string;
+}
+
 export interface MarketSettings {
   locale: Locale;
   region: 'global' | 'cn';
+  regionDecided?: boolean;
   githubProxy: string;
   npmRegistry: string;
   enableNpmDiscovery: boolean;
@@ -158,6 +207,7 @@ export interface MarketStateData {
   dismissedUpdates: Record<string, string>;
   settings: MarketSettings;
   lastUpdateCheck?: string;
+  lastRegionProbe?: RegionProbeResult;
 }
 
 export interface AuditEntry {

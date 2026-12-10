@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bookmark,
   Check,
   Download,
   ExternalLink,
+  FileText,
+  MessageSquare,
   PackagePlus,
   Search,
   ShieldAlert,
@@ -19,8 +21,11 @@ import type {
   CatalogPlugin,
   InstallSourceKind,
   Locale,
+  PluginReadmeResult,
   SearchMatchResult,
 } from '../types';
+import { CommentsModal } from './CommentsModal';
+import { SafeMarkdown, ScreenshotCarousel } from './PluginMedia';
 
 interface Props {
   state: AppServerState;
@@ -52,9 +57,43 @@ export const DiscoverPanel: React.FC<Props> = ({
   const [recsBusy, setRecsBusy] = useState(false);
 
   const [detailPlugin, setDetailPlugin] = useState<CatalogPlugin | null>(null);
+  const [detailTab, setDetailTab] = useState<'overview' | 'readme'>('overview');
+  const [readmeData, setReadmeData] = useState<PluginReadmeResult | null>(null);
+  const [readmeLoading, setReadmeLoading] = useState(false);
+  const [commentsTarget, setCommentsTarget] = useState<CatalogPlugin | null>(null);
   const [allowScripts, setAllowScripts] = useState(state.settings.allowLifecycleScripts);
   const [customDir, setCustomDir] = useState('');
   const [installingId, setInstallingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!detailPlugin) {
+      setReadmeData(null);
+      setDetailTab('overview');
+      return;
+    }
+    let active = true;
+    setDetailTab('overview');
+    setReadmeLoading(true);
+    setReadmeData(null);
+    bridge
+      .callTool<PluginReadmeResult>('app_discover', {
+        op: 'readme',
+        pluginId: detailPlugin.id,
+        locale,
+      })
+      .then((res) => {
+        if (!active) return;
+        if (res.ok && res.data) {
+          setReadmeData(res.data);
+        }
+      })
+      .finally(() => {
+        if (active) setReadmeLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [detailPlugin, locale]);
 
   const [directOpen, setDirectOpen] = useState(false);
   const [directKind, setDirectKind] = useState<InstallSourceKind>('npm');
@@ -397,6 +436,13 @@ export const DiscoverPanel: React.FC<Props> = ({
                 <div className="card-footer">
                   <span className="muted">{pickLocalized(plugin.source.label, locale)}</span>
                   <div style={{ display: 'flex', gap: 6 }}>
+                    <button
+                      className="btn btn-sm btn-icon"
+                      title={t(locale, 'comments')}
+                      onClick={() => setCommentsTarget(plugin)}
+                    >
+                      <MessageSquare size={12} />
+                    </button>
                     <button className="btn btn-sm" onClick={() => setDetailPlugin(plugin)}>
                       {t(locale, 'inspect')}
                     </button>
@@ -424,7 +470,7 @@ export const DiscoverPanel: React.FC<Props> = ({
       {/* Plugin Detail & Pre-Install Capability Disclosure Modal */}
       {detailPlugin && (
         <div className="modal-backdrop" onClick={() => setDetailPlugin(null)}>
-          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-dialog modal-wide" onClick={(e) => e.stopPropagation()}>
             <div className="modal-head">
               <h2>
                 {detailPlugin.displayName || detailPlugin.name}{' '}
@@ -444,71 +490,131 @@ export const DiscoverPanel: React.FC<Props> = ({
               <span className="badge">{pickLocalized(detailPlugin.source.label, locale)}</span>
             </div>
 
-            {/* Static Capability Disclosure */}
-            <div className="panel-box" style={{ background: 'var(--bg-secondary)' }}>
-              <h3>
-                <ShieldAlert size={14} /> {t(locale, 'capabilitiesTitle')}
-              </h3>
-              {detailPlugin.capabilities === undefined ? (
-                <div className="muted">{t(locale, 'capabilitiesUnknown')}</div>
-              ) : detailPlugin.capabilities.length === 0 ? (
-                <div className="badge badge-success">{t(locale, 'capabilitiesNone')}</div>
-              ) : (
-                <div className="card-tags">
-                  {detailPlugin.capabilities.map((cap) => {
-                    const meta = capabilityMeta(cap, locale);
-                    return (
-                      <span
-                        key={cap}
-                        className={`badge ${meta.tone === 'warn' ? 'badge-warn' : meta.tone === 'info' ? 'badge-info' : ''}`}
-                      >
-                        {meta.label}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
+            {/* App Store style screenshot carousel (curated or auto-extracted from README) */}
+            {((readmeData?.screenshots?.length ?? 0) > 0 || (detailPlugin.screenshots?.length ?? 0) > 0) && (
+              <ScreenshotCarousel
+                screenshots={
+                  readmeData?.screenshots?.length
+                    ? readmeData.screenshots
+                    : (detailPlugin.screenshots ?? [])
+                }
+                altPrefix={detailPlugin.displayName || detailPlugin.name}
+                region={state.settings.region}
+                customProxy={state.settings.githubProxy}
+              />
+            )}
 
-              {detailPlugin.capabilityRedLines && detailPlugin.capabilityRedLines.length > 0 && (
-                <div className="alert alert-warn" style={{ marginTop: 8, marginBottom: 0 }}>
-                  <AlertTriangle size={14} style={{ flexShrink: 0 }} />
-                  <div>
-                    <strong>{t(locale, 'redlineTitle')}:</strong>
-                    {detailPlugin.capabilityRedLines.map((line, i) => (
-                      <div key={i}>{line}</div>
-                    ))}
+            <div className="pill-row" style={{ marginBottom: 10 }}>
+              <button
+                className={`pill ${detailTab === 'overview' ? 'active' : ''}`}
+                onClick={() => setDetailTab('overview')}
+              >
+                <ShieldAlert size={11} /> {locale === 'zh' ? '安全披露与安装' : 'Security & Install'}
+              </button>
+              <button
+                className={`pill ${detailTab === 'readme' ? 'active' : ''}`}
+                onClick={() => setDetailTab('readme')}
+              >
+                <FileText size={11} /> README {readmeLoading ? '…' : ''}
+              </button>
+              <button
+                className="pill"
+                onClick={() => setCommentsTarget(detailPlugin)}
+              >
+                <MessageSquare size={11} /> {t(locale, 'comments')}
+              </button>
+            </div>
+
+            {detailTab === 'readme' ? (
+              <div className="panel-box" style={{ maxHeight: '46vh', overflowY: 'auto' }}>
+                {readmeLoading ? (
+                  <div className="muted" style={{ padding: '16px 0' }}>
+                    {locale === 'zh' ? '正在从 GitHub 获取 README 与截图…' : 'Fetching README & screenshots from GitHub…'}
                   </div>
+                ) : readmeData?.markdown ? (
+                  <SafeMarkdown markdown={readmeData.markdown} />
+                ) : (
+                  <div className="muted" style={{ padding: '16px 0' }}>
+                    {locale === 'zh'
+                      ? '未能拉取该插件的 README（可点击下方「查看仓库」直接访问）。'
+                      : 'README unavailable — click Repository below to view on GitHub.'}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                {/* Static Capability Disclosure */}
+                <div className="panel-box" style={{ background: 'var(--bg-secondary)' }}>
+                  <h3>
+                    <ShieldAlert size={14} /> {t(locale, 'capabilitiesTitle')}
+                  </h3>
+                  {detailPlugin.capabilities === undefined ? (
+                    <div className="muted">{t(locale, 'capabilitiesUnknown')}</div>
+                  ) : detailPlugin.capabilities.length === 0 ? (
+                    <div className="badge badge-success">{t(locale, 'capabilitiesNone')}</div>
+                  ) : (
+                    <div className="card-tags">
+                      {detailPlugin.capabilities.map((cap) => {
+                        const meta = capabilityMeta(cap, locale);
+                        return (
+                          <span
+                            key={cap}
+                            className={`badge ${meta.tone === 'warn' ? 'badge-warn' : meta.tone === 'info' ? 'badge-info' : ''}`}
+                          >
+                            {meta.label}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {detailPlugin.capabilityRedLines && detailPlugin.capabilityRedLines.length > 0 && (
+                    <div className="alert alert-warn" style={{ marginTop: 8, marginBottom: 0 }}>
+                      <AlertTriangle size={14} style={{ flexShrink: 0 }} />
+                      <div>
+                        <strong>{t(locale, 'redlineTitle')}:</strong>
+                        {detailPlugin.capabilityRedLines.map((line, i) => (
+                          <div key={i}>{line}</div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
 
-            <div className="field-row">
-              <label>{t(locale, 'customDirLabel')}</label>
-              <input
-                className="input"
-                value={customDir}
-                placeholder={detailPlugin.name}
-                onChange={(e) => setCustomDir(e.target.value)}
-              />
-            </div>
+                <div className="field-row">
+                  <label>{t(locale, 'customDirLabel')}</label>
+                  <input
+                    className="input"
+                    value={customDir}
+                    placeholder={detailPlugin.name}
+                    onChange={(e) => setCustomDir(e.target.value)}
+                  />
+                </div>
 
-            <label className="checkbox-row">
-              <input
-                type="checkbox"
-                checked={allowScripts}
-                onChange={(e) => setAllowScripts(e.target.checked)}
-              />
-              {t(locale, 'allowScriptsLabel')}
-            </label>
+                <label className="checkbox-row">
+                  <input
+                    type="checkbox"
+                    checked={allowScripts}
+                    onChange={(e) => setAllowScripts(e.target.checked)}
+                  />
+                  {t(locale, 'allowScriptsLabel')}
+                </label>
 
-            <div className="alert alert-info" style={{ marginTop: 8 }}>
-              {t(locale, 'postInstallHint')}
-            </div>
+                <div className="alert alert-info" style={{ marginTop: 8 }}>
+                  {t(locale, 'postInstallHint')}
+                </div>
+              </>
+            )}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-              <button className="btn" onClick={() => void bridge.openExternalUrl(detailPlugin.url)}>
-                <ExternalLink size={13} /> {t(locale, 'openRepo')}
-              </button>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button className="btn" onClick={() => void bridge.openExternalUrl(detailPlugin.url)}>
+                  <ExternalLink size={13} /> {t(locale, 'openRepo')}
+                </button>
+                <button className="btn" onClick={() => setCommentsTarget(detailPlugin)}>
+                  <MessageSquare size={13} /> {t(locale, 'comments')}
+                </button>
+              </div>
               <div style={{ display: 'flex', gap: 6 }}>
                 <button className="btn" onClick={() => setDetailPlugin(null)}>
                   {t(locale, 'cancel')}
@@ -629,6 +735,16 @@ export const DiscoverPanel: React.FC<Props> = ({
             </div>
           </div>
         </div>
+      )}
+      {/* Unified GitHub Discussions / Giscus Comments Modal */}
+      {commentsTarget && (
+        <CommentsModal
+          slug={commentsTarget.id || commentsTarget.name}
+          displayName={commentsTarget.displayName || commentsTarget.name}
+          locale={locale}
+          giscus={state.giscus}
+          onClose={() => setCommentsTarget(null)}
+        />
       )}
     </div>
   );

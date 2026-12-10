@@ -27,6 +27,48 @@ const DEFAULT_ROOT = path.resolve(__dirname, '..');
 const PLUGIN_NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/i;
 const NPM_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
 const GITHUB_SLUG_RE = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/;
+const BADGE_HOST_RE =
+  /(?:img\.shields\.io|shields\.io|badgen\.net|badge\.fury\.io|codecov\.io|coveralls\.io|travis-ci\.org|circleci\.com|david-dm\.org|snyk\.io|komarev\.com|visitor-badge|api\.star-history\.com|github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^/]+\/badge\.svg)/i;
+const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|gif|avif)(?:[?#].*)?$/i;
+
+function extractScreenshotsFromMarkdown(markdown, githubSlug, branch = 'main', limit = 6) {
+  if (!markdown || typeof markdown !== 'string') return [];
+  const results = [];
+  const seen = new Set();
+  const resolveSrc = (raw) => {
+    const src = String(raw || '').trim().replace(/^<|>$/g, '');
+    if (!src || src.startsWith('data:') || src.startsWith('#')) return null;
+    if (/^https:\/\//i.test(src)) {
+      const blob = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+)$/i.exec(src);
+      return blob ? `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}` : src;
+    }
+    if (/^http:\/\//i.test(src)) return null;
+    const cleaned = src.replace(/^\.\//, '').replace(/^\/+/, '');
+    if (!cleaned || cleaned.includes('..')) return null;
+    return `https://raw.githubusercontent.com/${githubSlug}/${encodeURIComponent(branch)}/${cleaned}`;
+  };
+  const push = (raw, alt = '') => {
+    if (results.length >= limit) return;
+    const url = resolveSrc(raw);
+    if (!url || seen.has(url)) return;
+    if (BADGE_HOST_RE.test(url) || /badge|shield|license|coverage|stars|downloads/i.test(alt)) return;
+    const isGhAttach = /^https:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/)/i.test(url);
+    if (!isGhAttach && !IMAGE_EXT_RE.test(url)) return;
+    seen.add(url);
+    results.push(url);
+  };
+  let m;
+  const mdRe = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
+  while ((m = mdRe.exec(markdown)) !== null) push(m[2], m[1]);
+  const htmlRe = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+  while ((m = htmlRe.exec(markdown)) !== null) {
+    const widthMatch = /\bwidth=["']?(\d+)/i.exec(m[0]);
+    if (widthMatch && Number(widthMatch[1]) > 0 && Number(widthMatch[1]) < 160) continue;
+    const altMatch = /\balt=["']([^"']*)["']/i.exec(m[0]);
+    push(m[1], altMatch?.[1] ?? '');
+  }
+  return results;
+}
 
 const DEFAULT_SEARCH_QUERIES = [
   'topic:antigravity-plugin',
@@ -634,6 +676,8 @@ export async function syncGithubPlugins(opts = {}) {
   let verifiedCount = 0;
   let skippedNonPlugin = 0;
   let preservedFallback = 0;
+  const readmesMap = {};
+  const updatesMap = {};
 
   const processed = await runPool(candidateList, concurrency, async (cand) => {
     const key = cand.slug.toLowerCase();
@@ -675,10 +719,12 @@ export async function syncGithubPlugins(opts = {}) {
     }
 
     const branch = repo.default_branch || 'main';
-    const [pluginJsonRaw, packageJsonRaw, mcpConfigRaw, rootDirRes] = await Promise.all([
+    const [pluginJsonRaw, packageJsonRaw, mcpConfigRaw, readmeEnRaw, readmeZhRaw, rootDirRes] = await Promise.all([
       gh.getRawFile(repo.full_name || cand.slug, branch, 'plugin.json'),
       gh.getRawFile(repo.full_name || cand.slug, branch, 'package.json'),
       gh.getRawFile(repo.full_name || cand.slug, branch, 'mcp_config.json'),
+      gh.getRawFile(repo.full_name || cand.slug, branch, 'README.md'),
+      gh.getRawFile(repo.full_name || cand.slug, branch, 'README.zh.md'),
       gh.stats.rateLimited
         ? Promise.resolve({ ok: false, data: null })
         : gh.getJson(`https://api.github.com/repos/${repo.full_name || cand.slug}/contents`),
@@ -782,19 +828,52 @@ export async function syncGithubPlugins(opts = {}) {
       if (typeof dl === 'number') downloads = dl;
     }
 
-    // Latest version: plugin.json -> package.json -> npm -> GitHub release -> previous -> curated
+    // Latest version & release notes: plugin.json -> package.json -> npm -> GitHub release -> previous -> curated
     let version =
       normalizeVersion(pluginJson?.version) ||
       normalizeVersion(packageJson?.version) ||
       normalizeVersion(npmVersion) ||
       null;
-    if (!version && !gh.stats.rateLimited) {
+    let latestRelease = null;
+    if (!gh.stats.rateLimited) {
       const rel = await gh.getJson(`https://api.github.com/repos/${githubSlug}/releases/latest`);
       if (rel.ok && typeof rel.data?.tag_name === 'string') {
-        version = normalizeVersion(rel.data.tag_name);
+        if (!version) version = normalizeVersion(rel.data.tag_name);
+        latestRelease = {
+          tag: rel.data.tag_name,
+          name: (rel.data.name || rel.data.tag_name || '').trim(),
+          publishedAt: rel.data.published_at ?? null,
+          url: rel.data.html_url ?? `https://github.com/${githubSlug}/releases`,
+          body: String(rel.data.body ?? '').trim().slice(0, 6_000),
+        };
       }
     }
     version = version || previous?.version || curated?.version || null;
+
+    // Extract README screenshots & record README/updates snapshots
+    const extractedShots = dedupeStrings([
+      ...(curated?.screenshots ?? []),
+      ...(seedOverride?.screenshots ?? []),
+      ...extractScreenshotsFromMarkdown(readmeZhRaw || '', githubSlug, branch, 6),
+      ...extractScreenshotsFromMarkdown(readmeEnRaw || '', githubSlug, branch, 6),
+    ]).slice(0, 6);
+
+    if (readmeEnRaw || readmeZhRaw || extractedShots.length > 0) {
+      readmesMap[rawName] = {
+        ...(readmeZhRaw ? { zh: readmeZhRaw.trim().slice(0, 24_000) } : {}),
+        ...(readmeEnRaw ? { en: readmeEnRaw.trim().slice(0, 24_000) } : {}),
+        screenshots: extractedShots,
+        branch,
+        fetchedAt: now.toISOString(),
+      };
+    }
+    if (latestRelease) {
+      updatesMap[githubSlug] = {
+        release: latestRelease,
+        fetchedAt: now.toISOString(),
+      };
+      updatesMap[rawName] = updatesMap[githubSlug];
+    }
 
     const capabilities = inferCapabilities({
       pluginJson,
@@ -843,7 +922,7 @@ export async function syncGithubPlugins(opts = {}) {
       stars,
       downloads,
       ...(curated?.icon ? { icon: curated.icon } : {}),
-      ...(curated?.screenshots ? { screenshots: curated.screenshots } : {}),
+      ...(extractedShots.length > 0 ? { screenshots: extractedShots } : {}),
       ...(keywords.length > 0 ? { keywords } : {}),
       ...(components ? { components } : {}),
       ...(capabilities ? { capabilities } : {}),
@@ -918,9 +997,24 @@ export async function syncGithubPlugins(opts = {}) {
   if (!dryRun) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+    const outDir = path.dirname(outPath);
+    if (Object.keys(readmesMap).length > 0) {
+      fs.writeFileSync(
+        path.join(outDir, 'readmes-snapshot.json'),
+        `${JSON.stringify({ generatedAt: now.toISOString(), readmes: readmesMap }, null, 2)}\n`,
+        'utf8',
+      );
+    }
+    if (Object.keys(updatesMap).length > 0) {
+      fs.writeFileSync(
+        path.join(outDir, 'updates-snapshot.json'),
+        `${JSON.stringify({ generatedAt: now.toISOString(), updates: updatesMap }, null, 2)}\n`,
+        'utf8',
+      );
+    }
   }
 
-  return { outPath, snapshot, errors: gh.stats.errors };
+  return { outPath, snapshot, readmes: readmesMap, updates: updatesMap, errors: gh.stats.errors };
 }
 
 const isEntrypoint =

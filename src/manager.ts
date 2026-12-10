@@ -11,8 +11,12 @@ import {
   pushBackupWebDav,
 } from './backup/index.js';
 import { CatalogService, type LoadedCatalog } from './catalog/index.js';
+import { getGiscusConfig } from './comments/config.js';
 import { cleanOrphanStagingDirs, runDiagnostics } from './diagnostics/index.js';
 import { ConfirmationGuard } from './guard/confirm.js';
+import { fetchPluginChangelog } from './net/changelog.js';
+import { fetchPluginReadme } from './net/readme.js';
+import { probeDownloadRegion } from './net/region-probe.js';
 import { checkPluginUpdates, installPlugin, uninstallPlugin, type InstallOutcome } from './plugins/installer.js';
 import { scanInstalledPlugins } from './plugins/inventory.js';
 import { findPluginsNatural, recommendPlugins } from './search/find-plugin.js';
@@ -22,11 +26,16 @@ import type {
   CatalogPlugin,
   ConfirmationChallenge,
   DiagnosticReport,
+  GiscusConfig,
   InstallSourceKind,
   InstalledPlugin,
+  Locale,
   LocalizedText,
   MarketBackup,
   MarketSettings,
+  PluginChangelogResult,
+  PluginReadmeResult,
+  RegionProbeResult,
   SearchMatchResult,
   SourceStatus,
   UpdateCheckItem,
@@ -75,6 +84,8 @@ export interface MarketSnapshot {
   updates: UpdateCheckItem[];
   diagnosticsSummary: DiagnosticReport['summary'] & { orphanCount: number };
   lastUpdateCheck?: string;
+  lastRegionProbe?: RegionProbeResult;
+  giscus: GiscusConfig;
 }
 
 export class MarketService {
@@ -82,11 +93,149 @@ export class MarketService {
   readonly catalog: CatalogService;
   readonly guard: ConfirmationGuard;
   private lastUpdates: UpdateCheckItem[] = [];
+  private autoUpdateInitTimer: ReturnType<typeof setTimeout> | null = null;
+  private autoUpdateInterval: ReturnType<typeof setInterval> | null = null;
+  private autoProbePromise: Promise<RegionProbeResult | null> | null = null;
 
   constructor(opts?: { dataDir?: string; pluginsDir?: string }) {
     this.store = new MarketStore(opts);
     this.catalog = new CatalogService();
     this.guard = new ConfirmationGuard();
+  }
+
+  /**
+   * Configure background periodic update checks according to `settings.autoCheckIntervalHours`.
+   * Timers are `.unref()`ed so they never block clean process shutdown.
+   */
+  reconfigureAutoUpdateScheduler(opts?: { initialDelayMs?: number }): void {
+    this.stopAutoUpdateScheduler();
+    const hours = this.store.getState().settings.autoCheckIntervalHours;
+    if (!hours || hours <= 0) return;
+
+    const intervalMs = hours * 3_600_000;
+    const initialDelayMs = opts?.initialDelayMs ?? 30_000;
+
+    const runCheckSafely = () => {
+      this.checkUpdates(false).catch(() => {
+        // Keep last good update list on transient network error
+      });
+    };
+
+    const lastCheckMs = this.store.getState().lastUpdateCheck
+      ? Date.parse(this.store.getState().lastUpdateCheck!)
+      : 0;
+    const elapsedSinceLast = Number.isFinite(lastCheckMs) && lastCheckMs > 0 ? Date.now() - lastCheckMs : intervalMs;
+    const firstWait = elapsedSinceLast >= intervalMs ? initialDelayMs : Math.max(initialDelayMs, intervalMs - elapsedSinceLast);
+
+    this.autoUpdateInitTimer = setTimeout(() => {
+      this.autoUpdateInitTimer = null;
+      runCheckSafely();
+      this.autoUpdateInterval = setInterval(runCheckSafely, intervalMs);
+      this.autoUpdateInterval.unref?.();
+    }, firstWait);
+    this.autoUpdateInitTimer.unref?.();
+  }
+
+  stopAutoUpdateScheduler(): void {
+    if (this.autoUpdateInitTimer) {
+      clearTimeout(this.autoUpdateInitTimer);
+      this.autoUpdateInitTimer = null;
+    }
+    if (this.autoUpdateInterval) {
+      clearInterval(this.autoUpdateInterval);
+      this.autoUpdateInterval = null;
+    }
+  }
+
+  /**
+   * Run first-past-the-post region probe once if the user has never explicitly chosen a region.
+   */
+  ensureAutoRegionProbed(opts?: { fetchImpl?: typeof fetch; timeoutMs?: number }): Promise<RegionProbeResult | null> {
+    if (this.store.getState().settings.regionDecided) {
+      return Promise.resolve(this.store.getState().lastRegionProbe ?? null);
+    }
+    if (this.autoProbePromise) return this.autoProbePromise;
+    this.autoProbePromise = this.probeRegion({ apply: true, fetchImpl: opts?.fetchImpl, timeoutMs: opts?.timeoutMs })
+      .then((res) => res.probe)
+      .catch(() => null);
+    return this.autoProbePromise;
+  }
+
+  async probeRegion(opts?: {
+    apply?: boolean;
+    timeoutMs?: number;
+    fetchImpl?: typeof fetch;
+  }): Promise<{ probe: RegionProbeResult; settings: MarketSettings }> {
+    const prevRegion = this.store.getState().settings.region;
+    const probe = await probeDownloadRegion({
+      timeoutMs: opts?.timeoutMs,
+      fetchImpl: opts?.fetchImpl,
+    });
+    const apply = opts?.apply !== false;
+    const settings = this.store.recordRegionProbe(probe, apply);
+    if (apply && prevRegion !== settings.region) {
+      this.catalog.invalidate();
+    }
+    this.store.log(
+      'probe_region',
+      !probe.fallback,
+      probe.region,
+      `${probe.winnerUrl} (${probe.elapsedMs}ms${probe.fallback ? ', fallback' : ''})`,
+    );
+    return { probe, settings };
+  }
+
+  async getPluginReadme(
+    pluginIdOrName: string,
+    opts?: { locale?: Locale; skipNetwork?: boolean; snapshotPath?: string },
+  ): Promise<PluginReadmeResult> {
+    const state = this.store.getState();
+    const cat = await this.loadCatalog({ skipNetwork: true });
+    const needle = pluginIdOrName.trim().toLowerCase();
+    const catalogMatch = cat.plugins.find(
+      (p) => p.id.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    const installedMatch = this.getInstalled(cat.plugins).find(
+      (p) => p.dir.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    const github = catalogMatch?.github ?? installedMatch?.github ?? null;
+    const pluginName = catalogMatch?.name ?? installedMatch?.name ?? pluginIdOrName;
+    return fetchPluginReadme({
+      pluginName,
+      github,
+      curatedScreenshots: catalogMatch?.screenshots,
+      locale: opts?.locale ?? state.settings.locale,
+      settings: state.settings,
+      snapshotPath: opts?.snapshotPath,
+      skipNetwork: opts?.skipNetwork,
+    });
+  }
+
+  async getPluginChangelog(
+    dirOrName: string,
+    opts?: { skipNetwork?: boolean; snapshotPath?: string; fetchImpl?: typeof fetch },
+  ): Promise<PluginChangelogResult> {
+    const state = this.store.getState();
+    const cat = await this.loadCatalog({ skipNetwork: true });
+    const installed = this.getInstalled(cat.plugins);
+    const needle = dirOrName.trim().toLowerCase();
+    const inst = installed.find(
+      (p) => p.dir.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    const catPlugin = cat.plugins.find(
+      (p) => p.id.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    return fetchPluginChangelog({
+      pluginName: inst?.name ?? catPlugin?.name ?? dirOrName,
+      github: inst?.github ?? catPlugin?.github ?? null,
+      npm: inst?.npm ?? catPlugin?.npm ?? null,
+      currentVersion: inst?.version ?? null,
+      latestVersion: inst?.latestVersion ?? catPlugin?.version ?? null,
+      settings: state.settings,
+      snapshotPath: opts?.snapshotPath,
+      skipNetwork: opts?.skipNetwork,
+      fetchImpl: opts?.fetchImpl,
+    });
   }
 
   async loadCatalog(opts?: { forceRefresh?: boolean; skipNetwork?: boolean }): Promise<LoadedCatalog> {
@@ -137,6 +286,8 @@ export class MarketService {
         orphanCount: diag.orphanDirs.length,
       },
       lastUpdateCheck: state.lastUpdateCheck,
+      lastRegionProbe: state.lastRegionProbe,
+      giscus: getGiscusConfig(),
     };
   }
 

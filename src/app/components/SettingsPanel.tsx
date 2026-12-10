@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Globe, Plus, Save, Server, Trash2 } from 'lucide-react';
+import { Clock, Globe, Plus, Radar, Save, Server, Trash2 } from 'lucide-react';
 import { bridge } from '../bridge';
 import { pickLocalized, t } from '../i18n';
-import type { AppServerState, Locale, MarketSettings } from '../types';
+import type { AppServerState, Locale, MarketSettings, RegionProbeResult } from '../types';
 
 interface Props {
   state: AppServerState;
@@ -17,6 +17,11 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
   const [npmRegistry, setNpmRegistry] = useState(state.settings.npmRegistry);
   const [enableNpmDiscovery, setEnableNpmDiscovery] = useState(state.settings.enableNpmDiscovery);
   const [allowLifecycleScripts, setAllowLifecycleScripts] = useState(state.settings.allowLifecycleScripts);
+  const [autoCheckIntervalHours, setAutoCheckIntervalHours] = useState<MarketSettings['autoCheckIntervalHours']>(
+    state.settings.autoCheckIntervalHours,
+  );
+  const [probing, setProbing] = useState(false);
+  const [lastProbe, setLastProbe] = useState<RegionProbeResult | undefined>(state.lastRegionProbe);
 
   const [catMode, setCatMode] = useState<'url' | 'file'>('url');
   const [catId, setCatId] = useState('');
@@ -34,6 +39,7 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
           npmRegistry: npmRegistry.trim(),
           enableNpmDiscovery,
           allowLifecycleScripts,
+          autoCheckIntervalHours,
         },
       });
       if (res.ok) {
@@ -44,6 +50,29 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
       }
     } finally {
       setBusy(false);
+    }
+  };
+
+  const runRegionProbe = async () => {
+    setProbing(true);
+    try {
+      const res = await bridge.callTool<{ probe: RegionProbeResult; settings: MarketSettings }>('app_state', {
+        op: 'probe_region',
+      });
+      if (res.ok && res.data?.probe) {
+        setLastProbe(res.data.probe);
+        setRegion(res.data.probe.region);
+        onToast(
+          locale === 'zh'
+            ? `测速完成：已自动选定 ${res.data.probe.region === 'cn' ? '中国大陆加速 (CN)' : '全球直连 (Global)'}（${res.data.probe.elapsedMs}ms）`
+            : `Probe complete: selected ${res.data.probe.region} (${res.data.probe.elapsedMs}ms)`,
+        );
+        await onRefresh(true);
+      } else {
+        onToast(res.error ?? 'Region probe failed');
+      }
+    } finally {
+      setProbing(false);
     }
   };
 
@@ -175,14 +204,58 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
         </h3>
         <div className="field-row">
           <label>{t(locale, 'regionLabel')}</label>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            <select
+              className="select"
+              style={{ flex: 1, minWidth: 180 }}
+              value={region}
+              onChange={(e) => setRegion(e.target.value as MarketSettings['region'])}
+            >
+              <option value="global">{t(locale, 'regionGlobal')}</option>
+              <option value="cn">{t(locale, 'regionCn')}</option>
+            </select>
+            <button className="btn" disabled={probing} onClick={() => void runRegionProbe()}>
+              <Radar size={13} />{' '}
+              {probing
+                ? locale === 'zh'
+                  ? '测速中…'
+                  : 'Probing…'
+                : locale === 'zh'
+                  ? '自动测速选区'
+                  : 'Auto-Detect Region'}
+            </button>
+          </div>
+          {lastProbe && (
+            <div className="muted" style={{ marginTop: 4 }}>
+              {locale === 'zh'
+                ? `最近测速：${lastProbe.region.toUpperCase()}（${lastProbe.elapsedMs}ms · ${lastProbe.winnerUrl}${lastProbe.fallback ? ' · 离线回退' : ''}）`
+                : `Last probe: ${lastProbe.region.toUpperCase()} (${lastProbe.elapsedMs}ms · ${lastProbe.winnerUrl}${lastProbe.fallback ? ' · fallback' : ''})`}
+            </div>
+          )}
+        </div>
+
+        <div className="field-row">
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Clock size={12} /> {t(locale, 'autoCheckLabel')}
+          </label>
           <select
             className="select"
-            value={region}
-            onChange={(e) => setRegion(e.target.value as MarketSettings['region'])}
+            value={String(autoCheckIntervalHours)}
+            onChange={(e) =>
+              setAutoCheckIntervalHours(Number(e.target.value) as MarketSettings['autoCheckIntervalHours'])
+            }
           >
-            <option value="global">{t(locale, 'regionGlobal')}</option>
-            <option value="cn">{t(locale, 'regionCn')}</option>
+            <option value="0">{locale === 'zh' ? '关闭（仅手动检查）' : 'Off (manual check only)'}</option>
+            <option value="6">{locale === 'zh' ? '每 6 小时' : 'Every 6 hours'}</option>
+            <option value="12">{locale === 'zh' ? '每 12 小时' : 'Every 12 hours'}</option>
+            <option value="72">{locale === 'zh' ? '每 3 天' : 'Every 3 days'}</option>
+            <option value="168">{locale === 'zh' ? '每 7 天' : 'Every 7 days'}</option>
           </select>
+          <div className="muted" style={{ marginTop: 4 }}>
+            {locale === 'zh'
+              ? '后台检查仅提示有新版本，绝不会自动安装或重启。'
+              : 'Background checks only surface available updates and never auto-install or restart.'}
+          </div>
         </div>
 
         <div className="field-row">
