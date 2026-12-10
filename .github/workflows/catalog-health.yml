@@ -35,3 +35,12 @@ jobs:
           node scripts/validate-catalog.mjs \
             --url "${SITE_ORIGIN%/}/plugins.json" \
             --max-age-hours ${{ inputs.max_age_hours || 48 }}
+
+      - name: Verify live /browse/ page count & guides match plugins.json
+        env:
+          SITE_ORIGIN: ${{ vars.AGY_SITE_ORIGIN || 'https://yawanaika.github.io/agy-market' }}
+        run: |
+          node scripts/check-site-health.mjs \
+            --live "${SITE_ORIGIN%/}" \
+            --tolerance 5 \
+            --max-age-hours ${{ inputs.max_age_hours || 48 }}

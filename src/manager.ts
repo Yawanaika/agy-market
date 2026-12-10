@@ -10,15 +10,42 @@ import {
   pushBackupGist,
   pushBackupWebDav,
 } from './backup/index.js';
+import {
+  createSnapshot as createLocalSnapshot,
+  deleteSnapshot as deleteLocalSnapshot,
+  listSnapshots as listLocalSnapshots,
+  rollbackToSnapshot,
+  type SnapshotRollbackResult,
+} from './backup/snapshot.js';
+import {
+  clearWebdavSecret,
+  getWebdavPasswordFor,
+  readWebdavSecret,
+  readWebdavSecretMeta,
+  writeWebdavSecret,
+} from './backup/webdav-secret.js';
 import { CatalogService, type LoadedCatalog } from './catalog/index.js';
+import { checkSelfUpdate as runSelfUpdateCheck, resolveChannel } from './channels/index.js';
 import { getGiscusConfig } from './comments/config.js';
 import { cleanOrphanStagingDirs, runDiagnostics } from './diagnostics/index.js';
 import { ConfirmationGuard } from './guard/confirm.js';
 import { fetchPluginChangelog } from './net/changelog.js';
 import { fetchPluginReadme } from './net/readme.js';
 import { probeDownloadRegion } from './net/region-probe.js';
+import {
+  checkCatalogPluginCompatibility,
+  checkPluginDirectoryCompatibility,
+} from './plugins/compatibility.js';
 import { checkPluginUpdates, installPlugin, uninstallPlugin, type InstallOutcome } from './plugins/installer.js';
 import { scanInstalledPlugins } from './plugins/inventory.js';
+import {
+  deleteUserPreset,
+  importPresetDocument,
+  listAllPresets,
+  preparePresetApply,
+  previewPresetDiff,
+  savePresetFromInstalled,
+} from './presets/index.js';
 import { findPluginsNatural, recommendPlugins } from './search/find-plugin.js';
 import { MarketStore } from './store/index.js';
 import type {
@@ -34,11 +61,18 @@ import type {
   MarketBackup,
   MarketSettings,
   PluginChangelogResult,
+  PluginCompatibilityReport,
+  PluginPreset,
   PluginReadmeResult,
+  PresetDiff,
   RegionProbeResult,
   SearchMatchResult,
+  SelfUpdateInfo,
+  SnapshotSummary,
   SourceStatus,
+  UpdateChannel,
   UpdateCheckItem,
+  WebdavSecretStatus,
 } from './types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -86,6 +120,11 @@ export interface MarketSnapshot {
   lastUpdateCheck?: string;
   lastRegionProbe?: RegionProbeResult;
   giscus: GiscusConfig;
+  snapshots: SnapshotSummary[];
+  presets: PluginPreset[];
+  webdavStatus: WebdavSecretStatus;
+  effectiveChannel: UpdateChannel;
+  selfUpdate?: SelfUpdateInfo;
 }
 
 export class MarketService {
@@ -93,8 +132,11 @@ export class MarketService {
   readonly catalog: CatalogService;
   readonly guard: ConfirmationGuard;
   private lastUpdates: UpdateCheckItem[] = [];
+  private lastSelfUpdate?: SelfUpdateInfo;
   private autoUpdateInitTimer: ReturnType<typeof setTimeout> | null = null;
   private autoUpdateInterval: ReturnType<typeof setInterval> | null = null;
+  private webdavBackupInitTimer: ReturnType<typeof setTimeout> | null = null;
+  private webdavBackupInterval: ReturnType<typeof setInterval> | null = null;
   private autoProbePromise: Promise<RegionProbeResult | null> | null = null;
 
   constructor(opts?: { dataDir?: string; pluginsDir?: string }) {
@@ -144,6 +186,61 @@ export class MarketService {
     if (this.autoUpdateInterval) {
       clearInterval(this.autoUpdateInterval);
       this.autoUpdateInterval = null;
+    }
+  }
+
+  /**
+   * Configure periodic WebDAV auto-backup when remembered WebDAV credentials exist
+   * and `settings.webdavAutoBackupIntervalHours > 0`.
+   */
+  reconfigureWebdavAutoBackupScheduler(opts?: { initialDelayMs?: number }): void {
+    this.stopWebdavAutoBackupScheduler();
+    const state = this.store.getState();
+    const hours = state.settings.webdavAutoBackupIntervalHours ?? 0;
+    if (!hours || hours <= 0) return;
+    if (!readWebdavSecret(this.store.dataDir)) return;
+
+    const intervalMs = hours * 3_600_000;
+    const initialDelayMs = opts?.initialDelayMs ?? 60_000;
+
+    const runBackupSafely = () => {
+      const secret = readWebdavSecret(this.store.dataDir);
+      if (!secret) return;
+      this.webdavPush({
+        url: secret.url,
+        username: secret.username,
+        password: secret.password,
+      })
+        .then(() => {
+          this.store.setLastWebdavBackup({ ok: true });
+        })
+        .catch((err) => {
+          const msg = err instanceof Error ? err.message : String(err);
+          this.store.setLastWebdavBackup({ ok: false, error: msg });
+        });
+    };
+
+    const lastMs = state.lastWebdavBackupAt ? Date.parse(state.lastWebdavBackupAt) : 0;
+    const elapsed = Number.isFinite(lastMs) && lastMs > 0 ? Date.now() - lastMs : intervalMs;
+    const firstWait = elapsed >= intervalMs ? initialDelayMs : Math.max(initialDelayMs, intervalMs - elapsed);
+
+    this.webdavBackupInitTimer = setTimeout(() => {
+      this.webdavBackupInitTimer = null;
+      runBackupSafely();
+      this.webdavBackupInterval = setInterval(runBackupSafely, intervalMs);
+      this.webdavBackupInterval.unref?.();
+    }, firstWait);
+    this.webdavBackupInitTimer.unref?.();
+  }
+
+  stopWebdavAutoBackupScheduler(): void {
+    if (this.webdavBackupInitTimer) {
+      clearTimeout(this.webdavBackupInitTimer);
+      this.webdavBackupInitTimer = null;
+    }
+    if (this.webdavBackupInterval) {
+      clearInterval(this.webdavBackupInterval);
+      this.webdavBackupInterval = null;
     }
   }
 
@@ -288,6 +385,11 @@ export class MarketService {
       lastUpdateCheck: state.lastUpdateCheck,
       lastRegionProbe: state.lastRegionProbe,
       giscus: getGiscusConfig(),
+      snapshots: this.listSnapshots(),
+      presets: this.listPresets(),
+      webdavStatus: this.getWebdavStatus(),
+      effectiveChannel: this.getEffectiveChannel(),
+      ...(this.lastSelfUpdate ? { selfUpdate: this.lastSelfUpdate } : {}),
     };
   }
 
@@ -537,20 +639,226 @@ export class MarketService {
         throw new MarketActionError('NEEDS_CONFIRMATION', 'Confirmation required before restoring backup.', challenge);
       }
     }
+    // Auto-create a local snapshot before mutating state during restore
+    createLocalSnapshot(this.store, installed, 'pre-backup-restore');
     return applyRestoreState(this.store, installed, raw);
   }
 
-  async webdavPush(opts: { url: string; username?: string; password?: string; selectedDirs?: string[] }) {
+  // --- Local History Snapshots & Rollback ---
+
+  listSnapshots(): SnapshotSummary[] {
+    return listLocalSnapshots(this.store.dataDir);
+  }
+
+  createSnapshot(reason = 'manual'): SnapshotSummary {
+    const installed = this.getInstalled();
+    return createLocalSnapshot(this.store, installed, reason);
+  }
+
+  deleteSnapshot(id: string): boolean {
+    const ok = deleteLocalSnapshot(this.store.dataDir, id);
+    if (ok) this.store.log('snapshot_delete', true, id);
+    return ok;
+  }
+
+  rollbackSnapshot(
+    id: string,
+    opts?: { requireConfirm?: boolean; challengeId?: string },
+  ): SnapshotRollbackResult {
+    const installed = this.getInstalled();
+    if (opts?.requireConfirm) {
+      if (!this.guard.consume(opts.challengeId, 'rollback_snapshot', id, id)) {
+        const challenge = this.guard.issue(
+          'rollback_snapshot',
+          id,
+          id,
+          `Roll back workspace state (favorites, groups, notes, custom catalogs, presets) to snapshot "${id}"`,
+          [
+            'A safety pre-rollback snapshot is created automatically before applying.',
+            'Missing plugins from the snapshot are reported for optional re-installation.',
+          ],
+        );
+        throw new MarketActionError('NEEDS_CONFIRMATION', 'Confirmation required before rolling back snapshot.', challenge);
+      }
+    }
+    return rollbackToSnapshot(this.store, installed, id);
+  }
+
+  // --- WebDAV Remembered Secret & Sync ---
+
+  getWebdavStatus(): WebdavSecretStatus {
+    const meta = readWebdavSecretMeta(this.store.dataDir);
+    const st = this.store.getState();
+    return {
+      remembered: meta.remembered,
+      ...(meta.url ? { url: meta.url } : {}),
+      ...(meta.username !== undefined ? { username: meta.username } : {}),
+      autoBackupIntervalHours: st.settings.webdavAutoBackupIntervalHours ?? 0,
+      ...(st.lastWebdavBackupAt ? { lastAutoBackupAt: st.lastWebdavBackupAt } : {}),
+      ...(st.lastWebdavBackupError ? { lastAutoBackupError: st.lastWebdavBackupError } : {}),
+    };
+  }
+
+  saveWebdavSecret(opts: { url: string; username: string; password: string }): WebdavSecretStatus {
+    writeWebdavSecret(this.store.dataDir, opts);
+    this.store.log('webdav_secret_save', true, opts.url, `remembered for user "${opts.username}"`, [opts.password]);
+    this.reconfigureWebdavAutoBackupScheduler();
+    return this.getWebdavStatus();
+  }
+
+  clearWebdavSecret(): WebdavSecretStatus {
+    clearWebdavSecret(this.store.dataDir);
+    this.stopWebdavAutoBackupScheduler();
+    this.store.log('webdav_secret_clear', true, 'webdav');
+    return this.getWebdavStatus();
+  }
+
+  async webdavPush(opts: {
+    url: string;
+    username?: string;
+    password?: string;
+    remember?: boolean;
+    selectedDirs?: string[];
+  }) {
+    const effectivePassword =
+      opts.password && opts.password.length > 0
+        ? opts.password
+        : getWebdavPasswordFor(this.store.dataDir, opts.url, opts.username ?? '') ?? undefined;
     const backup = this.exportBackup(opts.selectedDirs);
-    const res = await pushBackupWebDav(backup, opts);
-    this.store.log('webdav_push', true, opts.url, `HTTP ${res.status}`, [opts.password ?? '']);
+    const res = await pushBackupWebDav(backup, {
+      url: opts.url,
+      username: opts.username,
+      password: effectivePassword,
+    });
+    if (opts.remember && effectivePassword) {
+      writeWebdavSecret(this.store.dataDir, {
+        url: opts.url,
+        username: opts.username ?? '',
+        password: effectivePassword,
+      });
+      this.reconfigureWebdavAutoBackupScheduler();
+    }
+    this.store.setLastWebdavBackup({ ok: true });
+    this.store.log('webdav_push', true, opts.url, `HTTP ${res.status}`, [effectivePassword ?? '']);
     return res;
   }
 
-  async webdavPull(opts: { url: string; username?: string; password?: string }) {
-    const backup = await pullBackupWebDav(opts);
-    this.store.log('webdav_pull', true, opts.url, `fetched ${backup.plugins.length} plugin(s)`, [opts.password ?? '']);
+  async webdavPull(opts: { url: string; username?: string; password?: string; remember?: boolean }) {
+    const effectivePassword =
+      opts.password && opts.password.length > 0
+        ? opts.password
+        : getWebdavPasswordFor(this.store.dataDir, opts.url, opts.username ?? '') ?? undefined;
+    const backup = await pullBackupWebDav({
+      url: opts.url,
+      username: opts.username,
+      password: effectivePassword,
+    });
+    if (opts.remember && effectivePassword) {
+      writeWebdavSecret(this.store.dataDir, {
+        url: opts.url,
+        username: opts.username ?? '',
+        password: effectivePassword,
+      });
+      this.reconfigureWebdavAutoBackupScheduler();
+    }
+    this.store.log('webdav_pull', true, opts.url, `fetched ${backup.plugins.length} plugin(s)`, [effectivePassword ?? '']);
     return { backup, preview: this.previewBackupRestore(backup) };
+  }
+
+  // --- Runtime & Dependency Compatibility ---
+
+  async checkCompatibility(target: string): Promise<PluginCompatibilityReport> {
+    const cat = await this.loadCatalog({ skipNetwork: true });
+    const installed = this.getInstalled(cat.plugins);
+    const needle = target.trim().toLowerCase();
+    const inst = installed.find(
+      (p) => p.dir.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    if (inst && !inst.brokenSymlink) {
+      return inst.compatibility ?? checkPluginDirectoryCompatibility(inst.path);
+    }
+    const catPlugin = cat.plugins.find(
+      (p) => p.id.toLowerCase() === needle || p.name.toLowerCase() === needle,
+    );
+    if (catPlugin) {
+      return checkCatalogPluginCompatibility(catPlugin);
+    }
+    throw new MarketActionError('NOT_FOUND', `Plugin "${target}" not found for compatibility check.`);
+  }
+
+  // --- Plugin Presets ---
+
+  listPresets(): PluginPreset[] {
+    return listAllPresets(this.store);
+  }
+
+  savePreset(opts: { name: string; description?: string; selectedDirs?: string[] }): PluginPreset {
+    const installed = this.getInstalled();
+    return savePresetFromInstalled(this.store, installed, opts);
+  }
+
+  importPreset(raw: unknown): PluginPreset {
+    return importPresetDocument(this.store, raw);
+  }
+
+  deletePreset(idOrName: string): boolean {
+    return deleteUserPreset(this.store, idOrName);
+  }
+
+  previewPreset(idOrName: string): PresetDiff {
+    const installed = this.getInstalled();
+    return previewPresetDiff(this.store, installed, idOrName);
+  }
+
+  prepareApplyPreset(
+    idOrName: string,
+    opts?: { requireConfirm?: boolean; challengeId?: string },
+  ): { preset: PluginPreset; diff: PresetDiff; snapshot: SnapshotSummary } {
+    const installed = this.getInstalled();
+    const diff = previewPresetDiff(this.store, installed, idOrName);
+    if (opts?.requireConfirm) {
+      const payloadKey = `${diff.presetId}:${diff.toInstall.map((p) => p.name).join(',')}`;
+      if (!this.guard.consume(opts.challengeId, 'apply_preset', diff.presetId, payloadKey)) {
+        const challenge = this.guard.issue(
+          'apply_preset',
+          diff.presetId,
+          payloadKey,
+          `Apply plugin preset "${diff.presetName}" (${diff.toInstall.length} plugin(s) to install)`,
+          [
+            'Creates an automatic local snapshot before applying.',
+            diff.toInstall.length > 0
+              ? `Plugins to install: ${diff.toInstall.map((p) => p.name).join(', ')}`
+              : 'All plugins in this preset are already installed.',
+          ],
+        );
+        throw new MarketActionError('NEEDS_CONFIRMATION', 'Confirmation required before applying preset.', challenge);
+      }
+    }
+    return preparePresetApply(this.store, installed, idOrName);
+  }
+
+  // --- Self-Update Channels ---
+
+  getEffectiveChannel(): UpdateChannel {
+    return resolveChannel(this.store.getState().settings.updateChannel, MARKET_VERSION);
+  }
+
+  async checkSelfUpdate(opts?: { channelOverride?: UpdateChannel; fetchImpl?: typeof fetch }): Promise<SelfUpdateInfo> {
+    const info = await runSelfUpdateCheck({
+      currentVersion: MARKET_VERSION,
+      settings: this.store.getState().settings,
+      pluginsDir: this.store.pluginsDir,
+      channelOverride: opts?.channelOverride,
+      fetchImpl: opts?.fetchImpl,
+    });
+    this.lastSelfUpdate = info;
+    this.store.log(
+      'self_update_check',
+      true,
+      info.channel,
+      `current=${info.currentVersion}, latest=${info.latestVersion ?? 'none'}, update=${info.updateAvailable}`,
+    );
+    return info;
   }
 
   async gistPush(opts: { token: string; gistId?: string; selectedDirs?: string[] }) {

@@ -7,6 +7,7 @@ import type {
   ManagedPluginMeta,
   MarketSettings,
   MarketStateData,
+  PluginPreset,
   RegionProbeResult,
   UserCatalogConfig,
 } from '../types.js';
@@ -28,6 +29,8 @@ export function defaultSettings(): MarketSettings {
     enableNpmDiscovery: true,
     allowLifecycleScripts: false,
     autoCheckIntervalHours: 0,
+    maxSnapshots: 20,
+    webdavAutoBackupIntervalHours: 0,
   };
 }
 
@@ -39,6 +42,7 @@ export function defaultState(): MarketStateData {
     groupOrder: [],
     notes: {},
     userCatalogs: [],
+    presets: [],
     managed: {},
     dismissedUpdates: {},
     settings: defaultSettings(),
@@ -96,6 +100,7 @@ export class MarketStore {
           : [],
         notes: raw.notes && typeof raw.notes === 'object' && !Array.isArray(raw.notes) ? { ...raw.notes } : {},
         userCatalogs: Array.isArray(raw.userCatalogs) ? raw.userCatalogs : [],
+        presets: Array.isArray(raw.presets) ? raw.presets : [],
         managed: raw.managed && typeof raw.managed === 'object' && !Array.isArray(raw.managed) ? { ...raw.managed } : {},
         dismissedUpdates:
           raw.dismissedUpdates && typeof raw.dismissedUpdates === 'object' && !Array.isArray(raw.dismissedUpdates)
@@ -110,6 +115,8 @@ export class MarketStore {
           raw.lastRegionProbe && typeof raw.lastRegionProbe === 'object'
             ? raw.lastRegionProbe
             : undefined,
+        lastWebdavBackupAt: typeof raw.lastWebdavBackupAt === 'string' ? raw.lastWebdavBackupAt : undefined,
+        lastWebdavBackupError: typeof raw.lastWebdavBackupError === 'string' ? raw.lastWebdavBackupError : undefined,
       };
       // Reconcile groupOrder with groups map
       merged.groupOrder = merged.groupOrder.filter((g) => Array.isArray(merged.groups[g]));
@@ -154,9 +161,66 @@ export class MarketStore {
     ) {
       next.autoCheckIntervalHours = patch.autoCheckIntervalHours;
     }
+    if (patch.updateChannel === 'stable' || patch.updateChannel === 'beta' || patch.updateChannel === 'dev') {
+      next.updateChannel = patch.updateChannel;
+    }
+    if (typeof patch.maxSnapshots === 'number' && Number.isFinite(patch.maxSnapshots)) {
+      next.maxSnapshots = Math.max(1, Math.min(100, Math.round(patch.maxSnapshots)));
+    }
+    if (
+      patch.webdavAutoBackupIntervalHours === 0 ||
+      patch.webdavAutoBackupIntervalHours === 24 ||
+      patch.webdavAutoBackupIntervalHours === 72 ||
+      patch.webdavAutoBackupIntervalHours === 168
+    ) {
+      next.webdavAutoBackupIntervalHours = patch.webdavAutoBackupIntervalHours;
+    }
     this.state.settings = next;
     this.saveState();
     return { ...next };
+  }
+
+  setLastWebdavBackup(result: { ok: boolean; ts?: string; error?: string }): void {
+    if (result.ok) {
+      this.state.lastWebdavBackupAt = result.ts ?? new Date().toISOString();
+      this.state.lastWebdavBackupError = undefined;
+    } else {
+      this.state.lastWebdavBackupError = result.error ?? 'Unknown WebDAV error';
+    }
+    this.saveState();
+  }
+
+  // --- User Presets ---
+
+  getUserPresets(): PluginPreset[] {
+    return structuredClone(this.state.presets ?? []);
+  }
+
+  setUserPresets(presets: PluginPreset[]): void {
+    this.state.presets = structuredClone(presets);
+    this.saveState();
+  }
+
+  /**
+   * Atomically replace workspace organization state (used by local snapshot rollback).
+   */
+  replaceWorkspaceState(nextState: {
+    favorites: string[];
+    groups: Record<string, string[]>;
+    groupOrder: string[];
+    notes: Record<string, string>;
+    userCatalogs: UserCatalogConfig[];
+    presets?: PluginPreset[];
+  }): void {
+    this.state.favorites = [...nextState.favorites];
+    this.state.groups = structuredClone(nextState.groups);
+    this.state.groupOrder = [...nextState.groupOrder];
+    this.state.notes = { ...nextState.notes };
+    this.state.userCatalogs = structuredClone(nextState.userCatalogs);
+    if (Array.isArray(nextState.presets)) {
+      this.state.presets = structuredClone(nextState.presets);
+    }
+    this.saveState();
   }
 
   setLastUpdateCheck(iso: string): void {

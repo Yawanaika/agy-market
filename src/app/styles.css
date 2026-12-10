@@ -748,3 +748,71 @@ html, body, #root {
 .commit-row:last-child {
   border-bottom: none;
 }
+
+/* --- P2 Operations Queue, Snapshots & Presets --- */
+@keyframes agy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: agy-spin 0.9s linear infinite;
+}
+
+.op-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.op-progress-fill {
+  height: 100%;
+  background: var(--accent-primary, #3b82f6);
+  transition: width 0.25s ease;
+}
+
+.op-progress-fill.has-fail {
+  background: var(--text-warning, #d97706);
+}
+
+.op-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.op-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-secondary);
+}
+
+.op-row.op-failed {
+  border-color: color-mix(in srgb, var(--text-danger, #dc2626) 45%, var(--border-secondary));
+}
+
+.op-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.list-item-row {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

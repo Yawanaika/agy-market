@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自定义目录源、插件预设、本地快照回滚与 WebDAV 自动备份 — AGY 插件市场</title>
+<meta name="description" content="学习如何接入团队私有目录源、使用每日 GitHub 自动同步、管理插件组合预设、一键回滚本地历史快照以及配置安全的 WebDAV 定时备份。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/guides/workflows/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/guides/workflows/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/guides/workflows/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/guides/workflows/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="自定义目录源、插件预设、本地快照回滚与 WebDAV 自动备份 — AGY 插件市场">
+<meta property="og:description" content="学习如何接入团队私有目录源、使用每日 GitHub 自动同步、管理插件组合预设、一键回滚本地历史快照以及配置安全的 WebDAV 定时备份。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/guides/workflows/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/">浏览插件</a>
+      <a href="../../../zh/guides/" class="active">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../guides/workflows/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="page-head">
+  <div class="breadcrumb">
+    <a href="../../../zh/">AGY 插件市场</a> /
+    <a href="../../../zh/guides/">使用指南</a> /
+    <span>进阶工作流</span>
+  </div>
+  <div class="pill" style="margin-bottom:10px;display:inline-flex;">进阶工作流</div>
+  <h1>自定义目录源、插件预设、本地快照回滚与 WebDAV 自动备份</h1>
+  <p class="lead">学习如何接入团队私有目录源、使用每日 GitHub 自动同步、管理插件组合预设、一键回滚本地历史快照以及配置安全的 WebDAV 定时备份。</p>
+</section>
+<article class="prose">
+<section class="guide-section"><h2>1. 接入自定义目录源（HTTPS 或本地 JSON）</h2><p>在 AGY Market 的「设置 → 添加目录源」中输入 HTTPS 地址或本地绝对路径即可接入团队内部目录。自定义目录遵循与本站 <code>plugins.json</code> 相同的 <code>agy-market/catalog/v1</code> 格式：</p>
+<pre><code>{
+  "schema": "agy-market/catalog/v1",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "plugins": [
+    {
+      "id": "my-team-plugin",
+      "name": "my-team-plugin",
+      "owner": "my-org",
+      "url": "https://github.com/my-org/my-team-plugin",
+      "categories": ["dev"],
+      "description": { "en": "Team helper", "zh": "团队效率插件" },
+      "github": "my-org/my-team-plugin"
+    }
+  ]
+}</code></pre></section>
+<section class="guide-section"><h2>2. 插件组合预设（Presets）</h2><p>支持将当前已安装插件一键保存为命名预设（如「全栈开发」「运维排障」），也内置了常用精选预设。应用预设前会先对比差异，随后自动创建本地快照并通过顶部操作队列实时展示每个缺失插件的安装进度。</p></section>
+<section class="guide-section"><h2>3. 本地历史快照与一键回滚</h2><p>在执行备份恢复、应用预设或重大变更前，AGY Market 会自动保存带时间戳的本地快照（默认保留最近 20 份，可自定义上限）。随时可从「备份与快照」页一键回滚收藏、分组、备注、目录源与预设（回滚前同样会自动留存一份防误操作快照）。</p></section>
+<section class="guide-section"><h2>4. WebDAV 凭据安全记忆与定时自动备份</h2><p>使用 HTTPS WebDAV（坚果云、Nextcloud 等）云端同步时，可按需勾选「记住密码」。密码仅以 <code>0600</code> 权限保存在独立的本地凭据文件中，严格绑定 <code>URL + 用户名</code>，且<b>绝不会写入导出的备份 JSON</b>。记住凭据后可开启每 24 小时 / 3 天 / 7 天自动后台备份。</p></section>
+</article>
+<section class="section">
+  <h2>其他专题指南</h2>
+  <div class="plugin-grid">
+    <a class="plugin-card" href="../../../zh/guides/capabilities/">
+      <div class="card-head"><span class="cat-badge">安全与审计</span></div>
+      <div class="card-title" style="margin-top:6px;">静态能力权限标签与红线风险详解</div>
+      <p class="card-desc">了解 AGY Market 如何在装前扫描插件源码、10 类能力标签的真实含义，以及 --ignore-scripts 与二次确认机制如何保护本机安全。</p>
+    </a>
+<a class="plugin-card" href="../../../zh/guides/troubleshooting/">
+      <div class="card-head"><span class="cat-badge">排错与诊断</span></div>
+      <div class="card-title" style="margin-top:6px;">常见问题排错与运行环境兼容性指南</div>
+      <p class="card-desc">快速排查 MCP 启动报 initialize: EOF、缺少 node/uvx/python3 运行时、插件重名静默丢弃、软链接失效以及国内网络拉取缓慢等问题。</p>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

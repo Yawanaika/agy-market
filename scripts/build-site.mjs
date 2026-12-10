@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CAP_LABELS, LOCALES } from '../site/locales.mjs';
 import { renderWebCommentsSection } from '../site/comments.mjs';
+import { GUIDES, renderGuideDetailBody, renderGuidesIndexBody } from '../site/guides.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -132,6 +133,7 @@ function renderShell({
 
   const homeHref = relHref(pagePath, loc.urlPath);
   const browseHref = relHref(pagePath, loc.browsePath);
+  const guidesHref = relHref(pagePath, loc.guidesPath);
   const installHref = relHref(pagePath, loc.installPath);
   const reportHref = relHref(pagePath, loc.reportPath);
   const privacyHref = relHref(pagePath, loc.privacyPath);
@@ -168,6 +170,7 @@ ${renderThemeScript()}
     <span class="grow"></span>
     <nav class="site-nav" aria-label="Primary">
       <a href="${esc(browseHref)}"${activeNav === 'browse' ? ' class="active"' : ''}>${esc(s.NAV_BROWSE)}</a>
+      <a href="${esc(guidesHref)}"${activeNav === 'guides' ? ' class="active"' : ''}>${esc(s.NAV_GUIDES)}</a>
       <a href="${esc(installHref)}"${activeNav === 'install' ? ' class="active"' : ''}>${esc(s.NAV_INSTALL)}</a>
       <a href="${esc(reportHref)}"${activeNav === 'report' ? ' class="active"' : ''}>${esc(s.NAV_REPORT)}</a>
       <a href="https://github.com/Yawanaika/agy-market" rel="noopener">${esc(s.NAV_GITHUB)}</a>
@@ -1052,7 +1055,42 @@ export async function buildSite(opts = {}) {
       );
     }
 
-    // 4. Install guide
+    // 4. Guides index & topical guide pages
+    writePage(
+      loc.guidesPath,
+      renderShell({
+        loc,
+        otherLoc,
+        origin,
+        pagePath: loc.guidesPath,
+        otherPath: otherLoc.guidesPath,
+        title: `${s.NAV_GUIDES} — ${s.SITE_NAME}`,
+        description: s.HERO_LEAD,
+        activeNav: 'guides',
+        bodyHtml: renderGuidesIndexBody(loc, relHref),
+      }),
+    );
+
+    for (const guide of GUIDES) {
+      const gPath = `${loc.guidesPath}${guide.slug}/`;
+      const otherGPath = `${otherLoc.guidesPath}${guide.slug}/`;
+      writePage(
+        gPath,
+        renderShell({
+          loc,
+          otherLoc,
+          origin,
+          pagePath: gPath,
+          otherPath: otherGPath,
+          title: `${guide.title[loc.code]} — ${s.SITE_NAME}`,
+          description: guide.summary[loc.code],
+          activeNav: 'guides',
+          bodyHtml: renderGuideDetailBody(guide, loc, relHref),
+        }),
+      );
+    }
+
+    // 5. Install guide
     writePage(
       loc.installPath,
       renderShell({

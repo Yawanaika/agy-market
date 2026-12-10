@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides — AGY Market</title>
+<meta name="description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/guides/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/guides/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/guides/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/guides/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guides — AGY Market">
+<meta property="og:description" content="Browse, smart-search, static-scan, and one-click install community plugins right inside Google Antigravity — with groups, notes, backup sync, and health diagnostics.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/guides/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../">
+      <img src="../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../browse/">Browse Plugins</a>
+      <a href="../guides/" class="active">Guides</a>
+      <a href="../install/">Install Guide</a>
+      <a href="../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../zh/guides/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="page-head">
+  <div class="breadcrumb"><a href="../">AGY Market</a> / <span>Guides</span></div>
+  <h1>Guides & Reference</h1>
+  <p class="lead">Deep-dive documentation covering static capability auditing, runtime troubleshooting, custom catalogs, presets, local snapshots, and WebDAV backups.</p>
+</section>
+<section class="section">
+  <div class="plugin-grid"><a class="plugin-card" href="../guides/capabilities/">
+  <div class="card-head">
+    <span class="cat-badge">Security</span>
+  </div>
+  <div class="card-title" style="margin-top:6px;">Static Capability Labels &amp; Red-Line Scanner</div>
+  <p class="card-desc">How AGY Market inspects plugin code before installation, what each capability badge means, and how --ignore-scripts and NEEDS_CONFIRMATION protect your workspace.</p>
+  <div class="card-meta"><span>Read guide →</span></div>
+</a>
+<a class="plugin-card" href="../guides/troubleshooting/">
+  <div class="card-head">
+    <span class="cat-badge">Diagnostics</span>
+  </div>
+  <div class="card-title" style="margin-top:6px;">Troubleshooting &amp; Runtime Compatibility Guide</div>
+  <p class="card-desc">Fix MCP startup errors (initialize: EOF), missing runtime binaries (node/uvx/python3), duplicate plugin names, symlink issues, and slow downloads in CN networks.</p>
+  <div class="card-meta"><span>Read guide →</span></div>
+</a>
+<a class="plugin-card" href="../guides/workflows/">
+  <div class="card-head">
+    <span class="cat-badge">Operations</span>
+  </div>
+  <div class="card-title" style="margin-top:6px;">Custom Catalogs, Presets, Snapshots &amp; WebDAV Backup</div>
+  <p class="card-desc">Publish team catalogs, sync GitHub plugins daily, save &amp; switch plugin presets, roll back via local snapshots, and enable scheduled WebDAV cloud backups.</p>
+  <div class="card-meta"><span>Read guide →</span></div>
+</a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../plugins.json">Catalog JSON: plugins.json</a> · <a href="../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

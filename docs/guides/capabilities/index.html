@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Capability Labels &amp; Red-Line Scanner — AGY Market</title>
+<meta name="description" content="How AGY Market inspects plugin code before installation, what each capability badge means, and how --ignore-scripts and NEEDS_CONFIRMATION protect your workspace.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/guides/capabilities/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/guides/capabilities/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/guides/capabilities/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/guides/capabilities/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Static Capability Labels &amp; Red-Line Scanner — AGY Market">
+<meta property="og:description" content="How AGY Market inspects plugin code before installation, what each capability badge means, and how --ignore-scripts and NEEDS_CONFIRMATION protect your workspace.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/guides/capabilities/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/">Browse Plugins</a>
+      <a href="../../guides/" class="active">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/guides/capabilities/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="page-head">
+  <div class="breadcrumb">
+    <a href="../../">AGY Market</a> /
+    <a href="../../guides/">Guides</a> /
+    <span>Security</span>
+  </div>
+  <div class="pill" style="margin-bottom:10px;display:inline-flex;">Security</div>
+  <h1>Static Capability Labels &amp; Red-Line Scanner</h1>
+  <p class="lead">How AGY Market inspects plugin code before installation, what each capability badge means, and how --ignore-scripts and NEEDS_CONFIRMATION protect your workspace.</p>
+</section>
+<article class="prose">
+<section class="guide-section"><h2>Why Static Capability Disclosure?</h2><p>Installing a Google Antigravity plugin runs local JavaScript/TypeScript or MCP server binaries under your OS user account. Before you approve an installation, AGY Market statically scans the bundle for high-signal API patterns and surfaces concise badges alongside any high-risk combinations ("red lines").</p></section>
+<section class="guide-section"><h2>All 10 Capability Labels</h2><div class="table-wrap"><table>
+<thead><tr><th>Badge</th><th>Risk Level</th><th>What It Detects</th></tr></thead>
+<tbody>
+<tr><td><code>shell</code></td><td>High</td><td>Spawning local processes via <code>child_process</code>, <code>exec</code>, <code>spawn</code>, or shell scripts.</td></tr>
+<tr><td><code>fs-write</code></td><td>High</td><td>Writing, modifying, or deleting local files via <code>fs.writeFile</code>, <code>rmSync</code>, etc.</td></tr>
+<tr><td><code>credentials</code></td><td>High</td><td>Reading tokens, SSH keys, keychains, <code>.env</code> secrets, or auth headers.</td></tr>
+<tr><td><code>dynamic-code</code></td><td>High</td><td>Dynamic evaluation such as <code>eval()</code>, <code>new Function()</code>, or dynamic <code>vm</code> execution.</td></tr>
+<tr><td><code>network</code></td><td>Standard</td><td>Outbound HTTP/HTTPS/WebSocket requests via <code>fetch</code>, <code>http</code>, <code>https</code>, or <code>net</code>.</td></tr>
+<tr><td><code>fs-read</code></td><td>Standard</td><td>Reading files or directory listings on disk.</td></tr>
+<tr><td><code>env</code></td><td>Standard</td><td>Reading environment variables via <code>process.env</code>.</td></tr>
+<tr><td><code>hooks</code></td><td>Standard</td><td>Declaring Antigravity lifecycle hooks in <code>hooks.json</code>.</td></tr>
+<tr><td><code>mcp-server</code></td><td>Standard</td><td>Bundling one or more MCP servers in <code>mcp_config.json</code>.</td></tr>
+<tr><td><code>mcp-app</code></td><td>Standard</td><td>Rendering an interactive SEP-1865 MCP App side-pane or full-page UI.</td></tr>
+</tbody>
+</table></div></section>
+<section class="guide-section"><h2>Red-Line Combinations &amp; Guardrails</h2><ul>
+<li><b>Credentials + Network</b>: Could transmit local secrets to a remote server. Always inspect the source repository before installing.</li>
+<li><b>Shell + Dynamic Code</b>: Elevated remote-code-execution surface. Verify author trust and lock versions.</li>
+<li><b>Default <code>--ignore-scripts</code></b>: npm lifecycle scripts (<code>preinstall</code> / <code>postinstall</code>) are disabled by default unless you explicitly opt in.</li>
+<li><b>One-Time <code>NEEDS_CONFIRMATION</code></b>: When an AI agent invokes mutating actions (<code>install</code>, <code>update</code>, <code>uninstall</code>, <code>restore_backup</code>, <code>rollback_snapshot</code>, <code>apply_preset</code>), AGY Market issues a SHA-256 bound challenge that requires explicit user approval.</li>
+</ul></section>
+</article>
+<section class="section">
+  <h2>More Guides</h2>
+  <div class="plugin-grid">
+    <a class="plugin-card" href="../../guides/troubleshooting/">
+      <div class="card-head"><span class="cat-badge">Diagnostics</span></div>
+      <div class="card-title" style="margin-top:6px;">Troubleshooting &amp; Runtime Compatibility Guide</div>
+      <p class="card-desc">Fix MCP startup errors (initialize: EOF), missing runtime binaries (node/uvx/python3), duplicate plugin names, symlink issues, and slow downloads in CN networks.</p>
+    </a>
+<a class="plugin-card" href="../../guides/workflows/">
+      <div class="card-head"><span class="cat-badge">Operations</span></div>
+      <div class="card-title" style="margin-top:6px;">Custom Catalogs, Presets, Snapshots &amp; WebDAV Backup</div>
+      <p class="card-desc">Publish team catalogs, sync GitHub plugins daily, save &amp; switch plugin presets, roll back via local snapshots, and enable scheduled WebDAV cloud backups.</p>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

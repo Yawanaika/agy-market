@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
-import { Clock, Globe, Plus, Radar, Save, Server, Trash2 } from 'lucide-react';
+import { Clock, Copy, GitBranch, Globe, Plus, Radar, RefreshCw, Save, Server, Trash2 } from 'lucide-react';
 import { bridge } from '../bridge';
 import { pickLocalized, t } from '../i18n';
-import type { AppServerState, Locale, MarketSettings, RegionProbeResult } from '../types';
+import type {
+  AppServerState,
+  Locale,
+  MarketSettings,
+  RegionProbeResult,
+  SelfUpdateInfo,
+  UpdateChannel,
+} from '../types';
 
 interface Props {
   state: AppServerState;
@@ -20,6 +27,12 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
   const [autoCheckIntervalHours, setAutoCheckIntervalHours] = useState<MarketSettings['autoCheckIntervalHours']>(
     state.settings.autoCheckIntervalHours,
   );
+  const [updateChannel, setUpdateChannel] = useState<UpdateChannel>(
+    state.settings.updateChannel ?? state.effectiveChannel ?? 'stable',
+  );
+  const [maxSnapshots, setMaxSnapshots] = useState<number>(state.settings.maxSnapshots ?? 20);
+  const [checkingSelf, setCheckingSelf] = useState(false);
+  const [selfUpdate, setSelfUpdate] = useState<SelfUpdateInfo | undefined>(state.selfUpdate);
   const [probing, setProbing] = useState(false);
   const [lastProbe, setLastProbe] = useState<RegionProbeResult | undefined>(state.lastRegionProbe);
 
@@ -40,6 +53,8 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
           enableNpmDiscovery,
           allowLifecycleScripts,
           autoCheckIntervalHours,
+          updateChannel,
+          maxSnapshots,
         },
       });
       if (res.ok) {
@@ -73,6 +88,32 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
       }
     } finally {
       setProbing(false);
+    }
+  };
+
+  const checkMarketSelfUpdate = async (channelOverride?: UpdateChannel) => {
+    setCheckingSelf(true);
+    try {
+      const res = await bridge.callTool<SelfUpdateInfo>('app_state', {
+        op: 'check_self_update',
+        channel: channelOverride ?? updateChannel,
+      });
+      if (res.ok && res.data) {
+        setSelfUpdate(res.data);
+        onToast(
+          res.data.updateAvailable && res.data.latestVersion
+            ? locale === 'zh'
+              ? `发现 AGY Market 新版本 v${res.data.latestVersion} (${res.data.channel})`
+              : `AGY Market v${res.data.latestVersion} available (${res.data.channel})`
+            : locale === 'zh'
+              ? `当前已是 ${res.data.channel} 通道最新版本 (v${res.data.currentVersion})`
+              : `AGY Market is up to date on ${res.data.channel} (v${res.data.currentVersion})`,
+        );
+      } else {
+        onToast(res.error ?? 'Self-update check failed');
+      }
+    } finally {
+      setCheckingSelf(false);
     }
   };
 
@@ -295,6 +336,87 @@ export const SettingsPanel: React.FC<Props> = ({ state, locale, onRefresh, onToa
           />
           {t(locale, 'allowScriptsLabel')}
         </label>
+
+        {/* P2-8 Snapshot Retention Cap */}
+        <div className="field-row" style={{ marginTop: 8 }}>
+          <label>{locale === 'zh' ? '本地历史快照保留上限（份）' : 'Local Snapshot Retention Cap'}</label>
+          <input
+            className="input"
+            type="number"
+            min={1}
+            max={100}
+            value={maxSnapshots}
+            onChange={(e) => setMaxSnapshots(Math.max(1, Math.min(100, Number(e.target.value) || 20)))}
+          />
+        </div>
+
+        {/* P3 Market Self-Update Channel */}
+        <div className="field-row" style={{ marginTop: 8 }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <GitBranch size={12} />{' '}
+            {locale === 'zh' ? 'AGY Market 自身更新通道（仅影响市场自身）' : 'AGY Market Release Channel (self only)'}
+          </label>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <select
+              className="select"
+              style={{ flex: 1, minWidth: 160 }}
+              value={updateChannel}
+              onChange={(e) => setUpdateChannel(e.target.value as UpdateChannel)}
+            >
+              <option value="stable">{locale === 'zh' ? 'Stable 稳定版 (latest)' : 'Stable (latest)'}</option>
+              <option value="beta">{locale === 'zh' ? 'Beta 测试版 (beta)' : 'Beta (prerelease)'}</option>
+              <option value="dev">{locale === 'zh' ? 'Dev 开发版 (dev)' : 'Dev (nightly)'}</option>
+            </select>
+            <button
+              className="btn"
+              disabled={checkingSelf}
+              onClick={() => void checkMarketSelfUpdate(updateChannel)}
+            >
+              <RefreshCw size={12} />{' '}
+              {checkingSelf
+                ? locale === 'zh'
+                  ? '检查中…'
+                  : 'Checking…'
+                : locale === 'zh'
+                  ? '检查市场更新'
+                  : 'Check Self Update'}
+            </button>
+          </div>
+          {selfUpdate && (
+            <div
+              className={`alert ${selfUpdate.updateAvailable ? 'alert-info' : ''}`}
+              style={{ marginTop: 6, marginBottom: 0, flexDirection: 'column', alignItems: 'stretch', gap: 4 }}
+            >
+              <div>
+                <strong>
+                  v{selfUpdate.currentVersion} → {selfUpdate.latestVersion ? `v${selfUpdate.latestVersion}` : '—'}
+                </strong>{' '}
+                <span className="badge">{selfUpdate.channel}</span>
+                {selfUpdate.isSymlink && (
+                  <span className="badge badge-info" style={{ marginLeft: 4 }}>
+                    {locale === 'zh' ? '本地软链开发版' : 'Local Symlink'}
+                  </span>
+                )}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <code style={{ fontSize: 11 }}>{selfUpdate.installCommand}</code>
+                <button
+                  className="btn btn-sm"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(selfUpdate.installCommand);
+                      onToast(locale === 'zh' ? '已复制升级命令' : 'Upgrade command copied');
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                >
+                  <Copy size={11} /> {locale === 'zh' ? '复制命令' : 'Copy'}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
 
         <div style={{ marginTop: 10 }}>
           <button className="btn btn-primary" disabled={busy} onClick={() => void saveSettings()}>

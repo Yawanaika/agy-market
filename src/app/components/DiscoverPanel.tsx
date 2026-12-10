@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Bookmark,
   Check,
+  Cpu,
   Download,
   ExternalLink,
   FileText,
@@ -21,6 +22,7 @@ import type {
   CatalogPlugin,
   InstallSourceKind,
   Locale,
+  PluginCompatibilityReport,
   PluginReadmeResult,
   SearchMatchResult,
 } from '../types';
@@ -60,6 +62,7 @@ export const DiscoverPanel: React.FC<Props> = ({
   const [detailTab, setDetailTab] = useState<'overview' | 'readme'>('overview');
   const [readmeData, setReadmeData] = useState<PluginReadmeResult | null>(null);
   const [readmeLoading, setReadmeLoading] = useState(false);
+  const [compatReport, setCompatReport] = useState<PluginCompatibilityReport | null>(null);
   const [commentsTarget, setCommentsTarget] = useState<CatalogPlugin | null>(null);
   const [allowScripts, setAllowScripts] = useState(state.settings.allowLifecycleScripts);
   const [customDir, setCustomDir] = useState('');
@@ -68,6 +71,7 @@ export const DiscoverPanel: React.FC<Props> = ({
   useEffect(() => {
     if (!detailPlugin) {
       setReadmeData(null);
+      setCompatReport(null);
       setDetailTab('overview');
       return;
     }
@@ -75,6 +79,7 @@ export const DiscoverPanel: React.FC<Props> = ({
     setDetailTab('overview');
     setReadmeLoading(true);
     setReadmeData(null);
+    setCompatReport(null);
     bridge
       .callTool<PluginReadmeResult>('app_discover', {
         op: 'readme',
@@ -89,6 +94,18 @@ export const DiscoverPanel: React.FC<Props> = ({
       })
       .finally(() => {
         if (active) setReadmeLoading(false);
+      });
+    bridge
+      .callTool<PluginCompatibilityReport>('app_manage', {
+        op: 'check_compatibility',
+        target: detailPlugin.id,
+      })
+      .then((res) => {
+        if (!active) return;
+        if (res.ok && res.data) setCompatReport(res.data);
+      })
+      .catch(() => {
+        // non-fatal
       });
     return () => {
       active = false;
@@ -580,6 +597,50 @@ export const DiscoverPanel: React.FC<Props> = ({
                     </div>
                   )}
                 </div>
+
+                {/* Pre-install Runtime Compatibility Check */}
+                {compatReport && (
+                  <div
+                    className={`alert ${
+                      compatReport.status === 'incompatible'
+                        ? 'alert-danger'
+                        : compatReport.status === 'warning'
+                          ? 'alert-warn'
+                          : 'alert-info'
+                    }`}
+                    style={{ marginTop: 8 }}
+                  >
+                    <Cpu size={14} style={{ flexShrink: 0 }} />
+                    <div>
+                      <strong>
+                        {locale === 'zh' ? '运行环境兼容性检查：' : 'Runtime Compatibility: '}
+                        {compatReport.status === 'compatible'
+                          ? locale === 'zh'
+                            ? '就绪'
+                            : 'Ready'
+                          : compatReport.status === 'warning'
+                            ? locale === 'zh'
+                              ? '存在提醒'
+                              : 'Warning'
+                            : locale === 'zh'
+                              ? '缺少必要运行时'
+                              : 'Missing Runtime'}
+                      </strong>
+                      <div className="muted">
+                        Node {compatReport.nodeVersion}
+                        {compatReport.requiredNode ? ` (requires ${compatReport.requiredNode})` : ''}
+                        {compatReport.checkedRuntimes.length > 0
+                          ? ` · ${compatReport.checkedRuntimes.map((r) => `${r.name}:${r.available ? '✓' : '✕'}`).join(', ')}`
+                          : ''}
+                      </div>
+                      {compatReport.issues.map((issue, idx) => (
+                        <div key={idx} style={{ marginTop: 2 }}>
+                          {pickLocalized(issue.message, locale)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="field-row">
                   <label>{t(locale, 'customDirLabel')}</label>

@@ -255,6 +255,23 @@ export function runDiagnostics(pluginsDir: string, installed: InstalledPlugin[])
         detail: p.capabilities.join(', '),
       });
     }
+
+    // 7. Runtime & Node.js compatibility findings
+    if (p.compatibility && p.compatibility.issues.length > 0) {
+      for (const issue of p.compatibility.issues) {
+        findings.push({
+          code:
+            issue.code === 'missing-runtime-binary'
+              ? 'missing-runtime-binary'
+              : 'incompatible-node-version',
+          severity: issue.severity,
+          pluginDir: p.dir,
+          pluginName: p.name,
+          message: issue.message,
+          ...(issue.detail ? { detail: issue.detail } : {}),
+        });
+      }
+    }
   }
 
   for (const [name, dirs] of nameToDirs.entries()) {

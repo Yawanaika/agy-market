@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { scanPluginDirectory } from '../scanner/capabilities.js';
+import { checkPluginDirectoryCompatibility } from './compatibility.js';
 import type { CatalogPlugin, InstalledPlugin, MarketStateData, PluginComponents } from '../types.js';
 
 export const ALLOWED_PLUGIN_MANIFEST_FIELDS = new Set([
@@ -230,6 +231,8 @@ export function scanInstalledPlugins(
       ? { capabilities: [], redLines: [], filesScanned: 0 }
       : scanPluginDirectory(fullPath);
 
+    const compatibility = brokenSymlink ? undefined : checkPluginDirectoryCompatibility(fullPath);
+
     const components: PluginComponents = {
       skills: brokenSymlink ? [] : listSubdirsWithFile(path.join(fullPath, 'skills'), 'SKILL.md'),
       rules: brokenSymlink ? [] : listMarkdownFiles(path.join(fullPath, 'rules')),
@@ -285,6 +288,7 @@ export function scanInstalledPlugins(
       group: findGroupForPlugin(state, entry.name),
       catalogMatchId: catalogMatch?.id,
       dismissedUpdateVersion: state.dismissedUpdates[entry.name],
+      ...(compatibility ? { compatibility } : {}),
       issues,
     });
   }

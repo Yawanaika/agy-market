@@ -10,6 +10,7 @@ export const LOCALES = [
     switchLabel: '中文',
     urlPath: '/',
     browsePath: '/browse/',
+    guidesPath: '/guides/',
     installPath: '/install/',
     reportPath: '/report/',
     privacyPath: '/privacy/',
@@ -27,6 +28,7 @@ export const LOCALES = [
       INDEX_NOTE:
         'This storefront also publishes a machine-readable catalog at <code>plugins.json</code> — add it as a custom catalog source inside AGY Market to stay synced automatically.',
       NAV_BROWSE: 'Browse Plugins',
+      NAV_GUIDES: 'Guides',
       NAV_INSTALL: 'Install Guide',
       NAV_REPORT: 'Ecosystem Report',
       NAV_PRIVACY: 'Privacy & Security',
@@ -90,6 +92,7 @@ export const LOCALES = [
     switchLabel: 'English',
     urlPath: '/zh/',
     browsePath: '/zh/browse/',
+    guidesPath: '/zh/guides/',
     installPath: '/zh/install/',
     reportPath: '/zh/report/',
     privacyPath: '/zh/privacy/',
@@ -107,6 +110,7 @@ export const LOCALES = [
       INDEX_NOTE:
         '本展示站同时对外发布机器可读目录索引 <code>plugins.json</code>——在 AGY Market 的「目录源与设置」中添加该 HTTPS 地址即可自动同步更新。',
       NAV_BROWSE: '浏览插件',
+      NAV_GUIDES: '使用指南',
       NAV_INSTALL: '安装指南',
       NAV_REPORT: '生态报告',
       NAV_PRIVACY: '隐私与安全',

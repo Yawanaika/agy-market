@@ -24,6 +24,7 @@ import {
   type Tool,
 } from '@modelcontextprotocol/sdk/types.js';
 import { MARKET_VERSION, MarketActionError, MarketService } from '../manager.js';
+import { asChannel } from '../channels/index.js';
 import type { InstallSourceKind, MarketSettings } from '../types.js';
 
 export const APP_RESOURCE_URI = 'ui://agy-market/app.html';
@@ -88,6 +89,10 @@ Actions:
 - catalogs: list/add/remove/toggle custom catalog sources (catalog_op, catalog_id?, catalog_url?, catalog_file?, enabled?).
 - backup_export: export portable JSON backup of plugins + groups/favorites/notes/catalogs.
 - backup_restore: preview or apply merge-mode backup restore (backup_json, apply?, challenge_id?).
+- compatibility: check Node.js engines & MCP runtime binaries (node/uvx/python3) for an installed or catalog plugin (target).
+- snapshots: list/create/rollback/delete local timestamped workspace snapshots (snapshot_op, snapshot_id?, reason?, challenge_id?).
+- presets: list/save/preview/apply/delete named plugin combination presets (preset_op, preset_id?, preset_name?, description?, members?, challenge_id?).
+- self_update: check or switch AGY Market's own release channel (stable/beta/dev) (channel?, apply?).
 - export_logs: export redacted diagnostic log text.`;
 
 const TOOLS: Tool[] = [
@@ -117,6 +122,10 @@ const TOOLS: Tool[] = [
             'catalogs',
             'backup_export',
             'backup_restore',
+            'compatibility',
+            'snapshots',
+            'presets',
+            'self_update',
             'export_logs',
           ],
           description: 'Operation to perform.',
@@ -143,7 +152,15 @@ const TOOLS: Tool[] = [
         catalog_file: { type: 'string' },
         enabled: { type: 'boolean' },
         backup_json: { type: 'object', description: 'Backup JSON object for restore preview/apply.' },
-        apply: { type: 'boolean', description: 'When true on backup_restore, applies merge restore (requires confirmation).' },
+        apply: { type: 'boolean', description: 'When true on backup_restore or self_update, applies the change.' },
+        snapshot_op: { type: 'string', enum: ['list', 'create', 'rollback', 'delete'] },
+        snapshot_id: { type: 'string' },
+        reason: { type: 'string' },
+        preset_op: { type: 'string', enum: ['list', 'save', 'preview', 'apply', 'delete'] },
+        preset_id: { type: 'string' },
+        preset_name: { type: 'string' },
+        description: { type: 'string' },
+        channel: { type: 'string', enum: ['stable', 'beta', 'dev'] },
         challenge_id: { type: 'string', description: 'One-time confirmation challengeId after explicit user approval.' },
       },
       required: ['action'],
@@ -178,12 +195,13 @@ const TOOLS: Tool[] = [
   // --- App-Only Tools (hidden from model) ---
   {
     name: 'app_state',
-    description: 'App-only: get full market snapshot, patch settings, probe download region, or export redacted logs.',
+    description: 'App-only: get full market snapshot, patch settings, probe download region, check market self-update, or export redacted logs.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['get', 'refresh_catalog', 'patch_settings', 'probe_region', 'export_logs', 'audit_tail'] },
+        op: { type: 'string', enum: ['get', 'refresh_catalog', 'patch_settings', 'probe_region', 'check_self_update', 'export_logs', 'audit_tail'] },
         patch: { type: 'object' },
+        channel: { type: 'string', enum: ['stable', 'beta', 'dev'] },
         limit: { type: 'number' },
       },
       required: ['op'],
@@ -212,14 +230,15 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'app_manage',
-    description: 'App-only: install, update, update_all, uninstall, check_updates, dismiss_update, changelog.',
+    description: 'App-only: install, update, update_all, uninstall, check_updates, dismiss_update, changelog, check_compatibility.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['install', 'update', 'update_all', 'uninstall', 'check_updates', 'dismiss_update', 'changelog'] },
+        op: { type: 'string', enum: ['install', 'update', 'update_all', 'uninstall', 'check_updates', 'dismiss_update', 'changelog', 'check_compatibility'] },
         sourceKind: { type: 'string' },
         spec: { type: 'string' },
         dir: { type: 'string' },
+        target: { type: 'string' },
         targetDir: { type: 'string' },
         linkLocal: { type: 'boolean' },
         allowLifecycleScripts: { type: 'boolean' },
@@ -269,16 +288,44 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'app_backup',
-    description: 'App-only: export/preview/apply backups and WebDAV / GitHub Gist sync.',
+    description: 'App-only: export/preview/apply backups, local snapshots, presets, and WebDAV / GitHub Gist sync.',
     inputSchema: {
       type: 'object',
       properties: {
-        op: { type: 'string', enum: ['export', 'preview', 'apply', 'webdav_push', 'webdav_pull', 'gist_push', 'gist_pull'] },
+        op: {
+          type: 'string',
+          enum: [
+            'export',
+            'preview',
+            'apply',
+            'webdav_push',
+            'webdav_pull',
+            'webdav_secret_clear',
+            'gist_push',
+            'gist_pull',
+            'snapshot_list',
+            'snapshot_create',
+            'snapshot_rollback',
+            'snapshot_delete',
+            'preset_list',
+            'preset_save',
+            'preset_import',
+            'preset_delete',
+            'preset_preview',
+            'preset_prepare_apply',
+          ],
+        },
         selectedDirs: { type: 'array', items: { type: 'string' } },
         backup: { type: 'object' },
+        preset: { type: 'object' },
+        id: { type: 'string' },
+        name: { type: 'string' },
+        description: { type: 'string' },
+        reason: { type: 'string' },
         url: { type: 'string' },
         username: { type: 'string' },
         password: { type: 'string' },
+        remember: { type: 'boolean' },
         token: { type: 'string' },
         gistId: { type: 'string' },
       },
@@ -558,6 +605,83 @@ export function createMarketMcpServer(service: MarketService): Server {
             }
             return okJson(service.previewBackupRestore(args.backup_json));
           }
+          case 'compatibility': {
+            const target = String(args.target ?? '').trim();
+            if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
+            return okJson(await service.checkCompatibility(target));
+          }
+          case 'snapshots': {
+            const op = String(args.snapshot_op ?? 'list');
+            if (op === 'list') {
+              return okJson({ snapshots: service.listSnapshots() });
+            }
+            if (op === 'create') {
+              const snap = service.createSnapshot(typeof args.reason === 'string' ? args.reason : 'manual');
+              return okJson({ snapshot: snap });
+            }
+            if (op === 'delete') {
+              const id = String(args.snapshot_id ?? '').trim();
+              if (!id) return errJson('INVALID_ARGUMENT', 'snapshot_id is required');
+              return okJson({ deleted: service.deleteSnapshot(id) });
+            }
+            if (op === 'rollback') {
+              const id = String(args.snapshot_id ?? '').trim();
+              if (!id) return errJson('INVALID_ARGUMENT', 'snapshot_id is required');
+              return okJson(
+                service.rollbackSnapshot(id, {
+                  requireConfirm: true,
+                  challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+                }),
+              );
+            }
+            return errJson('INVALID_ARGUMENT', `Unknown snapshot_op: ${op}`);
+          }
+          case 'presets': {
+            const op = String(args.preset_op ?? 'list');
+            if (op === 'list') {
+              return okJson({ presets: service.listPresets() });
+            }
+            if (op === 'save') {
+              const name = String(args.preset_name ?? '').trim();
+              if (!name) return errJson('INVALID_ARGUMENT', 'preset_name is required');
+              const selectedDirs = Array.isArray(args.members) ? args.members.map(String) : undefined;
+              return okJson({
+                preset: service.savePreset({
+                  name,
+                  description: typeof args.description === 'string' ? args.description : undefined,
+                  selectedDirs,
+                }),
+              });
+            }
+            if (op === 'preview') {
+              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
+              return okJson(service.previewPreset(idOrName));
+            }
+            if (op === 'apply') {
+              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
+              return okJson(
+                service.prepareApplyPreset(idOrName, {
+                  requireConfirm: true,
+                  challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+                }),
+              );
+            }
+            if (op === 'delete') {
+              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
+              return okJson({ deleted: service.deletePreset(idOrName) });
+            }
+            return errJson('INVALID_ARGUMENT', `Unknown preset_op: ${op}`);
+          }
+          case 'self_update': {
+            const ch = asChannel(args.channel) ?? undefined;
+            if (ch && args.apply === true) {
+              service.store.patchSettings({ updateChannel: ch });
+            }
+            return okJson(await service.checkSelfUpdate({ channelOverride: ch }));
+          }
           case 'export_logs': {
             const locale = service.store.getState().settings.locale;
             return okJson({ log: service.store.exportRedactedLog(MARKET_VERSION, locale) });
@@ -590,10 +714,17 @@ export function createMarketMcpServer(service: MarketService): Server {
           if (prev.autoCheckIntervalHours !== next.autoCheckIntervalHours) {
             service.reconfigureAutoUpdateScheduler();
           }
-          return okJson({ settings: next });
+          if (prev.webdavAutoBackupIntervalHours !== next.webdavAutoBackupIntervalHours) {
+            service.reconfigureWebdavAutoBackupScheduler();
+          }
+          return okJson({ settings: next, effectiveChannel: service.getEffectiveChannel() });
         }
         if (op === 'probe_region') {
           return okJson(await service.probeRegion({ apply: true }));
+        }
+        if (op === 'check_self_update') {
+          const ch = asChannel(args.channel) ?? undefined;
+          return okJson(await service.checkSelfUpdate({ channelOverride: ch }));
         }
         if (op === 'export_logs') {
           const locale = service.store.getState().settings.locale;
@@ -673,6 +804,9 @@ export function createMarketMcpServer(service: MarketService): Server {
         if (op === 'changelog') {
           return okJson(await service.getPluginChangelog(String(args.dir ?? '')));
         }
+        if (op === 'check_compatibility') {
+          return okJson(await service.checkCompatibility(String(args.target ?? args.dir ?? '')));
+        }
       }
 
       if (toolName === 'app_organize') {
@@ -744,23 +878,68 @@ export function createMarketMcpServer(service: MarketService): Server {
           return okJson(service.restoreBackup(args.backup, { requireConfirm: false }));
         }
         if (op === 'webdav_push') {
-          return okJson(
-            await service.webdavPush({
-              url: String(args.url ?? ''),
-              username: typeof args.username === 'string' ? args.username : undefined,
-              password: typeof args.password === 'string' ? args.password : undefined,
-              selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
-            }),
-          );
+          const res = await service.webdavPush({
+            url: String(args.url ?? ''),
+            username: typeof args.username === 'string' ? args.username : undefined,
+            password: typeof args.password === 'string' ? args.password : undefined,
+            remember: args.remember === true,
+            selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
+          });
+          return okJson({ ...res, webdavStatus: service.getWebdavStatus() });
         }
         if (op === 'webdav_pull') {
-          return okJson(
-            await service.webdavPull({
-              url: String(args.url ?? ''),
-              username: typeof args.username === 'string' ? args.username : undefined,
-              password: typeof args.password === 'string' ? args.password : undefined,
-            }),
-          );
+          const res = await service.webdavPull({
+            url: String(args.url ?? ''),
+            username: typeof args.username === 'string' ? args.username : undefined,
+            password: typeof args.password === 'string' ? args.password : undefined,
+            remember: args.remember === true,
+          });
+          return okJson({ ...res, webdavStatus: service.getWebdavStatus() });
+        }
+        if (op === 'webdav_secret_clear') {
+          return okJson({ webdavStatus: service.clearWebdavSecret() });
+        }
+        if (op === 'snapshot_list') {
+          return okJson({ snapshots: service.listSnapshots() });
+        }
+        if (op === 'snapshot_create') {
+          return okJson({
+            snapshot: service.createSnapshot(typeof args.reason === 'string' ? args.reason : 'manual'),
+            snapshots: service.listSnapshots(),
+          });
+        }
+        if (op === 'snapshot_rollback') {
+          const res = service.rollbackSnapshot(String(args.id ?? ''), { requireConfirm: false });
+          return okJson({ ...res, snapshots: service.listSnapshots() });
+        }
+        if (op === 'snapshot_delete') {
+          const deleted = service.deleteSnapshot(String(args.id ?? ''));
+          return okJson({ deleted, snapshots: service.listSnapshots() });
+        }
+        if (op === 'preset_list') {
+          return okJson({ presets: service.listPresets() });
+        }
+        if (op === 'preset_save') {
+          const preset = service.savePreset({
+            name: String(args.name ?? ''),
+            description: typeof args.description === 'string' ? args.description : undefined,
+            selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
+          });
+          return okJson({ preset, presets: service.listPresets() });
+        }
+        if (op === 'preset_import') {
+          const preset = service.importPreset(args.preset);
+          return okJson({ preset, presets: service.listPresets() });
+        }
+        if (op === 'preset_delete') {
+          const deleted = service.deletePreset(String(args.id ?? args.name ?? ''));
+          return okJson({ deleted, presets: service.listPresets() });
+        }
+        if (op === 'preset_preview') {
+          return okJson({ diff: service.previewPreset(String(args.id ?? args.name ?? '')) });
+        }
+        if (op === 'preset_prepare_apply') {
+          return okJson(service.prepareApplyPreset(String(args.id ?? args.name ?? ''), { requireConfirm: false }));
         }
         if (op === 'gist_push') {
           return okJson(
@@ -807,12 +986,14 @@ async function main() {
   const dataDir = parseCliFlag(process.argv.slice(2), '--data-dir') ?? process.env['AGY_MARKET_DATA_DIR'];
   const pluginsDir = parseCliFlag(process.argv.slice(2), '--plugins-dir') ?? process.env['AGY_MARKET_PLUGINS_DIR'];
   const service = new MarketService({ dataDir, pluginsDir });
-  // Non-blocking first-run network region probe & background update scheduler
+  // Non-blocking first-run network region probe & background schedulers
   void service.ensureAutoRegionProbed();
   service.reconfigureAutoUpdateScheduler();
+  service.reconfigureWebdavAutoBackupScheduler();
   for (const sig of ['SIGINT', 'SIGTERM'] as const) {
     process.once(sig, () => {
       service.stopAutoUpdateScheduler();
+      service.stopWebdavAutoBackupScheduler();
     });
   }
   const server = createMarketMcpServer(service);

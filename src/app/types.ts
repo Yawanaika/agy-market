@@ -11,14 +11,22 @@ import type {
   Locale,
   LocalizedText,
   MarketBackup,
+  MarketBackupPluginEntry,
   MarketSettings,
   PluginChangelogResult,
+  PluginCompatibilityReport,
+  PluginPreset,
   PluginReadmeResult,
+  PresetDiff,
   RegionProbeResult,
   SearchMatchResult,
+  SelfUpdateInfo,
+  SnapshotSummary,
   SourceStatus,
+  UpdateChannel,
   UpdateCheckItem,
   UserCatalogConfig,
+  WebdavSecretStatus,
 } from '../types';
 
 export type {
@@ -34,15 +42,34 @@ export type {
   Locale,
   LocalizedText,
   MarketBackup,
+  MarketBackupPluginEntry,
   MarketSettings,
   PluginChangelogResult,
+  PluginCompatibilityReport,
+  PluginPreset,
   PluginReadmeResult,
+  PresetDiff,
   RegionProbeResult,
   SearchMatchResult,
+  SelfUpdateInfo,
+  SnapshotSummary,
   SourceStatus,
+  UpdateChannel,
   UpdateCheckItem,
   UserCatalogConfig,
+  WebdavSecretStatus,
 };
+
+export interface QueueOperationItem {
+  id: string;
+  label: string;
+  action: 'install' | 'update' | 'uninstall';
+  status: 'queued' | 'running' | 'succeeded' | 'failed';
+  payload: Record<string, unknown>;
+  error?: string;
+  startedAt?: number;
+  finishedAt?: number;
+}
 
 export type PanelTab = 'discover' | 'installed' | 'favorites' | 'backup' | 'diagnostics' | 'settings';
 
@@ -70,6 +97,11 @@ export interface AppServerState {
   lastUpdateCheck?: string;
   lastRegionProbe?: RegionProbeResult;
   giscus: GiscusConfig;
+  snapshots: SnapshotSummary[];
+  presets: PluginPreset[];
+  webdavStatus: WebdavSecretStatus;
+  effectiveChannel: UpdateChannel;
+  selfUpdate?: SelfUpdateInfo;
   initial?: {
     tab?: PanelTab;
     query?: string;

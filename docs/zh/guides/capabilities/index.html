@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静态能力权限标签与红线风险详解 — AGY 插件市场</title>
+<meta name="description" content="了解 AGY Market 如何在装前扫描插件源码、10 类能力标签的真实含义，以及 --ignore-scripts 与二次确认机制如何保护本机安全。">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/zh/guides/capabilities/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/guides/capabilities/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/guides/capabilities/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/guides/capabilities/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="静态能力权限标签与红线风险详解 — AGY 插件市场">
+<meta property="og:description" content="了解 AGY Market 如何在装前扫描插件源码、10 类能力标签的真实含义，以及 --ignore-scripts 与二次确认机制如何保护本机安全。">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/guides/capabilities/">
+
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../../zh/">
+      <img src="../../../assets/logo.svg" alt="AGY Market">
+      <span>AGY 插件市场</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../../zh/browse/">浏览插件</a>
+      <a href="../../../zh/guides/" class="active">使用指南</a>
+      <a href="../../../zh/install/">安装指南</a>
+      <a href="../../../zh/report/">生态报告</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../../guides/capabilities/" hreflang="en" rel="alternate">English</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="切换主题" title="切换主题">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="page-head">
+  <div class="breadcrumb">
+    <a href="../../../zh/">AGY 插件市场</a> /
+    <a href="../../../zh/guides/">使用指南</a> /
+    <span>安全与审计</span>
+  </div>
+  <div class="pill" style="margin-bottom:10px;display:inline-flex;">安全与审计</div>
+  <h1>静态能力权限标签与红线风险详解</h1>
+  <p class="lead">了解 AGY Market 如何在装前扫描插件源码、10 类能力标签的真实含义，以及 --ignore-scripts 与二次确认机制如何保护本机安全。</p>
+</section>
+<article class="prose">
+<section class="guide-section"><h2>为什么要做装前静态能力披露？</h2><p>安装 Google Antigravity 插件意味着在你的本机用户权限下运行第三方代码或 MCP 服务进程。AGY Market 会在安装前静态扫描插件代码的高信号 API 调用，展示 10 类清晰的能力标签，并对高危权限组合给出「红线提示」。</p></section>
+<section class="guide-section"><h2>10 类能力标签说明</h2><div class="table-wrap"><table>
+<thead><tr><th>标签</th><th>风险级别</th><th>静态检测内容</th></tr></thead>
+<tbody>
+<tr><td><code>shell</code>（执行命令）</td><td>高风险</td><td>通过 <code>child_process</code>、<code>exec</code>、<code>spawn</code> 等调用本机命令行。</td></tr>
+<tr><td><code>fs-write</code>（写入文件）</td><td>高风险</td><td>写入、修改或删除磁盘文件（<code>writeFile</code>、<code>rmSync</code> 等）。</td></tr>
+<tr><td><code>credentials</code>（凭据/密钥）</td><td>高风险</td><td>访问 Token、SSH 密钥、系统钥匙串或认证凭据相关路径。</td></tr>
+<tr><td><code>dynamic-code</code>（动态执行）</td><td>高风险</td><td>使用 <code>eval()</code>、<code>new Function()</code> 或 <code>vm</code> 动态执行代码。</td></tr>
+<tr><td><code>network</code>（网络访问）</td><td>常规</td><td>发起 HTTP/HTTPS/WebSocket 等外部网络请求。</td></tr>
+<tr><td><code>fs-read</code>（读取文件）</td><td>常规</td><td>读取本地文件或遍历目录。</td></tr>
+<tr><td><code>env</code>（环境变量）</td><td>常规</td><td>读取 <code>process.env</code> 环境变量。</td></tr>
+<tr><td><code>hooks</code>（生命周期钩子）</td><td>常规</td><td>通过 <code>hooks.json</code> 注册 Antigravity 宿主钩子。</td></tr>
+<tr><td><code>mcp-server</code>（MCP 服务）</td><td>常规</td><td>在 <code>mcp_config.json</code> 中提供本地或远程 MCP 工具服务。</td></tr>
+<tr><td><code>mcp-app</code>（MCP App 面板）</td><td>常规</td><td>内置 SEP-1865 交互式侧边栏 / 全页可视化面板。</td></tr>
+</tbody>
+</table></div></section>
+<section class="guide-section"><h2>红线组合与安全护栏</h2><ul>
+<li><b>凭据 + 网络（credentials + network）</b>：存在将本地敏感凭据外发到远端的潜在路径，安装前请务必核实仓库来源。</li>
+<li><b>执行命令 + 动态执行（shell + dynamic-code）</b>：权限面较大，建议只安装来源透明、维护活跃的插件。</li>
+<li><b>默认禁用 npm 构建脚本（<code>--ignore-scripts</code>）</b>：阻止恶意包在 <code>npm install</code> 阶段静默执行 <code>postinstall</code>。</li>
+<li><b>一次性 <code>NEEDS_CONFIRMATION</code> 二次确认</b>：AI Agent 调用安装、更新、卸载、恢复备份、快照回滚或应用预设时，必须先向用户展示风险并获得明确同意后携带一次性 <code>challenge_id</code> 重试。</li>
+</ul></section>
+</article>
+<section class="section">
+  <h2>其他专题指南</h2>
+  <div class="plugin-grid">
+    <a class="plugin-card" href="../../../zh/guides/troubleshooting/">
+      <div class="card-head"><span class="cat-badge">排错与诊断</span></div>
+      <div class="card-title" style="margin-top:6px;">常见问题排错与运行环境兼容性指南</div>
+      <p class="card-desc">快速排查 MCP 启动报 initialize: EOF、缺少 node/uvx/python3 运行时、插件重名静默丢弃、软链接失效以及国内网络拉取缓慢等问题。</p>
+    </a>
+<a class="plugin-card" href="../../../zh/guides/workflows/">
+      <div class="card-head"><span class="cat-badge">进阶工作流</span></div>
+      <div class="card-title" style="margin-top:6px;">自定义目录源、插件预设、本地快照回滚与 WebDAV 自动备份</div>
+      <p class="card-desc">学习如何接入团队私有目录源、使用每日 GitHub 自动同步、管理插件组合预设、一键回滚本地历史快照以及配置安全的 WebDAV 定时备份。</p>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "已复制!";
+        setTimeout(() => { el.textContent = prev || "复制"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

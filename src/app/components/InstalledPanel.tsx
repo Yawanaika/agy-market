@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowUpCircle,
   Clock,
+  Cpu,
   FileText,
   FolderPlus,
   Link2,
@@ -12,8 +14,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { bridge } from '../bridge';
-import { capabilityMeta, t } from '../i18n';
-import type { AppServerState, InstalledPlugin, Locale } from '../types';
+import { capabilityMeta, pickLocalized, t } from '../i18n';
+import type { AppServerState, InstalledPlugin, Locale, QueueOperationItem } from '../types';
 import { ChangelogModal } from './ChangelogModal';
 
 interface Props {
@@ -22,6 +24,10 @@ interface Props {
   canUpdateContext: boolean;
   onRefresh: () => Promise<void>;
   onToast: (msg: string) => void;
+  onEnqueueOps?: (
+    items: Array<{ label: string; action: QueueOperationItem['action']; payload: Record<string, unknown> }>,
+    openDrawer?: boolean,
+  ) => void;
 }
 
 export const InstalledPanel: React.FC<Props> = ({
@@ -30,6 +36,7 @@ export const InstalledPanel: React.FC<Props> = ({
   canUpdateContext,
   onRefresh,
   onToast,
+  onEnqueueOps,
 }) => {
   const [query, setQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>('__all__');
@@ -102,6 +109,17 @@ export const InstalledPanel: React.FC<Props> = ({
   };
 
   const updateAll = async () => {
+    if (onEnqueueOps && pendingUpdates.length > 0) {
+      onEnqueueOps(
+        pendingUpdates.map((u) => ({
+          label: `${u.name} (v${u.currentVersion} → v${u.latestVersion})`,
+          action: 'update',
+          payload: { op: 'update', dir: u.dir },
+        })),
+        true,
+      );
+      return;
+    }
     setBusyDir('__all__');
     try {
       const res = await bridge.callTool<{ results: Array<{ dir: string; ok: boolean; error?: string }> }>('app_manage', {
@@ -297,6 +315,29 @@ export const InstalledPanel: React.FC<Props> = ({
                         )}
                         {p.managedByMarket && <span className="badge">{t(locale, 'managedBadge')}</span>}
                         {p.isSelf && <span className="badge badge-success">{t(locale, 'selfBadge')}</span>}
+                        {p.compatibility && p.compatibility.status !== 'compatible' && (
+                          <span
+                            className={`badge ${p.compatibility.status === 'incompatible' ? 'badge-danger' : 'badge-warn'}`}
+                            title={p.compatibility.issues.map((i) => pickLocalized(i.message, locale)).join(' | ')}
+                          >
+                            <AlertTriangle size={10} />{' '}
+                            {p.compatibility.missingRuntimes.length > 0
+                              ? locale === 'zh'
+                                ? `缺少 ${p.compatibility.missingRuntimes.join(', ')}`
+                                : `Missing ${p.compatibility.missingRuntimes.join(', ')}`
+                              : locale === 'zh'
+                                ? '环境预警'
+                                : 'Env Warning'}
+                          </span>
+                        )}
+                        {p.compatibility && p.compatibility.status === 'compatible' && p.compatibility.checkedRuntimes.length > 0 && (
+                          <span
+                            className="badge badge-success"
+                            title={`Node ${p.compatibility.nodeVersion} · ${p.compatibility.checkedRuntimes.map((r) => r.name).join(', ')}`}
+                          >
+                            <Cpu size={10} /> {locale === 'zh' ? '运行环境就绪' : 'Env Ready'}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

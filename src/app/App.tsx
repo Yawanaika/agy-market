@@ -1,10 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Activity,
   Archive,
   Bookmark,
   Compass,
   Globe,
+  ListChecks,
+  Loader2,
   Package,
   RefreshCw,
   Settings,
@@ -12,12 +14,13 @@ import {
 } from 'lucide-react';
 import { bridge } from './bridge';
 import { t } from './i18n';
-import type { AppServerState, Locale, PanelTab } from './types';
+import type { AppServerState, Locale, PanelTab, QueueOperationItem } from './types';
 import { BackupPanel } from './components/BackupPanel';
 import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { DiscoverPanel } from './components/DiscoverPanel';
 import { FavoritesPanel } from './components/FavoritesPanel';
 import { InstalledPanel } from './components/InstalledPanel';
+import { OperationsDrawer } from './components/OperationsDrawer';
 import { SettingsPanel } from './components/SettingsPanel';
 
 export const AppRoot: React.FC = () => {
@@ -29,6 +32,11 @@ export const AppRoot: React.FC = () => {
   const [locale, setLocale] = useState<Locale>('zh');
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState('');
+  const [ops, setOps] = useState<QueueOperationItem[]>([]);
+  const [opsOpen, setOpsOpen] = useState(false);
+  const queueRunningRef = useRef(false);
+  const opsRef = useRef<QueueOperationItem[]>([]);
+  opsRef.current = ops;
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -91,6 +99,100 @@ export const AppRoot: React.FC = () => {
     setLocale(next);
     void bridge.callTool('app_state', { op: 'patch_settings', patch: { locale: next } });
   };
+
+  const drainQueue = useCallback(async () => {
+    if (queueRunningRef.current) return;
+    queueRunningRef.current = true;
+    let ranAny = false;
+    try {
+      while (true) {
+        const nextItem = opsRef.current.find((i) => i.status === 'queued');
+        if (!nextItem) break;
+        ranAny = true;
+        const startedAt = Date.now();
+        setOps((prev) =>
+          prev.map((x) => (x.id === nextItem.id ? { ...x, status: 'running', startedAt, error: undefined } : x)),
+        );
+        try {
+          const res = await bridge.callTool('app_manage', nextItem.payload);
+          const finishedAt = Date.now();
+          setOps((prev) =>
+            prev.map((x) =>
+              x.id === nextItem.id
+                ? {
+                    ...x,
+                    status: res.ok ? 'succeeded' : 'failed',
+                    error: res.ok ? undefined : res.error ?? 'Operation failed',
+                    finishedAt,
+                  }
+                : x,
+            ),
+          );
+        } catch (err) {
+          const finishedAt = Date.now();
+          setOps((prev) =>
+            prev.map((x) =>
+              x.id === nextItem.id
+                ? {
+                    ...x,
+                    status: 'failed',
+                    error: err instanceof Error ? err.message : String(err),
+                    finishedAt,
+                  }
+                : x,
+            ),
+          );
+        }
+      }
+    } finally {
+      queueRunningRef.current = false;
+      if (ranAny) {
+        await fetchState(false);
+      }
+    }
+  }, [fetchState]);
+
+  const enqueueOperations = useCallback(
+    (
+      newItems: Array<{ label: string; action: QueueOperationItem['action']; payload: Record<string, unknown> }>,
+      openDrawer = true,
+    ) => {
+      if (newItems.length === 0) return;
+      const stamp = Date.now();
+      const created: QueueOperationItem[] = newItems.map((item, idx) => ({
+        id: `op-${stamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        label: item.label,
+        action: item.action,
+        status: 'queued',
+        payload: item.payload,
+      }));
+      opsRef.current = [...opsRef.current, ...created];
+      setOps(opsRef.current);
+      if (openDrawer) setOpsOpen(true);
+      void drainQueue();
+    },
+    [drainQueue],
+  );
+
+  const retryOperation = useCallback(
+    (id: string) => {
+      opsRef.current = opsRef.current.map((x) =>
+        x.id === id ? { ...x, status: 'queued', error: undefined, finishedAt: undefined } : x,
+      );
+      setOps(opsRef.current);
+      void drainQueue();
+    },
+    [drainQueue],
+  );
+
+  const clearSettledOperations = useCallback(() => {
+    opsRef.current = opsRef.current.filter((x) => x.status === 'queued' || x.status === 'running');
+    setOps(opsRef.current);
+  }, []);
+
+  const activeOpsCount = ops.filter((o) => o.status === 'queued' || o.status === 'running').length;
+  const failedOpsCount = ops.filter((o) => o.status === 'failed').length;
+  const doneOpsCount = ops.filter((o) => o.status === 'succeeded' || o.status === 'failed').length;
 
   const pendingUpdateCount = state
     ? state.updates.filter((u) => u.updateAvailable && !u.dismissed).length
@@ -162,6 +264,16 @@ export const AppRoot: React.FC = () => {
         </nav>
 
         <div className="header-actions">
+          {ops.length > 0 && (
+            <button
+              className={`btn btn-sm ${failedOpsCount > 0 ? 'btn-danger' : activeOpsCount > 0 ? 'btn-primary' : ''}`}
+              onClick={() => setOpsOpen(true)}
+              title={locale === 'zh' ? '查看批量操作队列' : 'View operations queue'}
+            >
+              {activeOpsCount > 0 ? <Loader2 size={12} className="spin" /> : <ListChecks size={12} />}
+              {doneOpsCount}/{ops.length}
+            </button>
+          )}
           <button
             className="btn btn-sm"
             disabled={refreshing}
@@ -198,6 +310,7 @@ export const AppRoot: React.FC = () => {
             canUpdateContext={canUpdateContext}
             onRefresh={() => fetchState(false)}
             onToast={showToast}
+            onEnqueueOps={enqueueOperations}
           />
         ) : activeTab === 'favorites' ? (
           <FavoritesPanel
@@ -208,9 +321,11 @@ export const AppRoot: React.FC = () => {
           />
         ) : activeTab === 'backup' ? (
           <BackupPanel
+            state={state}
             locale={locale}
             onRefresh={() => fetchState(false)}
             onToast={showToast}
+            onEnqueueOps={enqueueOperations}
           />
         ) : activeTab === 'diagnostics' ? (
           <DiagnosticsPanel
@@ -228,6 +343,15 @@ export const AppRoot: React.FC = () => {
           />
         )}
       </main>
+
+      <OperationsDrawer
+        open={opsOpen}
+        locale={locale}
+        items={ops}
+        onClose={() => setOpsOpen(false)}
+        onRetry={retryOperation}
+        onClearSettled={clearSettledOperations}
+      />
 
       {toast && <div className="toast">{toast}</div>}
     </div>
