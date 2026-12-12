@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [v1.0.3] - 2026-12-12
+
+### Security & Quality / 安全与质量改进
+- **mcp**: declare all four MCP tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on all 8 tools and inline `market_manager` description.
+- **deps**: upgrade `zod` to `^4.6.7` to resolve `GHSA-mrhx-c7xc-m3w5` (`npm audit`: 0 vulnerabilities).
+- **tests**: add end-to-end MCP contract & invocation tests covering all 8 exposed tools (100% tool coverage).
+
+**Full Changelog**: https://github.com/Yawanaika/agy-market/compare/v1.0.2...v1.0.3
+
+
 ## [v1.0.2] - 2026-12-10
 
 ### Bug Fixes / 问题修复

@@ -64,7 +64,10 @@ function readAppHtml(): string {
 
 const APP_ONLY_META = { ui: { visibility: ['app'] } };
 
-const MARKET_MANAGER_DESCRIPTION = `AGY Market (agy-market) — visual community plugin marketplace & manager for Google Antigravity (AGY).
+const TOOLS: Tool[] = [
+  {
+    name: 'market_manager',
+    description: `AGY Market (agy-market) — visual community plugin marketplace & manager for Google Antigravity (AGY).
 
 Security & Guardrails:
 - NEVER hand-edit ~/.gemini/config/config.json. To enable/disable plugins in Antigravity, present the user with [<name>](customization://<dir>).
@@ -93,12 +96,14 @@ Actions:
 - snapshots: list/create/rollback/delete local timestamped workspace snapshots (snapshot_op, snapshot_id?, reason?, challenge_id?).
 - presets: list/save/preview/apply/delete named plugin combination presets (preset_op, preset_id?, preset_name?, description?, members?, challenge_id?).
 - self_update: check or switch AGY Market's own release channel (stable/beta/dev) (channel?, apply?).
-- export_logs: export redacted diagnostic log text.`;
-
-const TOOLS: Tool[] = [
-  {
-    name: 'market_manager',
-    description: MARKET_MANAGER_DESCRIPTION,
+- export_logs: export redacted diagnostic log text.`,
+    annotations: {
+      title: 'AGY Market Manager',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -170,6 +175,13 @@ const TOOLS: Tool[] = [
     name: 'open_market_console',
     description:
       'Open the interactive AGY Market visual console in the side pane (or global sidebar): discover & smart-search community plugins, view static capability scans, one-click install/update/uninstall, organize with groups/favorites/notes, back up & sync via JSON/WebDAV/Gist, and run health diagnostics.',
+    annotations: {
+      title: 'Open AGY Market Console',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -196,6 +208,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_state',
     description: 'App-only: get full market snapshot, patch settings, probe download region, check market self-update, or export redacted logs.',
+    annotations: {
+      title: 'Market App State & Settings',
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -211,6 +230,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_discover',
     description: 'App-only: search catalog, natural find_plugin, paginated catalog loading, recommendations, and live README/screenshots.',
+    annotations: {
+      title: 'Discover & Search Plugins',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -232,6 +258,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_manage',
     description: 'App-only: install, update, update_all, uninstall, check_updates, dismiss_update, changelog, check_compatibility.',
+    annotations: {
+      title: 'Install & Manage Plugins',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -252,6 +285,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_organize',
     description: 'App-only: manage favorites, groups, notes, and custom catalogs.',
+    annotations: {
+      title: 'Organize Plugins & Catalogs',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -290,6 +330,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_backup',
     description: 'App-only: export/preview/apply backups, local snapshots, presets, and WebDAV / GitHub Gist sync.',
+    annotations: {
+      title: 'Backup, Snapshots & Sync',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -338,6 +385,13 @@ const TOOLS: Tool[] = [
   {
     name: 'app_diagnostics',
     description: 'App-only: run diagnostics and clean orphan staging directories.',
+    annotations: {
+      title: 'Plugin Diagnostics & Cleanup',
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {

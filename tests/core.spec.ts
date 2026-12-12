@@ -6,6 +6,13 @@ import { BUILTIN_CATALOG, BUILTIN_CATEGORIES } from '../src/catalog/builtin.js';
 import { parseExternalCatalogEntry } from '../src/catalog/index.js';
 import { cleanOrphanStagingDirs, runDiagnostics } from '../src/diagnostics/index.js';
 import { ConfirmationGuard } from '../src/guard/confirm.js';
+import {
+  CallToolRequestSchema,
+  ListResourcesRequestSchema,
+  ListToolsRequestSchema,
+  ReadResourceRequestSchema,
+} from '@modelcontextprotocol/sdk/types.js';
+import { APP_MIME_TYPE, APP_RESOURCE_URI, createMarketMcpServer } from '../src/mcp/server.js';
 import { MarketActionError, MarketService } from '../src/manager.js';
 import { assertSafeRemoteHttpsUrl, buildGithubCandidateUrls, looksLikeHtmlErrorPage } from '../src/net/http.js';
 import { compareSemver } from '../src/plugins/installer.js';
@@ -312,5 +319,184 @@ describe('End-to-End MarketService: Install, Guard, Diagnostics & Backup', () =>
     // 6. Uninstall removes directory
     service.uninstall('sample-tool', { requireConfirm: false });
     expect(fs.existsSync(path.join(pluginsDir, 'sample-tool'))).toBe(false);
+  });
+});
+
+describe('MCP Server & MCP App contract', () => {
+  it('exposes exactly 2 model tools, 6 app-only tools, complete annotations, and ui:// resource', async () => {
+    const dataDir = makeTempDir('agy-mcp-data-');
+    const pluginsDir = makeTempDir('agy-mcp-plugins-');
+    const service = new MarketService({ dataDir, pluginsDir });
+    const server = createMarketMcpServer(service);
+
+    const handlers = (server as unknown as { _requestHandlers: Map<string, (req: unknown) => Promise<unknown>> })._requestHandlers;
+    const listTools = handlers.get(ListToolsRequestSchema.shape.method.value)!;
+    const listRes = handlers.get(ListResourcesRequestSchema.shape.method.value)!;
+    const readRes = handlers.get(ReadResourceRequestSchema.shape.method.value)!;
+
+    const { tools } = (await listTools({ method: 'tools/list', params: {} })) as {
+      tools: Array<{
+        name: string;
+        description?: string;
+        annotations?: {
+          title?: string;
+          readOnlyHint?: boolean;
+          destructiveHint?: boolean;
+          idempotentHint?: boolean;
+          openWorldHint?: boolean;
+        };
+        _meta?: Record<string, unknown>;
+      }>;
+    };
+
+    const modelTools = tools.filter((t) => {
+      const vis = (t._meta?.ui as { visibility?: string[] } | undefined)?.visibility;
+      return !vis || vis.includes('model');
+    });
+    const appOnlyTools = tools.filter((t) => {
+      const vis = (t._meta?.ui as { visibility?: string[] } | undefined)?.visibility;
+      return Array.isArray(vis) && vis.length === 1 && vis[0] === 'app';
+    });
+    expect(modelTools.map((t) => t.name).sort()).toEqual(['market_manager', 'open_market_console']);
+    expect(appOnlyTools.map((t) => t.name).sort()).toEqual([
+      'app_backup',
+      'app_diagnostics',
+      'app_discover',
+      'app_manage',
+      'app_organize',
+      'app_state',
+    ]);
+
+    for (const tool of tools) {
+      expect(typeof tool.description).toBe('string');
+      expect(tool.description!.trim().length).toBeGreaterThan(10);
+      expect(typeof tool.annotations?.readOnlyHint).toBe('boolean');
+      expect(typeof tool.annotations?.destructiveHint).toBe('boolean');
+      expect(typeof tool.annotations?.idempotentHint).toBe('boolean');
+      expect(typeof tool.annotations?.openWorldHint).toBe('boolean');
+    }
+
+    const byName = new Map(tools.map((t) => [t.name, t]));
+    expect(byName.get('open_market_console')?.annotations).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+    expect(byName.get('app_discover')?.annotations).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    });
+    expect(byName.get('market_manager')?.annotations).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: true,
+    });
+
+    const { resources } = (await listRes({ method: 'resources/list', params: {} })) as {
+      resources: Array<{ uri: string; mimeType: string }>;
+    };
+    expect(resources[0]?.uri).toBe(APP_RESOURCE_URI);
+    expect(resources[0]?.mimeType).toBe(APP_MIME_TYPE);
+
+    const htmlRes = (await readRes({ method: 'resources/read', params: { uri: APP_RESOURCE_URI } })) as {
+      contents: Array<{ text: string; mimeType: string }>;
+    };
+    expect(htmlRes.contents[0]?.mimeType).toBe(APP_MIME_TYPE);
+    expect(htmlRes.contents[0]?.text.length).toBeGreaterThan(50);
+  });
+
+  it('invokes all 8 MCP tools (market_manager, open_market_console, app_state, app_discover, app_manage, app_organize, app_backup, app_diagnostics) end-to-end', async () => {
+    const dataDir = makeTempDir('agy-mcp8-data-');
+    const pluginsDir = makeTempDir('agy-mcp8-plugins-');
+    const srcPluginDir = makeTempDir('agy-mcp8-src-');
+    createSamplePlugin(srcPluginDir, 'demo-plugin', { version: '1.0.0', code: 'export const ok = 1;' });
+
+    const service = new MarketService({ dataDir, pluginsDir });
+    const server = createMarketMcpServer(service);
+
+    type CallToolRes = {
+      isError?: boolean;
+      content: Array<{ type: string; text: string }>;
+      structuredContent?: Record<string, unknown>;
+    };
+    const handlers = (server as unknown as { _requestHandlers: Map<string, (req: unknown) => Promise<unknown>> })._requestHandlers;
+    const callTool = async (name: string, args: Record<string, unknown>): Promise<CallToolRes> =>
+      (await handlers.get(CallToolRequestSchema.shape.method.value)!({
+        method: 'tools/call',
+        params: { name, arguments: args },
+      })) as CallToolRes;
+
+    // 1. open_market_console
+    const opened = await callTool('open_market_console', { tab: 'discover', query: 'db' });
+    expect(opened.isError).toBeUndefined();
+    expect(Array.isArray(opened.structuredContent?.catalog)).toBe(true);
+
+    // 2. market_manager
+    const listed = await callTool('market_manager', { action: 'list_installed' });
+    expect(listed.structuredContent?.ok).toBe(true);
+    const searched = await callTool('market_manager', { action: 'find_plugin', query: 'database', limit: 3 });
+    expect(searched.structuredContent?.ok).toBe(true);
+
+    // 3. app_state
+    const stateGet = await callTool('app_state', { op: 'get' });
+    expect(stateGet.structuredContent?.ok).toBe(true);
+    const settingsPatched = await callTool('app_state', { op: 'patch_settings', patch: { locale: 'en' } });
+    expect(settingsPatched.structuredContent?.ok).toBe(true);
+    const logsOut = await callTool('app_state', { op: 'export_logs' });
+    expect(logsOut.structuredContent?.ok).toBe(true);
+
+    // 4. app_discover
+    const discSearch = await callTool('app_discover', { op: 'search', query: 'ssh', limit: 5 });
+    expect(discSearch.structuredContent?.ok).toBe(true);
+    const discPage = await callTool('app_discover', { op: 'catalog_page', offset: 0, limit: 10 });
+    expect(discPage.structuredContent?.ok).toBe(true);
+    const discRec = await callTool('app_discover', { op: 'recommend', limit: 3 });
+    expect(discRec.structuredContent?.ok).toBe(true);
+
+    // 5. app_manage: install local plugin, check_compatibility, uninstall
+    const installed = await callTool('app_manage', {
+      op: 'install',
+      sourceKind: 'local',
+      spec: srcPluginDir,
+    });
+    expect(installed.structuredContent?.ok).toBe(true);
+    const compat = await callTool('app_manage', { op: 'check_compatibility', target: 'demo-plugin' });
+    expect(compat.structuredContent?.ok).toBe(true);
+
+    // 6. app_organize: favorite, group, note
+    const fav = await callTool('app_organize', { op: 'toggle_favorite', pluginId: 'agy-dbtool' });
+    expect(fav.structuredContent?.ok).toBe(true);
+    const grp = await callTool('app_organize', { op: 'create_group', name: 'Utilities' });
+    expect(grp.structuredContent?.ok).toBe(true);
+    const assigned = await callTool('app_organize', { op: 'assign_group', dir: 'demo-plugin', groupName: 'Utilities' });
+    expect(assigned.structuredContent?.ok).toBe(true);
+    const noted = await callTool('app_organize', { op: 'set_note', dir: 'demo-plugin', note: 'MCP test note' });
+    expect(noted.structuredContent?.ok).toBe(true);
+
+    // 7. app_backup: export, preview, snapshot, preset
+    const exported = await callTool('app_backup', { op: 'export' });
+    expect(exported.structuredContent?.ok).toBe(true);
+    const backup = (exported.structuredContent?.data as { backup: unknown }).backup;
+    const previewed = await callTool('app_backup', { op: 'preview', backup });
+    expect(previewed.structuredContent?.ok).toBe(true);
+    const snap = await callTool('app_backup', { op: 'snapshot_create', reason: 'mcp-test' });
+    expect(snap.structuredContent?.ok).toBe(true);
+    const preset = await callTool('app_backup', { op: 'preset_save', name: 'TestPreset', description: 'demo' });
+    expect(preset.structuredContent?.ok).toBe(true);
+
+    // 8. app_diagnostics: scan & clean_orphans
+    fs.mkdirSync(path.join(pluginsDir, '.agy-market-tmp-mcp'));
+    const diagScan = await callTool('app_diagnostics', { op: 'scan' });
+    expect(diagScan.structuredContent?.ok).toBe(true);
+    const cleaned = await callTool('app_diagnostics', { op: 'clean_orphans' });
+    expect(cleaned.structuredContent?.ok).toBe(true);
+
+    // Cleanup installed plugin via app_manage
+    const uninstalled = await callTool('app_manage', { op: 'uninstall', dir: 'demo-plugin' });
+    expect(uninstalled.structuredContent?.ok).toBe(true);
   });
 });
