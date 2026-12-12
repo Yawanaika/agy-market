@@ -15,6 +15,7 @@
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.5.0-339933?logo=node.js&logoColor=white)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Yawanaika/agy-market?style=social)](https://github.com/Yawanaika/agy-market/stargazers)
+[![M8ven_Score](https://m8ven.ai/badge/mcp/yawanaika/agy-market)](https://m8ven.ai/mcp/yawanaika/agy-market?s=readme)
 
 </div>
 
