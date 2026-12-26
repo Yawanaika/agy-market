@@ -116,3 +116,7 @@ export interface AppRpcResult<T = unknown> {
   error?: string;
   data?: T;
 }
+
+declare global {
+  const __APP_VERSION__: string | undefined;
+}

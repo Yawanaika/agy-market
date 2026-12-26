@@ -14,7 +14,8 @@ interface ParsedVersion {
   patch: number;
 }
 
-const runtimeCache = new Map<string, { available: boolean; resolvedPath?: string }>();
+const RUNTIME_CACHE_TTL_MS = 60_000;
+const runtimeCache = new Map<string, { available: boolean; resolvedPath?: string; expiresAt: number }>();
 
 export function clearRuntimeCheckCache(): void {
   runtimeCache.clear();
@@ -40,28 +41,43 @@ export function compareSemverTuple(a: ParsedVersion, b: ParsedVersion): number {
 function satisfiesComparator(ver: ParsedVersion, token: string): boolean | null {
   const t = token.trim();
   if (!t || t === '*' || t === 'x' || t === 'X') return true;
-  const m = /^(>=|<=|>|<|\^|~|=)?\s*v?(\d+(?:\.\d+){0,2})(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.exec(t);
+  const m =
+    /^(>=|<=|>|<|\^|~|=)?\s*v?(\d+(?:\.(?:\d+|x|X|\*)){0,2})(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.exec(t);
   if (!m) return null;
   const op = m[1] || '=';
-  const parts = m[2]!.split('.').map(Number);
+  const rawParts = m[2]!.split('.');
+  const numericParts: number[] = [];
+  for (const p of rawParts) {
+    if (p === 'x' || p === 'X' || p === '*') break;
+    numericParts.push(Number(p));
+  }
+  if (numericParts.length === 0) return true;
   const target: ParsedVersion = {
-    major: parts[0] ?? 0,
-    minor: parts[1] ?? 0,
-    patch: parts[2] ?? 0,
+    major: numericParts[0] ?? 0,
+    minor: numericParts[1] ?? 0,
+    patch: numericParts[2] ?? 0,
   };
   const cmp = compareSemverTuple(ver, target);
   switch (op) {
     case '>=':
       return cmp >= 0;
     case '>':
+      if (numericParts.length === 1) return ver.major > target.major;
+      if (numericParts.length === 2) {
+        return ver.major > target.major || (ver.major === target.major && ver.minor > target.minor);
+      }
       return cmp > 0;
     case '<=':
+      if (numericParts.length === 1) return ver.major <= target.major;
+      if (numericParts.length === 2) {
+        return ver.major < target.major || (ver.major === target.major && ver.minor <= target.minor);
+      }
       return cmp <= 0;
     case '<':
       return cmp < 0;
     case '=':
-      if (parts.length === 1) return ver.major === target.major;
-      if (parts.length === 2) return ver.major === target.major && ver.minor === target.minor;
+      if (numericParts.length === 1) return ver.major === target.major;
+      if (numericParts.length === 2) return ver.major === target.major && ver.minor === target.minor;
       return cmp === 0;
     case '^': {
       if (cmp < 0) return false;
@@ -71,7 +87,7 @@ function satisfiesComparator(ver: ParsedVersion, token: string): boolean | null 
     }
     case '~': {
       if (cmp < 0) return false;
-      if (parts.length === 1) return ver.major === target.major;
+      if (numericParts.length === 1) return ver.major === target.major;
       return ver.major === target.major && ver.minor === target.minor;
     }
     default:
@@ -81,6 +97,7 @@ function satisfiesComparator(ver: ParsedVersion, token: string): boolean | null 
 
 /**
  * Evaluate a Node `engines.node` semver range (supports `||`, space-separated AND comparators,
+ * spaces between operator and version like `>= 18.0.0`, `.x` wildcards like `20.x`,
  * `>=`, `>`, `<=`, `<`, `^`, `~`, exact, and partial versions like `>=18` or `^20.10`).
  * Returns `null` if the range syntax is unparseable so callers avoid false positives.
  */
@@ -95,7 +112,9 @@ export function satisfiesNodeRange(nodeVersion: string, range: string): boolean 
 
   let anyParsed = false;
   for (const alt of alternatives) {
-    const tokens = alt.split(/\s+/).filter(Boolean);
+    // Normalize whitespace between operator and version token (e.g. `>= 18` -> `>=18`)
+    const normalizedAlt = alt.replace(/(>=|<=|>|<|\^|~|=)\s+/g, '$1');
+    const tokens = normalizedAlt.split(/\s+/).filter(Boolean);
     let altValid = true;
     let altMatched = true;
     for (const tok of tokens) {
@@ -137,8 +156,11 @@ export function resolveBinaryOnPath(
   }
 
   const cacheKey = `${platform}::${envPath}::${cmd}`;
+  const now = Date.now();
   const cached = runtimeCache.get(cacheKey);
-  if (cached) return cached;
+  if (cached && now < cached.expiresAt) {
+    return { available: cached.available, ...(cached.resolvedPath ? { resolvedPath: cached.resolvedPath } : {}) };
+  }
 
   const dirs = envPath.split(path.delimiter).filter(Boolean);
   const exts =
@@ -160,7 +182,7 @@ export function resolveBinaryOnPath(
             }
           }
           const result = { available: true, resolvedPath: candidate };
-          runtimeCache.set(cacheKey, result);
+          runtimeCache.set(cacheKey, { ...result, expiresAt: now + RUNTIME_CACHE_TTL_MS });
           return result;
         }
       } catch {
@@ -170,7 +192,7 @@ export function resolveBinaryOnPath(
   }
 
   const miss = { available: false };
-  runtimeCache.set(cacheKey, miss);
+  runtimeCache.set(cacheKey, { ...miss, expiresAt: now + RUNTIME_CACHE_TTL_MS });
   return miss;
 }
 

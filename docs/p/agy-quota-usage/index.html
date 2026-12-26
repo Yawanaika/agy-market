@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGY Quota Usage — Google Antigravity Plugin · AGY Market</title>
+<meta name="description" content="Standalone per-turn weekly quota badge (Gemini / Claude / Argon) mounted cleanly on Antigravity's native bottom action bar, with baseline snapshotting, delayed settlement recheck, dark/light auto-theme, and glassmorphic detail popover. Zero external dependencies.">
+<link rel="canonical" href="https://yawanaika.github.io/agy-market/p/agy-quota-usage/">
+<link rel="alternate" hreflang="en" href="https://yawanaika.github.io/agy-market/p/agy-quota-usage/">
+<link rel="alternate" hreflang="zh" href="https://yawanaika.github.io/agy-market/zh/p/agy-quota-usage/">
+<link rel="alternate" hreflang="x-default" href="https://yawanaika.github.io/agy-market/p/agy-quota-usage/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGY Quota Usage — Google Antigravity Plugin · AGY Market">
+<meta property="og:description" content="Standalone per-turn weekly quota badge (Gemini / Claude / Argon) mounted cleanly on Antigravity's native bottom action bar, with baseline snapshotting, delayed settlement recheck, dark/light auto-theme, and glassmorphic detail popover. Zero external dependencies.">
+<meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-quota-usage/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AGY Quota Usage","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"3.3.0","description":"Standalone per-turn weekly quota badge (Gemini / Claude / Argon) mounted cleanly on Antigravity's native bottom action bar, with baseline snapshotting, delayed settlement recheck, dark/light auto-theme, and glassmorphic detail popover. Zero external dependencies.","url":"https://yawanaika.github.io/agy-market/p/agy-quota-usage/"}</script>
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('agy-market-theme');
+    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="../../">
+      <img src="../../assets/logo.svg" alt="AGY Market">
+      <span>AGY Market</span>
+    </a>
+    <span class="grow"></span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../browse/" class="active">Browse Plugins</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../install/">Install Guide</a>
+      <a href="../../report/">Ecosystem Report</a>
+      <a href="https://github.com/Yawanaika/agy-market" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/agy-market" rel="noopener">npm</a>
+      <a class="nav-btn" href="../../zh/p/agy-quota-usage/" hreflang="zh" rel="alternate">中文</a>
+      <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumb">
+  <a href="../../">AGY Market</a> /
+  <a href="../../browse/">Browse</a> /
+  <span>AGY Quota Usage</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-main">
+    <div class="pcard-top" style="margin-bottom:.75rem;">
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/Yaoguang-Lili/agy-quota-usage/main/assets/logo.svg" alt="AGY Quota Usage" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
+      <div>
+        <h1>AGY Quota Usage</h1>
+        <div class="powner">Yaoguang-Lili/agy-quota-usage · v3.3.0</div>
+      </div>
+    </div>
+
+    <p style="font-size:1rem;color:var(--ink2);">Standalone per-turn weekly quota badge (Gemini / Claude / Argon) mounted cleanly on Antigravity's native bottom action bar, with baseline snapshotting, delayed settlement recheck, dark/light auto-theme, and glassmorphic detail popover. Zero external dependencies.</p>
+
+    <div class="tags" style="margin-top:.8rem;">
+      <a class="badge badge-accent" href="../../browse/#ui">UI &amp; Workflow</a>
+      <span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">cdp</span><span class="badge">claude</span><span class="badge">developer-tools</span><span class="badge">gemini</span><span class="badge">google-antigravity</span><span class="badge">hud</span>
+    </div>
+
+    <div class="detail-box">
+      <h2>Install this plugin</h2>
+      <h3>1. Inside Antigravity (recommended)</h3>
+      <p class="lead">Open <b>AGY Market</b> in the sidebar, search for <code>agy-quota-usage</code>, review its static capability scan, and click <b>Install</b>.</p>
+      <p style="font-size:.86rem;color:var(--ink2);margin-top:.6rem;">Or ask your Antigravity agent directly:</p>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code>Use agy-market to inspect and install the agy-quota-usage plugin</code>
+        <button class="copy-btn" type="button" data-copy="Use agy-market to inspect and install the agy-quota-usage plugin">Copy</button>
+      </div>
+
+      <h3>2. Or via npm / GitHub</h3>
+      <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: Yaoguang-Lili/agy-quota-usage</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: Yaoguang-Lili/agy-quota-usage">Copy</button>
+      </div>
+
+      <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Static Capability Disclosure</h2>
+      <div class="tags"><span class="badge badge-accent">MCP Server</span></div>
+      
+    </div>
+
+    <div class="detail-box">
+      <h2>Bundled Components</h2>
+      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
+        <li>MCP Servers: agy-quota-usage-host</li>
+      </ul>
+    </div>
+
+    
+
+    
+
+    <div class="detail-box" id="discussions">
+  <h2>Discussions</h2>
+  <p style="font-size:.88rem;color:var(--ink2);margin-top:.35rem;">Shares one unified GitHub Discussions thread (<code>plugin:agy-quota-usage</code>) with the in-app AGY Market console. No connection is made to giscus.app or GitHub until you click below.</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem;">
+    
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions?discussions_q=plugin%3Aagy-quota-usage" rel="noopener" target="_blank">View on GitHub Discussions</a>
+    <a class="btn-secondary" href="https://github.com/Yawanaika/agy-market/discussions/new?title=plugin%3Aagy-quota-usage&amp;body=Discussion+thread+for+**AGY+Quota+Usage**+%28%60plugin%3Aagy-quota-usage%60%29.%0A" rel="noopener" target="_blank">Start / Post Comment</a>
+  </div>
+  <div id="giscus-mount" style="margin-top:.85rem;"></div>
+</div>
+  </div>
+
+  <aside>
+    <div class="detail-box" style="margin-top:0;">
+      <h2>Package Details</h2>
+      <dl class="kv-list">
+        <dt>Author</dt><dd>Yaoguang-Lili</dd>
+        <dt>Version</dt><dd>v3.3.0</dd>
+        <dt>Stars</dt><dd>★ 0</dd>
+        
+        <dt>Listed</dt><dd>2026-12-15</dd>
+        <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
+      </dl>
+
+      <h3 style="margin-top:1.1rem;">Links</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
+        <a href="https://github.com/Yaoguang-Lili/agy-quota-usage" rel="noopener">GitHub Repository ↗</a>
+        
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="section">
+  <h2>More in this category</h2>
+  <ul class="pgrid" style="margin-top:.8rem;">
+    <li class="pcard" data-search="agy-powertools agy powertools whitebr1ck ui productivity ui telemetry branch subagent codex claude dashboard antigravity antigravity-plugin ui-enhancement shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：界面汉化、类 codex 紧凑排版与阶段汇报、会话分支（branch-session）、外部子代理调度、上下文遥测与用量面板。 native ui enhancements, codex-style stage updates and compact layout, session branching, external subagent delegation, context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/WhiteBr1ck/agy-powertools/main/assets/logo.svg" alt="Agy Powertools" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
+    <div>
+      <a class="pname" href="../../p/agy-powertools/">Agy Powertools</a>
+      <div class="powner">WhiteBr1ck/agy-powertools</div>
+    </div>
+  </div>
+  <p>Native UI enhancements, Codex-style stage updates and compact layout, session branching, external subagent delegation, context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
+  <div class="pmeta"><span>★ 7,432</span><span>v2.20.23</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+<li class="pcard" data-search="obsidian-prism obsidian prism rmvdesi ui antigravity desktop-customization developer-tools gplv3 optical-ui spring-animation theme ui-theme webgl2 spring-motion telemetry thought-translator optical ui &amp; motion suite for antigravity — unified 4-tier spring choreography, daylight crystal themes, 512k telemetry vial, and effort slider. optical ui &amp; motion suite for antigravity — unified 4-tier spring choreography, daylight crystal themes, 512k telemetry vial, and effort slider." data-cats="ui" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/RMvdesi/obsidian-prism/main/assets/logo.svg" alt="Obsidian Prism" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">OB</span></div>
+    <div>
+      <a class="pname" href="../../p/obsidian-prism/">Obsidian Prism</a>
+      <div class="powner">RMvdesi/obsidian-prism</div>
+    </div>
+  </div>
+  <p>Optical UI &amp; Motion Suite for Antigravity — unified 4-tier spring choreography, daylight crystal themes, 512K telemetry vial, and effort slider.</p>
+  <div class="tags"></div>
+  <div class="pmeta"><span>★ 6,306</span><span>v1.1.3</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+<li class="pcard" data-search="cog-second-brain cog-second-brain huytieu cloud ui productivity agent-plugins agent-skills agentic ai-agents claude-code closed-loop cursor garry-tan gbrain gemini-cli-extension gstack knowledge-management loop-engineering obsidian people-crm productivity second-brain self-evolving verification-harness worker-agents self-evolving second brain with 49 ai agent skills, 10 agents, and people crm. closed-loop harness: a v-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product ui. works with claude code, antigravity, cursor, kiro, gemini cli, codex, and any agent plugins conformant client. self-evolving second brain with 49 ai agent skills, 10 agents, and people crm. closed-loop harness: a v-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product ui. works with claude code, antigravity, cursor, kiro, gemini cli, codex, and any agent plugins conformant client." data-cats="cloud,ui,productivity" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/10217502?v=4&amp;s=96" alt="cog-second-brain" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
+    <div>
+      <a class="pname" href="../../p/cog-second-brain/">cog-second-brain</a>
+      <div class="powner">huytieu/cog-second-brain</div>
+    </div>
+  </div>
+  <p>Self-evolving second brain with 49 AI agent skills, 10 agents, and people CRM. Closed-loop harness: a V-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product UI. Works with Claude Code, Antigravity, Cursor, Kiro, Gemini CLI, Codex, and any Agent Plugins conformant client.</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 1,621</span><span>v3.23.0</span><span class="pc">Cloud &amp; Deploy</span></div>
+</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    const sync = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('agy-market-theme', next); } catch {}
+      sync();
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const text = el.getAttribute('data-copy') || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = el.textContent;
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = prev || "Copy"; }, 1500);
+      }).catch(() => {});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

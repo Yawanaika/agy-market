@@ -4,11 +4,10 @@ import {
   ALLOWED_PLUGIN_MANIFEST_FIELDS,
   isStagingOrBackupDirName,
   parseJsonc,
+  resolveSafePluginLogoPath,
 } from '../plugins/inventory.js';
 import { redactText } from '../store/index.js';
 import type { DiagnosticFinding, DiagnosticReport, InstalledPlugin } from '../types.js';
-
-const LOGO_EXT_RE = /\.(png|svg|jpe?g|webp)$/i;
 
 function buildRepairPrompt(findings: DiagnosticFinding[], pluginsDir: string): string {
   const actionable = findings.filter((f) => f.severity === 'error' || f.severity === 'warning');
@@ -128,28 +127,42 @@ export function runDiagnostics(pluginsDir: string, installed: InstalledPlugin[])
           }
           if (typeof obj.logo === 'string' && obj.logo.trim() !== '') {
             const logo = obj.logo.trim();
-            if (logo.startsWith('/') || /^https?:\/\//i.test(logo) || !LOGO_EXT_RE.test(logo)) {
-              findings.push({
-                code: 'invalid-logo-path',
-                severity: 'warning',
-                pluginDir: p.dir,
-                pluginName: p.name,
-                message: {
-                  zh: `logo 路径 "${logo}" 无效（必须是插件内的相对图片路径，URL 或绝对路径会被静默忽略）。`,
-                  en: `Invalid logo path "${logo}" (must be a relative .svg/.png/.jpg/.webp path inside the plugin).`,
-                },
-              });
-            } else if (!fs.existsSync(path.join(p.path, logo))) {
-              findings.push({
-                code: 'invalid-logo-path',
-                severity: 'warning',
-                pluginDir: p.dir,
-                pluginName: p.name,
-                message: {
-                  zh: `logo 文件不存在：${logo}。`,
-                  en: `Declared logo file does not exist: ${logo}.`,
-                },
-              });
+            const logoCheck = resolveSafePluginLogoPath(p.path, logo);
+            if (!logoCheck.ok) {
+              if (logoCheck.reason === 'traversal' || logoCheck.reason === 'symlink') {
+                findings.push({
+                  code: 'invalid-logo-path',
+                  severity: 'warning',
+                  pluginDir: p.dir,
+                  pluginName: p.name,
+                  message: {
+                    zh: `logo 路径 "${logo}" 存在路径穿越或符号链接逃逸风险，已拦截。`,
+                    en: `Logo path "${logo}" rejected due to path traversal or symlink restriction.`,
+                  },
+                });
+              } else if (logoCheck.reason === 'missing') {
+                findings.push({
+                  code: 'invalid-logo-path',
+                  severity: 'warning',
+                  pluginDir: p.dir,
+                  pluginName: p.name,
+                  message: {
+                    zh: `logo 文件不存在：${logo}。`,
+                    en: `Declared logo file does not exist: ${logo}.`,
+                  },
+                });
+              } else {
+                findings.push({
+                  code: 'invalid-logo-path',
+                  severity: 'warning',
+                  pluginDir: p.dir,
+                  pluginName: p.name,
+                  message: {
+                    zh: `logo 路径 "${logo}" 无效（必须是插件内的相对图片路径，URL 或绝对路径会被静默忽略）。`,
+                    en: `Invalid logo path "${logo}" (must be a relative .svg/.png/.jpg/.webp path inside the plugin).`,
+                  },
+                });
+              }
             }
           }
         }
@@ -320,13 +333,26 @@ export function runDiagnostics(pluginsDir: string, installed: InstalledPlugin[])
   };
 }
 
-export function cleanOrphanStagingDirs(pluginsDir: string): string[] {
+export const ORPHAN_STAGING_MIN_AGE_MS = 10 * 60_000;
+
+export function cleanOrphanStagingDirs(
+  pluginsDir: string,
+  opts?: { minAgeMs?: number },
+): string[] {
   if (!fs.existsSync(pluginsDir)) return [];
+  const minAgeMs = opts?.minAgeMs ?? ORPHAN_STAGING_MIN_AGE_MS;
+  const now = Date.now();
   const removed: string[] = [];
   for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     if (!isStagingOrBackupDirName(entry.name)) continue;
+    const fullPath = path.join(pluginsDir, entry.name);
     try {
-      fs.rmSync(path.join(pluginsDir, entry.name), { recursive: true, force: true });
+      const st = fs.lstatSync(fullPath);
+      if (now - st.mtimeMs < minAgeMs) {
+        // Protect recently created staging/backup directories from concurrent in-flight installs
+        continue;
+      }
+      fs.rmSync(fullPath, { recursive: true, force: true });
       removed.push(entry.name);
     } catch {
       // skip locked dir

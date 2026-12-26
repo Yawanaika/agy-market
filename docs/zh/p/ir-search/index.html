@@ -57,7 +57,7 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">IR</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://avatars.githubusercontent.com/u/214969256?v=4&amp;s=96" alt="ir-search" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">IR</span></div>
       <div>
         <h1>ir-search</h1>
         <div class="powner">djfksjd/ir-search · v0.5.0</div>
@@ -107,10 +107,9 @@
 
     <div class="detail-box web-readme">
       <h2>README</h2>
-      <div class="prose" style="margin-top:.6rem;"><p>🇰🇷 한국어 · [🇺🇸 English](README.en.md)</p>
+      <div class="prose" style="margin-top:.6rem;"><p>🇰🇷 한국어 · <a href="https://github.com/djfksjd/ir-search/blob/HEAD/README.en.md" rel="noopener" target="_blank">🇺🇸 English</a></p>
 <h2>ir-search</h2>
-<p><a href="https://github.com/djfksjd/ir-search/actions/workflows/smoke.yml/badge.svg" rel="noopener" target="_blank">![smoke</a>](https://github.com/djfksjd/ir-search/actions/workflows/smoke.yml)</p>
-<p>&gt; ⚠️ <strong>한국(대한민국) 정부·공공기관 지원사업 전용</strong>입니다. 다른 국가의 지원 프로그램은 다루지 않습니다.</p>
+<blockquote><p>⚠️ <strong>한국(대한민국) 정부·공공기관 지원사업 전용</strong>입니다. 다른 국가의 지원 프로그램은 다루지 않습니다.</p></blockquote>
 <p>한국 정부·공공기관 <strong>지원사업 전수조사</strong> 스킬 — Claude Code·Codex·agy(Antigravity CLI)·Cursor·Gemini CLI·Grok Build(x.ai)에서 쓸 수 있는 플러그인/스킬.</p>
 <p>K-Startup·기업마당(bizinfo)·NIPA·KOCCA·SMTECH의 모집중 공고를 크롤링해서, 현재 작업 중인 프로젝트(아이템)의 프로필 — 창업 단계·지역·필요(자금/공간/R&amp;D) — 에 맞는 사업을 골라내고, 상세공고 원문으로 자격요건을 검증한 뒤 3단계로 분류한 보고서를 만들어 줍니다:</p>
 <ul><li><strong>A그룹 — 지금 즉시 지원 가능</strong>: 현재 신분 그대로 자격 충족 (마감순, 임박 강조)</li><li><strong>B그룹 — 요건 충족 시 (로드맵)</strong>: 법인 설립·투자유치 등 트리거와 연쇄 경로 명시</li><li><strong>C그룹 — 변형하면 가능</strong>: 아이템을 다른 분야 언어로 재서술하는 프레이밍 각도 제안</li></ul>
@@ -148,11 +147,11 @@
 - ~7/25: C-1 콘텐츠 프레이밍 초안 작성 후 문의처 유선확인</code></pre>
 <p>모든 공고에 원문 URL이 붙고, 공고에 없는 정보는 추정하지 않고 '불명'으로 표기합니다.</p>
 <h3>커버 소스</h3>
-<p>| 소스                                    | 내용                                          | 크롤러                | | --------------------------------------- | --------------------------------------------- | --------------------- | | <a href="https://www.k-startup.go.kr" rel="noopener" target="_blank">K-Startup</a> | 창업지원 통합 (기본)                          | <code>kstartup_crawl.py</code> (+ <code>kstartup_api.py</code>) | | <a href="https://www.bizinfo.go.kr" rel="noopener" target="_blank">기업마당</a>    | 전 부처·지자체 중소기업 지원 (최대 커버리지) | <code>sources_crawl.py</code>  | | <a href="https://www.nipa.kr" rel="noopener" target="_blank">NIPA</a>              | AI/ICT 사업                                   | <code>sources_crawl.py</code>  | | <a href="https://www.kocca.kr" rel="noopener" target="_blank">KOCCA</a>            | 콘텐츠 지원                                   | <code>sources_crawl.py</code>  | | <a href="https://www.smtech.go.kr" rel="noopener" target="_blank">SMTECH</a>       | 중기부 R&amp;D                                    | <code>sources_crawl.py</code>  |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">소스</th><th style="text-align:left">내용</th><th style="text-align:left">크롤러</th></tr></thead><tbody><tr><td style="text-align:left"><a href="https://www.k-startup.go.kr" rel="noopener" target="_blank">K-Startup</a></td><td style="text-align:left">창업지원 통합 (기본)</td><td style="text-align:left"><code>kstartup_crawl.py</code> (+ <code>kstartup_api.py</code>)</td></tr><tr><td style="text-align:left"><a href="https://www.bizinfo.go.kr" rel="noopener" target="_blank">기업마당</a></td><td style="text-align:left">전 부처·지자체 중소기업 지원 (최대 커버리지)</td><td style="text-align:left"><code>sources_crawl.py</code></td></tr><tr><td style="text-align:left"><a href="https://www.nipa.kr" rel="noopener" target="_blank">NIPA</a></td><td style="text-align:left">AI/ICT 사업</td><td style="text-align:left"><code>sources_crawl.py</code></td></tr><tr><td style="text-align:left"><a href="https://www.kocca.kr" rel="noopener" target="_blank">KOCCA</a></td><td style="text-align:left">콘텐츠 지원</td><td style="text-align:left"><code>sources_crawl.py</code></td></tr><tr><td style="text-align:left"><a href="https://www.smtech.go.kr" rel="noopener" target="_blank">SMTECH</a></td><td style="text-align:left">중기부 R&amp;D</td><td style="text-align:left"><code>sources_crawl.py</code></td></tr></tbody></table></div>
 <p>그 외 소스(NIA·IITP·IRIS·지역기관 등)는 <code>skills/ir-search/references/sources.md</code>의 레지스트리 참조.</p>
 <h3>조사 범위 선택</h3>
 <p>매번 모든 사이트를 훑지 않아도 됩니다. <code>scope_plan.py</code>가 요청 범위를 먼저 고정하고, 자동 수집·수동 확인·후보 소스를 구분한 실행계획과 안정적인 <code>scope_fingerprint</code>를 만듭니다. 이 과정은 네트워크·API·LLM을 호출하지 않아 토큰과 외부 쿼터를 쓰지 않습니다.</p>
-<p>| 프리셋 | 용도 | |---|---| | <code>quick</code> | K-Startup 한 곳만 빠르게 확인 | | <code>focused</code> | 사용자가 고른 등록 소스 한 곳만 | | <code>recommended</code> | K-Startup·기업마당 + 프로필 태그와 맞는 자동 소스(권장) | | <code>all_registered</code> | 현재 자동화된 모든 등록 소스 | | <code>all_known</code> | 후보·수동 확인 소스까지 빠짐없이 계획 | | <code>custom</code> | <code>--include</code>로 지정한 소스만 선택 |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">프리셋</th><th style="text-align:left">용도</th></tr></thead><tbody><tr><td style="text-align:left"><code>quick</code></td><td style="text-align:left">K-Startup 한 곳만 빠르게 확인</td></tr><tr><td style="text-align:left"><code>focused</code></td><td style="text-align:left">사용자가 고른 등록 소스 한 곳만</td></tr><tr><td style="text-align:left"><code>recommended</code></td><td style="text-align:left">K-Startup·기업마당 + 프로필 태그와 맞는 자동 소스(권장)</td></tr><tr><td style="text-align:left"><code>all_registered</code></td><td style="text-align:left">현재 자동화된 모든 등록 소스</td></tr><tr><td style="text-align:left"><code>all_known</code></td><td style="text-align:left">후보·수동 확인 소스까지 빠짐없이 계획</td></tr><tr><td style="text-align:left"><code>custom</code></td><td style="text-align:left"><code>--include</code>로 지정한 소스만 선택</td></tr></tbody></table></div>
 <pre><code>python3 skills/ir-search/scripts/scope_plan.py \
   --preset recommended --need ai --need rnd \
   --out survey-20260730/scope-plan.json
@@ -171,11 +170,11 @@ python3 skills/ir-search/scripts/scope_plan.py \
 <h4>Claude Code</h4>
 <pre><code>claude plugin marketplace add djfksjd/ir-search
 claude plugin install ir-search@djfksjd</code></pre>
-<p>*의존성 <code>curl_cffi</code>는 세션 시작 훅(<code>SessionStart</code>)이 자동으로 설치합니다.*</p>
+<p><em>의존성 `curl_cffi`는 세션 시작 훅(`SessionStart`)이 자동으로 설치합니다.</em></p>
 <h4>Codex</h4>
 <pre><code>codex plugin marketplace add djfksjd/ir-search
 codex plugin add ir-search@djfksjd</code></pre>
-<p>*의존성 <code>curl_cffi</code>는 세션 시작 훅(<code>SessionStart</code>)이 자동으로 설치합니다.*</p>
+<p><em>의존성 `curl_cffi`는 세션 시작 훅(`SessionStart`)이 자동으로 설치합니다.</em></p>
 <h4>agy (Antigravity CLI)</h4>
 <pre><code>agy plugin install djfksjd/ir-search
 agy plugin enable ir-search
@@ -188,7 +187,55 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre>
 <p>둘 다 공용 스킬 디렉토리(<code>~/.agents/skills/</code>)와 <code>~/.claude/skills/</code>를 읽습니다. clone 한 번이면 됩니다:</p>
 <pre><code>mkdir -p ~/.agents/skills
 git clone https://github.com/djfksjd/ir-search.git ~/.agents/skills/ir-search
-pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
+pip3 install 'curl_cffi&gt;=0.15'</code></pre>
+<p>(루트의 <code>SKILL.md</code> 심링크 덕분에 clone 디렉토리가 그대로 스킬 폴더로 인식됩니다. Grok Build는 Claude Code 플러그인도 그대로 읽으므로, 위 Claude Code 방식으로 설치했다면 추가 작업이 필요 없습니다.)</p>
+<h4>클래식 (Claude Code 스킬로 직접 clone)</h4>
+<pre><code>git clone https://github.com/djfksjd/ir-search.git ~/.claude/skills/ir-search
+pip3 install 'curl_cffi&gt;=0.15'</code></pre>
+<h3>사용</h3>
+<p>어느 에이전트에서든 프로젝트 폴더를 연 상태로:</p>
+<pre><code>우리 아이템에 맞는 지원사업 전수조사 해줘</code></pre>
+<p>또는 <code>/ir-search</code>(Claude Code). 에이전트가 폴더에서 프로젝트 정보를 읽고, 비는 항목(창업 단계·지역·필요한 것)만 물어본 뒤 조사를 시작합니다.</p>
+<p><strong>반복 사용을 전제로 설계되어 있습니다:</strong></p>
+<ul><li>프로필은 프로젝트 폴더의 <code>ir-search-profile.md</code>에 저장 — 다음 조사부터는 다시 묻지 않고 &quot;바뀐 것 있나요?&quot; 한 번만 확인</li><li>재조사 시 직전 결과와 자동 비교(diff)해서 <strong>신규 공고 / 마감 변경 / 종료된 기회</strong>만 증분 보고 — 250건+를 매번 다시 읽지 않습니다</li></ul>
+<p>크롤러는 단독으로도 쓸 수 있습니다(플러그인 디렉토리 기준 경로):</p>
+<pre><code>python3 skills/ir-search/scripts/scope_plan.py --preset recommended -o scope-plan.json
+python3 skills/ir-search/scripts/kstartup_crawl.py list -o all.jsonl            # K-Startup 모집중 전수
+python3 skills/ir-search/scripts/kstartup_crawl.py detail 178481 -o details/    # K-Startup 상세공고
+python3 skills/ir-search/scripts/sources_crawl.py list bizinfo -o biz.jsonl     # 기업마당
+python3 skills/ir-search/scripts/sources_crawl.py list all -o sources.jsonl     # 4개 소스 일괄
+python3 skills/ir-search/scripts/sources_crawl.py detail &lt;URL&gt; -o details/      # 소스 무관 상세공고</code></pre>
+<h3>구성</h3>
+<pre><code>ir-search/
+├── install.sh                        # 한 줄 설치 스크립트 (호스트 자동 감지)
+├── plugin.json                       # agy 마커 (name/version/description)
+├── gemini-extension.json             # Gemini CLI 확장 매니페스트
+├── AGENTS.md                         # 공유 에이전트 가이드 (전 호스트)
+├── SKILL.md → skills/ir-search/SKILL.md   # 심링크 — clone 디렉토리를 그대로 스킬 폴더로 쓰기 위한 호환 계층
+├── .claude-plugin/                   # Claude Code 매니페스트
+│   ├── plugin.json                   # + SessionStart 훅(curl_cffi 자동설치) 인라인
+│   └── marketplace.json              # claude plugin marketplace add 지원
+├── .codex-plugin/
+│   └── plugin.json                   # Codex 매니페스트 (+ interface)
+├── .agents/skills → skills          # 심링크 — Cursor·Grok Build 등 공용 표준
+├── .cursor/skills → skills          # 심링크 — Cursor 프로젝트 스킬
+├── .gemini/skills → skills          # 심링크 — Gemini CLI 워크스페이스 스킬
+└── skills/
+    └── ir-search/
+        ├── SKILL.md                  # 워크플로 (프로필 → 전수수집 → 전수검토 → 상세검증 → 3분류 보고)
+        ├── scripts/
+        │   ├── scope_plan.py         # 조사 범위·소스 상태·fingerprint 실행계획(오프라인)
+        │   ├── kstartup_crawl.py     # K-Startup 크롤러 (API 우선, 키 없으면 크롤 폴백)
+        │   ├── kstartup_api.py       # K-Startup 공식 오픈API 클라이언트 (data.go.kr)
+        │   ├── sources_crawl.py      # 기업마당·NIPA·KOCCA·SMTECH 크롤러
+        │   ├── attach_download.py    # 첨부 다운로드 공용 (robots 준수·해시)
+        │   ├── run_manifest.py       # run_manifest.json 공용 기록기 (커버리지)
+        │   └── diff_surveys.py       # 재조사 증분 비교 (신규/마감변경/종료)
+        └── references/sources.md     # 소스 레지스트리 (검증된 접근법 + 보조 소스)</code></pre>
+<h3>주의</h3>
+<ul><li>공고 내용(마감일·자격요건·금액)은 수시로 바뀝니다. <strong>신청 전 반드시 접수기관에 확인</strong>하세요. 이 스킬의 산출물은 조사 시점의 공고 텍스트 기준입니다.</li><li>공개 공고 페이지만 접근하며 요청 간 지연을 둡니다. 대상 사이트의 이용약관을 존중해 주세요.</li></ul>
+<h3>License</h3>
+<p>MIT</p></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -209,7 +256,7 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
       <dl class="kv-list">
         <dt>作者</dt><dd>djfksjd</dd>
         <dt>版本</dt><dd>v0.5.0</dd>
-        <dt>Star 数</dt><dd>★ 393</dd>
+        <dt>Star 数</dt><dd>★ 394</dd>
         
         <dt>收录日期</dt><dd>2026-12-10</dd>
         <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
@@ -227,9 +274,9 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
 <section class="section">
   <h2>同分类更多插件</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client agy-plugin sep-1865 ssh2 web-terminal cluster network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-sshtool/main/assets/logo.svg" alt="AGY SSH Tool" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-sshtool/">AGY SSH Tool</a>
       <div class="powner">Yawanaika/agy-sshtool</div>
@@ -237,11 +284,11 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
   </div>
   <p>原生 SSH &amp; SFTP MCP 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、ProxyJump 跳板机、可视化 SFTP 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">含高权限</span></div>
-  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">运维与终端</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 1,338</span><span>v1.0.4</span><span class="pc">运维与终端</span></div>
 </li>
-<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app agy agy-marketplace agy-plugin ai-agent antigravity antigravity-market antigravity-marketplace antigravity-plugin google-antigravity mcp mcp-server react typescript mcp-apps model-context-protocol sep-1865 shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-market/main/assets/logo.svg" alt="AGY Market" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-market/">AGY Market</a>
       <div class="powner">Yawanaika/agy-market</div>
@@ -249,11 +296,11 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
   </div>
   <p>Google Antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">插件管理</span></div>
+  <div class="pmeta"><span>★ 5</span><span>↓ 1,225</span><span>v1.0.3</span><span class="pc">插件管理</span></div>
 </li>
 <li class="pcard" data-search="agent-skills agent-skills addyosmani utility agent-skills antigravity claude-code codex cursor skills hooks production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship. production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship." data-cats="utility" data-caps="hooks" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/110953?v=4&amp;s=96" alt="agent-skills" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agent-skills/">agent-skills</a>
       <div class="powner">addyosmani/agent-skills</div>
@@ -261,7 +308,7 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
   </div>
   <p>Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.</p>
   <div class="tags"><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 123,894</span><span>v0.6.19</span><span class="pc">工具集</span></div>
+  <div class="pmeta"><span>★ 126,801</span><span>v0.6.21</span><span class="pc">工具集</span></div>
 </li>
   </ul>
 </section>
@@ -269,7 +316,7 @@ pip3 install 'curl_cffi&gt;=0.15'</code></pre></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span>MITNC-1.1 协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
     <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
   </div>
 </footer>

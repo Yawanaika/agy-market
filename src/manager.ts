@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sha256Hex } from 'agy-plugin-kit/guard';
 import {
   applyRestoreState,
   exportBackup,
@@ -9,6 +10,7 @@ import {
   pullBackupWebDav,
   pushBackupGist,
   pushBackupWebDav,
+  validateBackupDocument,
 } from './backup/index.js';
 import {
   createSnapshot as createLocalSnapshot,
@@ -85,6 +87,21 @@ function readPackageVersion(): string {
   } catch {
     return '1.0.0';
   }
+}
+
+function canonicalizeJson(value: unknown): string {
+  if (value === null || typeof value !== 'object') {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalizeJson(item)).join(',')}]`;
+  }
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj).sort();
+  return `{${keys
+    .filter((k) => obj[k] !== undefined)
+    .map((k) => `${JSON.stringify(k)}:${canonicalizeJson(obj[k])}`)
+    .join(',')}}`;
 }
 
 export const MARKET_VERSION = readPackageVersion();
@@ -501,27 +518,39 @@ export class MarketService {
       }
     }
 
+    const effectiveAllowScripts =
+      params.allowLifecycleScripts ?? this.store.getState().settings.allowLifecycleScripts;
+
     const payloadKey = JSON.stringify({
       sourceKind: params.sourceKind,
       spec: params.spec,
       targetDir: params.targetDir ?? '',
       linkLocal: Boolean(params.linkLocal),
-      allowLifecycleScripts: Boolean(params.allowLifecycleScripts),
+      allowLifecycleScripts: Boolean(effectiveAllowScripts),
     });
 
+    let acknowledgedRedLines = new Set<string>();
+
     if (params.requireConfirm) {
-      if (!this.guard.consume(params.challengeId, 'install', params.spec, payloadKey)) {
+      const consumed = this.guard.consumeWithMeta<{ acknowledgedRedLines?: string[] }>(
+        params.challengeId,
+        'install',
+        params.spec,
+        payloadKey,
+      );
+      if (!consumed.ok) {
+        const knownRedLines = [...(catalogPlugin?.capabilityRedLines ?? [])];
         const risks: string[] = [
           `Installs third-party plugin code into ${this.store.pluginsDir}.`,
-          params.allowLifecycleScripts
+          effectiveAllowScripts
             ? 'WARNING: npm lifecycle scripts are ENABLED for this install.'
             : 'npm lifecycle scripts are disabled (--ignore-scripts).',
         ];
         if (catalogPlugin?.capabilities?.length) {
           risks.push(`Declared capabilities: ${catalogPlugin.capabilities.join(', ')}`);
         }
-        if (catalogPlugin?.capabilityRedLines?.length) {
-          risks.push(...catalogPlugin.capabilityRedLines);
+        if (knownRedLines.length > 0) {
+          risks.push(...knownRedLines);
         }
         const challenge = this.guard.issue(
           'install',
@@ -529,6 +558,7 @@ export class MarketService {
           payloadKey,
           `Install plugin "${catalogPlugin?.name ?? params.spec}" via ${params.sourceKind}`,
           risks,
+          { acknowledgedRedLines: knownRedLines },
         );
         throw new MarketActionError(
           'NEEDS_CONFIRMATION',
@@ -536,6 +566,7 @@ export class MarketService {
           challenge,
         );
       }
+      acknowledgedRedLines = new Set(consumed.meta?.acknowledgedRedLines ?? []);
     }
 
     return installPlugin(this.store, {
@@ -543,8 +574,37 @@ export class MarketService {
       spec: params.spec,
       targetDir: params.targetDir,
       linkLocal: params.linkLocal,
-      allowLifecycleScripts: params.allowLifecycleScripts,
+      allowLifecycleScripts: effectiveAllowScripts,
       catalogPlugin,
+      onBeforeSwap: params.requireConfirm
+        ? ({ name, scan }) => {
+            const unseenRedLines = scan.redLines.filter((r) => !acknowledgedRedLines.has(r));
+            if (unseenRedLines.length > 0) {
+              const allAck = [...new Set([...acknowledgedRedLines, ...unseenRedLines])];
+              const risks: string[] = [
+                'Post-extraction static scan discovered high-privilege capability red-lines not previously disclosed:',
+                ...unseenRedLines,
+                ...(scan.capabilities.length > 0
+                  ? [`Scanned capabilities: ${scan.capabilities.join(', ')}`]
+                  : []),
+                ...(scan.truncated ? ['Warning: large plugin archive exceeded scan limits (partially sampled).'] : []),
+              ];
+              const challenge = this.guard.issue(
+                'install',
+                params.spec,
+                payloadKey,
+                `Confirm newly discovered high-privilege capabilities before installing "${name}"`,
+                risks,
+                { acknowledgedRedLines: allAck },
+              );
+              throw new MarketActionError(
+                'NEEDS_CONFIRMATION',
+                'Static scan after extraction detected undisclosed capability red-lines. Present these risks to the user and re-run with the new challenge_id after explicit confirmation.',
+                challenge,
+              );
+            }
+          }
+        : undefined,
     });
   }
 
@@ -558,12 +618,37 @@ export class MarketService {
     if (!target) {
       throw new MarketActionError('NOT_FOUND', `Installed plugin "${dir}" not found.`);
     }
-    const sourceKind: InstallSourceKind = target.npm
-      ? 'npm'
-      : target.github
-        ? 'github'
-        : target.installSource ?? 'npm';
-    const spec = target.npm ?? target.github ?? target.installSpec;
+
+    const managed = this.store.getManagedMeta(target.dir);
+    const latestUpdate = this.lastUpdates.find((u) => u.dir === target.dir && u.updateAvailable);
+    const catalogPlugin = cat.plugins.find(
+      (c) =>
+        (managed?.catalogId && c.id === managed.catalogId) ||
+        (target.catalogMatchId && c.id === target.catalogMatchId),
+    );
+
+    let sourceKind: InstallSourceKind;
+    let spec: string | undefined;
+    if (target.npm) {
+      sourceKind = 'npm';
+      spec = target.npm;
+    } else if (target.installSource === 'github' || (!target.installSource && target.github)) {
+      sourceKind = 'github';
+      spec =
+        (latestUpdate?.source === 'github' ? latestUpdate.installSpec : undefined) ??
+        target.installSpec ??
+        target.github;
+    } else if (target.installSource === 'tarball' || target.installSource === 'local') {
+      sourceKind = target.installSource;
+      spec = target.installSpec;
+    } else if (target.github) {
+      sourceKind = 'github';
+      spec = (latestUpdate?.source === 'github' ? latestUpdate.installSpec : undefined) ?? target.github;
+    } else {
+      sourceKind = target.installSource ?? 'npm';
+      spec = target.installSpec;
+    }
+
     if (!spec) {
       throw new MarketActionError('NO_UPDATE_SOURCE', `Plugin "${target.dir}" has no npm or GitHub update source.`);
     }
@@ -585,6 +670,7 @@ export class MarketService {
       sourceKind,
       spec,
       targetDir: target.dir,
+      catalogPlugin,
     });
     this.lastUpdates = this.lastUpdates.filter((u) => u.dir !== target.dir);
     return out;
@@ -623,26 +709,47 @@ export class MarketService {
     opts?: { requireConfirm?: boolean; challengeId?: string },
   ): ReturnType<typeof applyRestoreState> {
     const installed = this.getInstalled();
-    const preview = previewRestore(this.store, installed, raw);
+    const validated = validateBackupDocument(raw);
+    if (!validated.ok) {
+      throw new MarketActionError('INVALID_BACKUP', validated.error);
+    }
+    const preview = previewRestore(this.store, installed, validated.backup);
     if (!preview.valid) {
       throw new MarketActionError('INVALID_BACKUP', preview.error ?? 'Invalid backup document');
     }
-    const payloadKey = `${preview.createdAt ?? ''}:${preview.totalPluginsInBackup}:${preview.newFavorites}:${preview.newGroups}`;
+    // Bind challenge to SHA-256 of the entire canonicalized backup document to prevent payload substitution
+    const payloadKey = sha256Hex(canonicalizeJson(validated.backup));
     if (opts?.requireConfirm) {
       if (!this.guard.consume(opts.challengeId, 'restore_backup', 'backup', payloadKey)) {
+        const risks: string[] = [
+          'Merges backup state into AGY Market without removing existing items. Missing plugins are listed for optional install.',
+        ];
+        if (preview.missingPlugins.length > 0) {
+          const sources = preview.missingPlugins.map((p) => {
+            const src = p.installSource ?? (p.npm ? 'npm' : p.github ? 'github' : 'catalog');
+            const sp = p.installSpec ?? p.npm ?? p.github ?? p.name;
+            return `${p.name} (${src}: ${sp})`;
+          });
+          risks.push(`Missing plugins in backup: ${sources.join(', ')}`);
+        }
+        if (preview.newCatalogs > 0) {
+          risks.push(`Adds ${preview.newCatalogs} custom catalog source(s) from backup.`);
+        }
         const challenge = this.guard.issue(
           'restore_backup',
           'backup',
           payloadKey,
           `Merge backup (${preview.newFavorites} favorites, ${preview.newGroups} groups, ${preview.newNotes} notes, ${preview.newCatalogs} catalogs)`,
-          ['Merges backup state into AGY Market without removing existing items. Missing plugins are listed for optional install.'],
+          risks,
         );
         throw new MarketActionError('NEEDS_CONFIRMATION', 'Confirmation required before restoring backup.', challenge);
       }
     }
     // Auto-create a local snapshot before mutating state during restore
     createLocalSnapshot(this.store, installed, 'pre-backup-restore');
-    return applyRestoreState(this.store, installed, raw);
+    const result = applyRestoreState(this.store, installed, validated.backup);
+    this.catalog.invalidate();
+    return result;
   }
 
   // --- Local History Snapshots & Rollback ---
@@ -682,7 +789,9 @@ export class MarketService {
         throw new MarketActionError('NEEDS_CONFIRMATION', 'Confirmation required before rolling back snapshot.', challenge);
       }
     }
-    return rollbackToSnapshot(this.store, installed, id);
+    const rolled = rollbackToSnapshot(this.store, installed, id);
+    this.catalog.invalidate();
+    return rolled;
   }
 
   // --- WebDAV Remembered Secret & Sync ---
@@ -860,8 +969,25 @@ export class MarketService {
     const installed = this.getInstalled();
     const diff = previewPresetDiff(this.store, installed, idOrName);
     if (opts?.requireConfirm) {
-      const payloadKey = `${diff.presetId}:${diff.toInstall.map((p) => p.name).join(',')}`;
+      const payloadKey = sha256Hex(
+        canonicalizeJson({
+          presetId: diff.presetId,
+          toInstall: diff.toInstall.map((p) => ({
+            dir: p.dir,
+            name: p.name,
+            installSource: p.installSource ?? null,
+            installSpec: p.installSpec ?? null,
+            npm: p.npm ?? null,
+            github: p.github ?? null,
+          })),
+        }),
+      );
       if (!this.guard.consume(opts.challengeId, 'apply_preset', diff.presetId, payloadKey)) {
+        const sources = diff.toInstall.map((p) => {
+          const src = p.installSource ?? (p.npm ? 'npm' : p.github ? 'github' : 'catalog');
+          const sp = p.installSpec ?? p.npm ?? p.github ?? p.name;
+          return `${p.name} (${src}: ${sp})`;
+        });
         const challenge = this.guard.issue(
           'apply_preset',
           diff.presetId,
@@ -870,7 +996,7 @@ export class MarketService {
           [
             'Creates an automatic local snapshot before applying.',
             diff.toInstall.length > 0
-              ? `Plugins to install: ${diff.toInstall.map((p) => p.name).join(', ')}`
+              ? `Plugins to install (with sources): ${sources.join(', ')}`
               : 'All plugins in this preset are already installed.',
           ],
         );

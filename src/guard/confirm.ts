@@ -1,64 +1,71 @@
-import * as crypto from 'node:crypto';
+import { ChallengeStore } from 'agy-plugin-kit/guard';
 import type { ConfirmationChallenge } from '../types.js';
 
-interface StoredChallenge {
-  hash: string;
-  expiresAtMs: number;
-  challenge: ConfirmationChallenge;
-}
-
 const CHALLENGE_TTL_MS = 5 * 60_000;
+const MAX_PENDING_CHALLENGES = 1024;
 
 /**
- * One-time SHA-256 bound confirmation guard (matching agy-dbtool / agy-sshtool).
+ * One-time SHA-256 bound confirmation guard backed by `agy-plugin-kit/guard`
+ * (bounded capacity, constant-time hash verification, automatic expiry sweep).
  * Ensures AI agents never silently install, update, uninstall, or restore plugins without user approval.
  */
 export class ConfirmationGuard {
-  private readonly pending = new Map<string, StoredChallenge>();
+  private readonly store = new ChallengeStore<ConfirmationChallenge>({
+    ttlMs: CHALLENGE_TTL_MS,
+    maxEntries: MAX_PENDING_CHALLENGES,
+    prefix: 'mkt_',
+    idBytes: 12,
+  });
+  private readonly metaById = new Map<string, Record<string, unknown>>();
 
-  private hashAction(action: string, target: string, payloadKey: string): string {
-    return crypto.createHash('sha256').update(`${action}\n${target}\n${payloadKey}`).digest('hex');
-  }
-
-  private pruneExpired(): void {
-    const now = Date.now();
-    for (const [id, rec] of this.pending.entries()) {
-      if (rec.expiresAtMs <= now) this.pending.delete(id);
-    }
-  }
-
-  issue(action: string, target: string, payloadKey: string, summary: string, risks: string[]): ConfirmationChallenge {
-    this.pruneExpired();
-    const challengeId = `mkt_${crypto.randomBytes(8).toString('hex')}`;
-    const expiresAtMs = Date.now() + CHALLENGE_TTL_MS;
+  issue(
+    action: string,
+    target: string,
+    payloadKey: string,
+    summary: string,
+    risks: string[],
+    meta?: Record<string, unknown>,
+  ): ConfirmationChallenge {
+    const scopeKey = `${action}\n${target}`;
+    const stored = this.store.issue(payloadKey, scopeKey);
     const challenge: ConfirmationChallenge = {
-      challengeId,
+      challengeId: stored.id,
       action,
       target,
       summary,
       risks,
-      expiresAt: new Date(expiresAtMs).toISOString(),
+      expiresAt: new Date(stored.expiresAt).toISOString(),
     };
-    this.pending.set(challengeId, {
-      hash: this.hashAction(action, target, payloadKey),
-      expiresAtMs,
-      challenge,
-    });
+    if (meta !== undefined) {
+      while (this.metaById.size >= MAX_PENDING_CHALLENGES) {
+        const oldest = this.metaById.keys().next().value;
+        if (oldest === undefined) break;
+        this.metaById.delete(oldest);
+      }
+      this.metaById.set(stored.id, meta);
+    }
     return challenge;
   }
 
+  consumeWithMeta<TMeta extends Record<string, unknown> = Record<string, unknown>>(
+    challengeId: string | undefined,
+    action: string,
+    target: string,
+    payloadKey: string,
+  ): { ok: true; meta?: TMeta } | { ok: false } {
+    if (!challengeId) return { ok: false };
+    const meta = this.metaById.get(challengeId) as TMeta | undefined;
+    this.metaById.delete(challengeId);
+    const ok = this.store.consume(challengeId, payloadKey, `${action}\n${target}`);
+    return ok ? { ok: true, meta } : { ok: false };
+  }
+
   consume(challengeId: string | undefined, action: string, target: string, payloadKey: string): boolean {
-    this.pruneExpired();
-    if (!challengeId) return false;
-    const rec = this.pending.get(challengeId);
-    if (!rec) return false;
-    if (rec.expiresAtMs <= Date.now()) {
-      this.pending.delete(challengeId);
-      return false;
-    }
-    const expected = this.hashAction(action, target, payloadKey);
-    if (rec.hash !== expected) return false;
-    this.pending.delete(challengeId);
-    return true;
+    return this.consumeWithMeta(challengeId, action, target, payloadKey).ok;
+  }
+
+  dispose(): void {
+    this.store.dispose();
+    this.metaById.clear();
   }
 }

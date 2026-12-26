@@ -152,4 +152,10 @@ jobs:
             echo "NPM_TOKEN secret is not configured; skipping npm publish."
             exit 0
           fi
+          TAG="${{ steps.meta.outputs.tag }}"
+          VER="${TAG#v}"
+          if npm view "agy-market@${VER}" version >/dev/null 2>&1; then
+            echo "agy-market@${VER} is already published on npm; skipping publish."
+            exit 0
+          fi
           npm publish --tag "${{ steps.meta.outputs.dist_tag }}" --access public --provenance

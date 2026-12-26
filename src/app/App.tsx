@@ -36,7 +36,10 @@ export const AppRoot: React.FC = () => {
   const [opsOpen, setOpsOpen] = useState(false);
   const queueRunningRef = useRef(false);
   const opsRef = useRef<QueueOperationItem[]>([]);
-  opsRef.current = ops;
+  const hasInitialStateRef = useRef(false);
+  const userLocaleChosenRef = useRef(false);
+  const serverLocaleRef = useRef<Locale | undefined>(undefined);
+  const catalogPageGenRef = useRef(0);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -48,15 +51,17 @@ export const AppRoot: React.FC = () => {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const loadRemainingCatalogPages = useCallback(async (initialCount: number, total: number) => {
+  const loadRemainingCatalogPages = useCallback(async (initialCount: number, total: number, gen: number) => {
     let offset = initialCount;
     const accumulated: AppServerState['catalog'] = [];
     while (offset < total) {
+      if (catalogPageGenRef.current !== gen) return;
       const pageRes = await bridge.callTool<{
         items: AppServerState['catalog'];
         total: number;
         hasMore: boolean;
       }>('app_discover', { op: 'catalog_page', offset, limit: 350 });
+      if (catalogPageGenRef.current !== gen) return;
       if (!pageRes.ok || !pageRes.data || !Array.isArray(pageRes.data.items) || pageRes.data.items.length === 0) {
         break;
       }
@@ -64,6 +69,7 @@ export const AppRoot: React.FC = () => {
       offset += pageRes.data.items.length;
       if (!pageRes.data.hasMore) break;
     }
+    if (catalogPageGenRef.current !== gen) return;
     if (accumulated.length > 0) {
       setState((prev) => {
         if (!prev) return prev;
@@ -77,15 +83,20 @@ export const AppRoot: React.FC = () => {
 
   const applyIncoming = useCallback(
     (st: AppServerState) => {
+      hasInitialStateRef.current = true;
       setState(st);
       if (st.settings?.locale === 'en' || st.settings?.locale === 'zh') {
-        setLocale(st.settings.locale);
+        serverLocaleRef.current = st.settings.locale;
+        if (!userLocaleChosenRef.current) {
+          setLocale(st.settings.locale);
+        }
       }
       if (st.initial?.tab) {
         setActiveTab(st.initial.tab);
       }
       if (typeof st.catalogTotal === 'number' && st.catalogTotal > st.catalog.length) {
-        void loadRemainingCatalogPages(st.catalog.length, st.catalogTotal);
+        const gen = ++catalogPageGenRef.current;
+        void loadRemainingCatalogPages(st.catalog.length, st.catalogTotal, gen);
       }
     },
     [loadRemainingCatalogPages],
@@ -99,10 +110,17 @@ export const AppRoot: React.FC = () => {
           op: forceCatalog ? 'refresh_catalog' : 'get',
         });
         if (res.ok && res.data) {
+          hasInitialStateRef.current = true;
           setState(res.data);
-          if (res.data.settings?.locale) setLocale(res.data.settings.locale);
+          if (res.data.settings?.locale === 'en' || res.data.settings?.locale === 'zh') {
+            serverLocaleRef.current = res.data.settings.locale;
+            if (!userLocaleChosenRef.current) {
+              setLocale(res.data.settings.locale);
+            }
+          }
           if (typeof res.data.catalogTotal === 'number' && res.data.catalogTotal > res.data.catalog.length) {
-            void loadRemainingCatalogPages(res.data.catalog.length, res.data.catalogTotal);
+            const gen = ++catalogPageGenRef.current;
+            void loadRemainingCatalogPages(res.data.catalog.length, res.data.catalogTotal, gen);
           }
         }
       } finally {
@@ -116,7 +134,8 @@ export const AppRoot: React.FC = () => {
     bridge.setListeners({
       onToolResult: (st) => applyIncoming(st),
       onHostContext: (ctx) => {
-        if (ctx.locale && !state?.settings?.locale) {
+        // Respect user's manual toggle and persisted settings locale (avoid stale closure overwrite)
+        if (ctx.locale && !userLocaleChosenRef.current && !serverLocaleRef.current) {
           setLocale(ctx.locale.toLowerCase().startsWith('zh') ? 'zh' : 'en');
         }
       },
@@ -126,18 +145,29 @@ export const AppRoot: React.FC = () => {
       setConnected(true);
       setCanUpdateContext(info.canUpdateContext);
       setCanSendMessage(info.canSendMessage);
-      if (info.hostContext?.locale) {
+      if (info.hostContext?.locale && !userLocaleChosenRef.current && !serverLocaleRef.current) {
         setLocale(info.hostContext.locale.toLowerCase().startsWith('zh') ? 'zh' : 'en');
       }
-      await fetchState(false);
+      // Avoid redundant double startup RPC when open_market_console already pushed the initial snapshot
+      if (!hasInitialStateRef.current) {
+        await fetchState(false);
+      }
     })();
   }, [applyIncoming, fetchState]);
 
   const toggleLocale = () => {
     const next: Locale = locale === 'zh' ? 'en' : 'zh';
+    userLocaleChosenRef.current = true;
+    serverLocaleRef.current = next;
     setLocale(next);
     void bridge.callTool('app_state', { op: 'patch_settings', patch: { locale: next } });
   };
+
+  const updateOps = useCallback((updater: (prev: QueueOperationItem[]) => QueueOperationItem[]) => {
+    const next = updater(opsRef.current);
+    opsRef.current = next;
+    setOps(next);
+  }, []);
 
   const drainQueue = useCallback(async () => {
     if (queueRunningRef.current) return;
@@ -149,13 +179,13 @@ export const AppRoot: React.FC = () => {
         if (!nextItem) break;
         ranAny = true;
         const startedAt = Date.now();
-        setOps((prev) =>
+        updateOps((prev) =>
           prev.map((x) => (x.id === nextItem.id ? { ...x, status: 'running', startedAt, error: undefined } : x)),
         );
         try {
           const res = await bridge.callTool('app_manage', nextItem.payload);
           const finishedAt = Date.now();
-          setOps((prev) =>
+          updateOps((prev) =>
             prev.map((x) =>
               x.id === nextItem.id
                 ? {
@@ -169,7 +199,7 @@ export const AppRoot: React.FC = () => {
           );
         } catch (err) {
           const finishedAt = Date.now();
-          setOps((prev) =>
+          updateOps((prev) =>
             prev.map((x) =>
               x.id === nextItem.id
                 ? {
@@ -189,7 +219,7 @@ export const AppRoot: React.FC = () => {
         await fetchState(false);
       }
     }
-  }, [fetchState]);
+  }, [fetchState, updateOps]);
 
   const enqueueOperations = useCallback(
     (
@@ -205,29 +235,28 @@ export const AppRoot: React.FC = () => {
         status: 'queued',
         payload: item.payload,
       }));
-      opsRef.current = [...opsRef.current, ...created];
-      setOps(opsRef.current);
+      updateOps((prev) => [...prev, ...created]);
       if (openDrawer) setOpsOpen(true);
       void drainQueue();
     },
-    [drainQueue],
+    [drainQueue, updateOps],
   );
 
   const retryOperation = useCallback(
     (id: string) => {
-      opsRef.current = opsRef.current.map((x) =>
-        x.id === id ? { ...x, status: 'queued', error: undefined, finishedAt: undefined } : x,
+      updateOps((prev) =>
+        prev.map((x) =>
+          x.id === id ? { ...x, status: 'queued', error: undefined, finishedAt: undefined } : x,
+        ),
       );
-      setOps(opsRef.current);
       void drainQueue();
     },
-    [drainQueue],
+    [drainQueue, updateOps],
   );
 
   const clearSettledOperations = useCallback(() => {
-    opsRef.current = opsRef.current.filter((x) => x.status === 'queued' || x.status === 'running');
-    setOps(opsRef.current);
-  }, []);
+    updateOps((prev) => prev.filter((x) => x.status === 'queued' || x.status === 'running'));
+  }, [updateOps]);
 
   const activeOpsCount = ops.filter((o) => o.status === 'queued' || o.status === 'running').length;
   const failedOpsCount = ops.filter((o) => o.status === 'failed').length;

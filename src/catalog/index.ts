@@ -2,7 +2,13 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILTIN_CATALOG, BUILTIN_CATEGORIES, BUILTIN_SOURCE_LABEL } from './builtin.js';
-import { fetchGithubText, fetchWithTimeout, looksLikeHtmlErrorPage } from '../net/http.js';
+import {
+  assertSafeRemoteHttpsUrl,
+  fetchGithubText,
+  fetchWithTimeout,
+  looksLikeHtmlErrorPage,
+  readResponseBufferWithLimit,
+} from '../net/http.js';
 import { redactText } from '../store/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -297,7 +303,8 @@ async function loadExtraCatalog(
       const text = fs.readFileSync(cfg.file, 'utf8');
       rawJson = JSON.parse(text);
     } else if (cfg.url) {
-      const res = await fetchWithTimeout(cfg.url, { timeoutMs: 10_000 });
+      const safeUrl = await assertSafeRemoteHttpsUrl(cfg.url);
+      const res = await fetchWithTimeout(safeUrl.toString(), { timeoutMs: 10_000, ssrfSafe: true });
       if (!res.ok) {
         return {
           plugins: [],
@@ -315,7 +322,8 @@ async function loadExtraCatalog(
           },
         };
       }
-      const text = await res.text();
+      const buf = await readResponseBufferWithLimit(res, 10 * 1024 * 1024);
+      const text = buf.toString('utf8');
       if (looksLikeHtmlErrorPage(res.headers.get('content-type'), text)) {
         return {
           plugins: [],
@@ -588,12 +596,16 @@ async function fetchPublicSyncedCatalog(
 }
 
 export class CatalogService {
-  private cache: LoadedCatalog | null = null;
-  private cacheExpiryMs = 0;
+  private cache: { data: LoadedCatalog; expiresAt: number; offlineOnly: boolean; snapshotKey: string } | null = null;
+  private inFlightOnline: { key: string; promise: Promise<LoadedCatalog> } | null = null;
+  private inFlightOffline: { key: string; promise: Promise<LoadedCatalog> } | null = null;
+  private generation = 0;
 
   invalidate(): void {
+    this.generation += 1;
     this.cache = null;
-    this.cacheExpiryMs = 0;
+    this.inFlightOnline = null;
+    this.inFlightOffline = null;
   }
 
   async load(
@@ -601,85 +613,139 @@ export class CatalogService {
     userCatalogs: UserCatalogConfig[],
     opts?: { forceRefresh?: boolean; skipNetwork?: boolean; snapshotPath?: string },
   ): Promise<LoadedCatalog> {
+    const skipNetwork = Boolean(opts?.skipNetwork);
+    const forceRefresh = Boolean(opts?.forceRefresh);
+    const snapshotKey = opts?.snapshotPath ?? '';
     const now = Date.now();
-    if (!opts?.forceRefresh && this.cache && now < this.cacheExpiryMs) {
-      return this.cache;
+
+    if (
+      !forceRefresh &&
+      this.cache &&
+      now < this.cache.expiresAt &&
+      this.cache.snapshotKey === snapshotKey &&
+      (skipNetwork || !this.cache.offlineOnly)
+    ) {
+      return this.cache.data;
     }
 
-    const merged = new Map<string, CatalogPlugin>();
-    const categories: Record<string, LocalizedText> = { ...BUILTIN_CATEGORIES };
-    const sources: SourceStatus[] = [];
-
-    // 1. Built-in curated catalog (always available offline)
-    for (const p of BUILTIN_CATALOG) {
-      merged.set(p.name.toLowerCase(), structuredClone(p));
-    }
-    sources.push({
-      id: 'builtin',
-      kind: 'builtin',
-      label: BUILTIN_SOURCE_LABEL,
-      where: 'bundled',
-      status: 'ok',
-      count: BUILTIN_CATALOG.length,
-      skipped: 0,
-      checkedAt: new Date().toISOString(),
-    });
-
-    // 1b. Local bundled/checked-in GitHub sync snapshot (offline fallback)
-    const localSnap = loadLocalSnapshot(opts?.snapshotPath);
-    if (localSnap) {
-      Object.assign(categories, localSnap.categories);
-      for (const item of localSnap.plugins) {
-        mergePluginEntry(merged, item);
+    // Deduplicate concurrent identical requests
+    if (!forceRefresh) {
+      if (this.inFlightOnline && this.inFlightOnline.key === snapshotKey) {
+        return this.inFlightOnline.promise;
+      }
+      if (skipNetwork && this.inFlightOffline && this.inFlightOffline.key === snapshotKey) {
+        return this.inFlightOffline.promise;
       }
     }
 
-    // 2. Live daily GitHub-synced public catalog (GitHub Pages + CN raw fallback)
-    if (!opts?.skipNetwork) {
-      const syncedRes = await fetchPublicSyncedCatalog(settings);
-      sources.push(syncedRes.status);
-      Object.assign(categories, syncedRes.categories);
-      for (const item of syncedRes.plugins) {
-        mergePluginEntry(merged, item);
-      }
-    }
+    const gen = this.generation;
+    const run = (async (): Promise<LoadedCatalog> => {
+      const merged = new Map<string, CatalogPlugin>();
+      const categories: Record<string, LocalizedText> = { ...BUILTIN_CATEGORIES };
+      const sources: SourceStatus[] = [];
 
-    // 3. Live npm discovery (enriched onto builtin/synced or added as new entries)
-    if (!opts?.skipNetwork) {
-      const npmRes = await fetchNpmDiscovery(settings);
-      sources.push(npmRes.status);
-      for (const item of npmRes.plugins) {
-        const key = item.name.toLowerCase();
-        const existing = merged.get(key);
-        if (existing) {
-          if (item.version) existing.version = item.version;
-          if (typeof item.downloads === 'number') existing.downloads = item.downloads;
-        } else {
-          merged.set(key, item);
+      // 1. Built-in curated catalog (always available offline)
+      for (const p of BUILTIN_CATALOG) {
+        merged.set(p.name.toLowerCase(), structuredClone(p));
+      }
+      sources.push({
+        id: 'builtin',
+        kind: 'builtin',
+        label: BUILTIN_SOURCE_LABEL,
+        where: 'bundled',
+        status: 'ok',
+        count: BUILTIN_CATALOG.length,
+        skipped: 0,
+        checkedAt: new Date().toISOString(),
+      });
+
+      // 1b. Local bundled/checked-in GitHub sync snapshot (offline fallback)
+      const localSnap = loadLocalSnapshot(opts?.snapshotPath);
+      if (localSnap) {
+        Object.assign(categories, localSnap.categories);
+        for (const item of localSnap.plugins) {
+          mergePluginEntry(merged, item);
         }
       }
-    }
 
-    // 4. User-added catalogs (remote HTTPS or local JSON files)
-    for (const cfg of userCatalogs) {
-      if (opts?.skipNetwork && cfg.url) continue;
-      const res = await loadExtraCatalog(cfg);
-      sources.push(res.status);
-      Object.assign(categories, res.categories);
-      for (const item of res.plugins) {
-        // User catalogs take precedence for matching names so private/org overrides work cleanly
-        merged.set(item.name.toLowerCase(), item);
+      // 2 & 3. Live daily GitHub-synced public catalog + Live npm discovery (in parallel)
+      if (!skipNetwork) {
+        const [syncedRes, npmRes] = await Promise.all([
+          fetchPublicSyncedCatalog(settings),
+          fetchNpmDiscovery(settings),
+        ]);
+        sources.push(syncedRes.status);
+        Object.assign(categories, syncedRes.categories);
+        for (const item of syncedRes.plugins) {
+          mergePluginEntry(merged, item);
+        }
+
+        sources.push(npmRes.status);
+        for (const item of npmRes.plugins) {
+          const key = item.name.toLowerCase();
+          const existing = merged.get(key);
+          if (existing) {
+            if (item.version) existing.version = item.version;
+            if (typeof item.downloads === 'number') existing.downloads = item.downloads;
+          } else {
+            merged.set(key, item);
+          }
+        }
+      }
+
+      // 4. User-added catalogs (remote HTTPS or local JSON files)
+      for (const cfg of userCatalogs) {
+        if (skipNetwork && cfg.url) continue;
+        const res = await loadExtraCatalog(cfg);
+        sources.push(res.status);
+        Object.assign(categories, res.categories);
+        for (const item of res.plugins) {
+          // User catalogs take precedence for matching names so private/org overrides work cleanly
+          merged.set(item.name.toLowerCase(), item);
+        }
+      }
+
+      const result: LoadedCatalog = {
+        plugins: [...merged.values()],
+        categories,
+        sources,
+        loadedAt: new Date().toISOString(),
+      };
+
+      // Only commit cache if not invalidated while in flight; never let an offline load downgrade a fresh online cache
+      if (this.generation === gen) {
+        const canReplace =
+          !skipNetwork ||
+          !this.cache ||
+          this.cache.offlineOnly ||
+          this.cache.snapshotKey !== snapshotKey ||
+          Date.now() >= this.cache.expiresAt;
+        if (canReplace) {
+          this.cache = {
+            data: result,
+            expiresAt: Date.now() + 5 * 60_000,
+            offlineOnly: skipNetwork,
+            snapshotKey,
+          };
+        }
+      }
+      return result;
+    })();
+
+    if (!forceRefresh) {
+      if (skipNetwork) {
+        this.inFlightOffline = { key: snapshotKey, promise: run };
+        run.finally(() => {
+          if (this.inFlightOffline?.promise === run) this.inFlightOffline = null;
+        });
+      } else {
+        this.inFlightOnline = { key: snapshotKey, promise: run };
+        run.finally(() => {
+          if (this.inFlightOnline?.promise === run) this.inFlightOnline = null;
+        });
       }
     }
 
-    const result: LoadedCatalog = {
-      plugins: [...merged.values()],
-      categories,
-      sources,
-      loadedAt: new Date().toISOString(),
-    };
-    this.cache = result;
-    this.cacheExpiryMs = now + 5 * 60_000;
-    return result;
+    return run;
   }
 }

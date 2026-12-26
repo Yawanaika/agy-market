@@ -548,7 +548,7 @@ function isPureMdBadgeOrHtml(trimmed) {
   return rest === '';
 }
 
-function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
+export function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
   if (!markdown || typeof markdown !== 'string') return '';
   const cleaned = markdown.replace(/<!--[\s\S]*?-->/g, '');
   const lines = cleaned.split(/\r?\n/).slice(0, maxLines);
@@ -567,18 +567,21 @@ function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
         const label = m[2].replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
         const rawHref = m[3].trim();
         let href = null;
-        if (/^https:\/\//i.test(rawHref)) {
+        if (/^https?:\/\//i.test(rawHref)) {
           href = rawHref;
         } else if (
           githubSlug &&
           rawHref &&
           !rawHref.startsWith('#') &&
-          !rawHref.startsWith('http:') &&
-          !rawHref.startsWith('javascript:') &&
+          !rawHref.startsWith('//') &&
+          !/^[a-zA-Z][a-zA-Z0-9+.-]*:/i.test(rawHref) &&
           !rawHref.includes('..')
         ) {
           const cleanRel = rawHref.replace(/^\.\//, '').replace(/^\/+/, '');
           if (cleanRel) href = `https://github.com/${githubSlug}/blob/HEAD/${cleanRel}`;
+        }
+        if (href && !/^https?:\/\//i.test(href)) {
+          href = null;
         }
         if (label) {
           out += href
@@ -601,6 +604,7 @@ function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
   const blocks = [];
   let i = 0;
   while (i < lines.length) {
+    const loopStart = i;
     const trimmed = lines[i].trim();
     if (isPureMdBadgeOrHtml(trimmed)) {
       i += 1;
@@ -692,7 +696,7 @@ function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
       if (
         isPureMdBadgeOrHtml(curTrim) ||
         /^(?:[-*_]\s*){3,}$/.test(curTrim) ||
-        curTrim.startsWith('#') ||
+        /^#{1,6}\s+\S/.test(curTrim) ||
         curTrim.startsWith('```') ||
         curTrim.startsWith('~~~') ||
         curTrim.startsWith('>') ||
@@ -708,6 +712,10 @@ function renderSafeMarkdownHtml(markdown, maxLines = 240, githubSlug = null) {
     }
     if (pLines.length > 0) {
       blocks.push(`<p>${inline(pLines.join(' '))}</p>`);
+    } else if (i === loopStart) {
+      const fallback = cleanMdLineHtml(lines[i]);
+      if (fallback) blocks.push(`<p>${inline(fallback)}</p>`);
+      i += 1;
     }
   }
   return blocks.join('\n');
@@ -853,7 +861,7 @@ function renderPluginDetailBody(p, loc, plugins, categories, readmesByName = {})
 
       <h3 style="margin-top:1.1rem;">${esc(s.P_LINKS)}</h3>
       <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
-        ${p.url ? `<a href="${esc(p.url)}" rel="noopener">${esc(s.P_GH)}</a>` : ''}
+        ${p.url && /^https?:\/\//i.test(p.url) ? `<a href="${esc(p.url)}" rel="noopener">${esc(s.P_GH)}</a>` : ''}
         ${p.npm ? `<a href="https://www.npmjs.com/package/${esc(p.npm)}" rel="noopener">${esc(s.P_NPM)}</a>` : ''}
       </div>
     </div>

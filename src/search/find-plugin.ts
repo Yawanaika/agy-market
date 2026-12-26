@@ -17,11 +17,12 @@ export const SEARCH_SYNONYM_GROUPS: SynonymGroup[] = [
   { terms: ['安全', '扫描', '审计', '权限', 'security', 'audit', 'scan', 'permission', 'guard'] },
 ];
 
+// Avoid destructive single-char CJK stopwords ('能'/'找'/'搜'/'个') so compound words like '性能', '智能搜索' stay intact
 const FILLER_ZH = [
-  '帮我找找', '帮我找', '帮我', '给我找', '给我', '找一找', '找找', '找一下', '找个', '找', '搜索', '搜一下', '搜',
+  '帮我找找', '帮我找', '帮我', '给我找', '给我', '找一找', '找找', '找一下', '找个', '搜一下',
   '我想要', '我想', '想要', '需要', '有没有', '有什么', '有哪些', '推荐一下', '推荐', '一些', '一下', '请问',
-  '插件市场里的', '插件市场', '插件', '工具', '类型', '种类', '相关的', '相关', '方面的', '方面', '用于', '用来', '可以', '能够', '能',
-  '的', '了', '吗', '呢', '吧', '一个', '个',
+  '插件市场里的', '插件市场', '插件', '工具', '类型', '种类', '相关的', '相关', '方面的', '方面', '用于', '用来', '可以', '能够',
+  '的', '了', '吗', '呢', '吧', '一个',
 ];
 
 const FILLER_EN = new Set([
@@ -30,7 +31,7 @@ const FILLER_EN = new Set([
   'there', 'plugin', 'plugins', 'agy', 'antigravity', 'about', 'related', 'type', 'kind', 'and', 'or', 'tool', 'tools',
 ]);
 
-const SEAM_CHARS = new Set([...'我你他她它们的了过着说让把被给能会要想在是和与或就都也还很']);
+const SEAM_CHARS = new Set([...'我你他她它们的了过着说让把被给会要想在是和与或就都也还很']);
 
 export function extractSearchTerms(input: string): string[] {
   let text = input.toLowerCase().replace(/\s+/gu, ' ').trim();
@@ -82,9 +83,33 @@ function synonymsOf(term: string): string[] {
   return [...out];
 }
 
-function containsWord(text: string, word: string): boolean {
-  if (/\p{Script=Han}/u.test(word)) return text.includes(word);
-  return new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}s?($|[^a-z0-9])`, 'u').test(text);
+interface CompiledWordMatcher {
+  isHan: boolean;
+  word: string;
+  exact?: RegExp;
+  prefix?: RegExp;
+}
+
+const HAN_RE = /\p{Script=Han}/u;
+
+function compileWordMatcher(word: string): CompiledWordMatcher {
+  if (HAN_RE.test(word)) {
+    return { isHan: true, word };
+  }
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+  return {
+    isHan: false,
+    word,
+    exact: new RegExp(`(^|[^a-z0-9])${escaped}s?($|[^a-z0-9])`, 'u'),
+    prefix: word.length >= 3 ? new RegExp(`(^|[^a-z0-9])${escaped}[a-z0-9_-]{1,12}($|[^a-z0-9])`, 'u') : undefined,
+  };
+}
+
+function matchStrength(text: string, matcher: CompiledWordMatcher): number {
+  if (matcher.isHan) return text.includes(matcher.word) ? 1 : 0;
+  if (matcher.exact!.test(text)) return 1;
+  if (matcher.prefix && matcher.prefix.test(text)) return 0.75;
+  return 0;
 }
 
 const WEIGHT = { name: 8, keyword: 5, category: 4, description: 3, owner: 1 } as const;
@@ -113,14 +138,34 @@ export function findPluginsNatural(
 
   const effectiveTerms = terms.length > 0 ? terms : [rawLower];
 
+  // Precompile matchers for all query terms & synonyms once per search
+  const matcherCache = new Map<string, CompiledWordMatcher>();
+  const getMatcher = (word: string): CompiledWordMatcher => {
+    let m = matcherCache.get(word);
+    if (!m) {
+      m = compileWordMatcher(word);
+      matcherCache.set(word, m);
+    }
+    return m;
+  };
+  const termSynonyms = new Map<string, CompiledWordMatcher[]>();
+  for (const term of effectiveTerms) {
+    getMatcher(term);
+    termSynonyms.set(
+      term,
+      synonymsOf(term).map((s) => getMatcher(s)),
+    );
+  }
+
   // Compute IDF rarity across catalog
   const corpus = candidates.map((p) =>
     `${p.name} ${p.displayName ?? ''} ${p.npm ?? ''} ${(p.keywords ?? []).join(' ')} ${p.description.zh} ${p.description.en}`.toLowerCase(),
   );
   const rarity = new Map<string, number>();
   for (const term of effectiveTerms) {
+    const matcher = getMatcher(term);
     let df = 0;
-    for (const doc of corpus) if (containsWord(doc, term)) df += 1;
+    for (const doc of corpus) if (matchStrength(doc, matcher) > 0) df += 1;
     rarity.set(term, Math.log((candidates.length + 1) / (df + 1)) + 1);
   }
 
@@ -135,12 +180,17 @@ export function findPluginsNatural(
     const descHay = `${plugin.description.zh} ${plugin.description.en}`.toLowerCase();
     const ownerHay = plugin.owner.toLowerCase();
 
-    const fieldScore = (word: string): number => {
-      if (containsWord(nameHay, word)) return WEIGHT.name;
-      if (containsWord(kwHay, word)) return WEIGHT.keyword;
-      if (containsWord(catHay, word)) return WEIGHT.category;
-      if (containsWord(descHay, word)) return WEIGHT.description;
-      if (containsWord(ownerHay, word)) return WEIGHT.owner;
+    const fieldScore = (matcher: CompiledWordMatcher): number => {
+      const sName = matchStrength(nameHay, matcher);
+      if (sName > 0) return WEIGHT.name * sName;
+      const sKw = matchStrength(kwHay, matcher);
+      if (sKw > 0) return WEIGHT.keyword * sKw;
+      const sCat = matchStrength(catHay, matcher);
+      if (sCat > 0) return WEIGHT.category * sCat;
+      const sDesc = matchStrength(descHay, matcher);
+      if (sDesc > 0) return WEIGHT.description * sDesc;
+      const sOwner = matchStrength(ownerHay, matcher);
+      if (sOwner > 0) return WEIGHT.owner * sOwner;
       return 0;
     };
 
@@ -148,14 +198,18 @@ export function findPluginsNatural(
     const matchedTerms: string[] = [];
     for (const term of effectiveTerms) {
       const w = rarity.get(term) ?? 1;
-      const direct = fieldScore(term);
+      const direct = fieldScore(getMatcher(term));
       if (direct > 0) {
         total += direct * w;
         matchedTerms.push(term);
         continue;
       }
-      const synScores = synonymsOf(term).map(fieldScore);
-      const bestSyn = synScores.length > 0 ? Math.max(...synScores) : 0;
+      const synMatchers = termSynonyms.get(term) ?? [];
+      let bestSyn = 0;
+      for (const sm of synMatchers) {
+        const s = fieldScore(sm);
+        if (s > bestSyn) bestSyn = s;
+      }
       if (bestSyn > 0) {
         total += (bestSyn * 0.55) * w;
         matchedTerms.push(`${term}≈`);

@@ -4,14 +4,17 @@
  *
  * Exposes:
  *  - Model tools:
- *      1. `market_manager`: discover, smart-search, recommend, inspect, diagnose, install/update/uninstall, organize, backup
- *      2. `open_market_console`: opens interactive AGY Market MCP App (aux_pane + global entrypoints)
+ *      1. `market_query` (read-only): search, find_plugin, recommend, list_installed, inspect,
+ *         check_updates, diagnose, compatibility, backup_export, export_logs, list_groups,
+ *         list_favorites, list_catalogs, list_snapshots, list_presets, preview_backup_restore, preview_preset
+ *      2. `market_manage` (write): install, update, uninstall, clean_orphans, manage_groups,
+ *         manage_favorites, set_note, catalogs, backup_restore, snapshots, presets, self_update
+ *      3. `open_market_console`: opens interactive AGY Market MCP App (aux_pane + global entrypoints)
  *  - App-only tools (`_meta.ui.visibility = ["app"]`, hidden from model):
  *      `app_state`, `app_discover`, `app_manage`, `app_organize`, `app_backup`, `app_diagnostics`
  *  - UI Resource:
  *      `ui://agy-market/app.html` (`text/html;profile=mcp-app`)
  */
-import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
@@ -23,8 +26,16 @@ import {
   ReadResourceRequestSchema,
   type Tool,
 } from '@modelcontextprotocol/sdk/types.js';
-import { MARKET_VERSION, MarketActionError, MarketService } from '../manager.js';
+import {
+  createAppHtmlReader,
+  isDirectEntrypoint,
+  parseCliFlag,
+  setupGracefulShutdown,
+  truncateUtf8,
+} from 'agy-plugin-kit/mcp';
+import { z } from 'zod';
 import { asChannel } from '../channels/index.js';
+import { MARKET_VERSION, MarketActionError, MarketService } from '../manager.js';
 import type { InstallSourceKind, MarketSettings } from '../types.js';
 
 export const APP_RESOURCE_URI = 'ui://agy-market/app.html';
@@ -32,73 +43,168 @@ export const APP_MIME_TYPE = 'text/html;profile=mcp-app';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_APP_HTML_PATH = path.resolve(__dirname, '../app/index.html');
+const MAX_MODEL_TEXT_BYTES = 64 * 1024; // 64 KiB cap for model-facing tool outputs
 
-function parseCliFlag(argv: string[], flag: string): string | undefined {
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i]!;
-    let raw: string | undefined;
-    if (arg.startsWith(`${flag}=`)) {
-      raw = arg.slice(flag.length + 1);
-    } else if (arg === flag && argv[i + 1]) {
-      raw = argv[i + 1]!;
-    }
-    if (raw !== undefined) {
-      const val = raw.trim();
-      if (val !== '' && !/^\$\{[A-Z0-9_]+\}$/.test(val)) return val;
-    }
-  }
-  return undefined;
-}
-
-function readAppHtml(): string {
-  const overridePath = process.env['AGY_MARKET_APP_HTML'];
-  const filePath = overridePath && overridePath.trim() !== '' ? overridePath.trim() : DEFAULT_APP_HTML_PATH;
-  if (!fs.existsSync(filePath)) {
-    return `<!doctype html><html><body style="font-family:system-ui;padding:24px;">
-      <h2>AGY Market UI not built</h2>
-      <p>Expected bundle at <code>${filePath}</code>. Run <code>npm run build</code> inside the plugin directory.</p>
-    </body></html>`;
-  }
-  return fs.readFileSync(filePath, 'utf8');
-}
+const readAppHtml = createAppHtmlReader(DEFAULT_APP_HTML_PATH, 'AGY_MARKET_APP_HTML', 'AGY Market');
 
 const APP_ONLY_META = { ui: { visibility: ['app'] } };
 
+const MARKET_QUERY_ACTIONS = [
+  'search',
+  'find_plugin',
+  'recommend',
+  'list_installed',
+  'inspect',
+  'check_updates',
+  'diagnose',
+  'compatibility',
+  'backup_export',
+  'export_logs',
+  'list_groups',
+  'list_favorites',
+  'list_catalogs',
+  'list_snapshots',
+  'list_presets',
+  'preview_backup_restore',
+  'preview_preset',
+] as const;
+
+const MARKET_MANAGE_ACTIONS = [
+  'install',
+  'update',
+  'uninstall',
+  'clean_orphans',
+  'manage_groups',
+  'manage_favorites',
+  'set_note',
+  'catalogs',
+  'backup_restore',
+  'snapshots',
+  'presets',
+  'self_update',
+] as const;
+
+const MarketQueryArgsSchema = z.object({
+  action: z.enum(MARKET_QUERY_ACTIONS),
+  query: z.string().optional(),
+  category: z.string().optional(),
+  source_id: z.string().optional(),
+  sort: z.enum(['stars', 'downloads', 'newest', 'name']).optional(),
+  limit: z.number().finite().int().positive().optional(),
+  target: z.string().optional(),
+  backup_json: z.record(z.string(), z.unknown()).optional(),
+  preset_id: z.string().optional(),
+  preset_name: z.string().optional(),
+});
+
+const MarketManageArgsSchema = z.object({
+  action: z.enum(MARKET_MANAGE_ACTIONS),
+  target: z.string().optional(),
+  source_kind: z.enum(['catalog', 'npm', 'github', 'tarball', 'local']).optional(),
+  spec: z.string().optional(),
+  target_dir: z.string().optional(),
+  link_local: z.boolean().optional(),
+  allow_scripts: z.boolean().optional(),
+  note: z.string().optional(),
+  group_op: z.enum(['list', 'create', 'rename', 'delete', 'assign', 'set_members']).optional(),
+  group_name: z.string().optional(),
+  new_group_name: z.string().optional(),
+  members: z.array(z.string()).optional(),
+  catalog_op: z.enum(['list', 'add', 'remove', 'toggle', 'refresh']).optional(),
+  catalog_id: z.string().optional(),
+  catalog_url: z.string().optional(),
+  catalog_file: z.string().optional(),
+  enabled: z.boolean().optional(),
+  backup_json: z.record(z.string(), z.unknown()).optional(),
+  apply: z.boolean().optional(),
+  snapshot_op: z.enum(['list', 'create', 'rollback', 'delete']).optional(),
+  snapshot_id: z.string().optional(),
+  reason: z.string().optional(),
+  preset_op: z.enum(['list', 'save', 'preview', 'apply', 'delete']).optional(),
+  preset_id: z.string().optional(),
+  preset_name: z.string().optional(),
+  description: z.string().optional(),
+  channel: z.enum(['stable', 'beta', 'dev']).optional(),
+  challenge_id: z.string().optional(),
+});
+
+const OpenConsoleArgsSchema = z.object({
+  tab: z.enum(['discover', 'installed', 'favorites', 'backup', 'diagnostics', 'settings']).optional(),
+  query: z.string().optional(),
+  category: z.string().optional(),
+});
+
 const TOOLS: Tool[] = [
   {
-    name: 'market_manager',
-    description: `AGY Market (agy-market) — visual community plugin marketplace & manager for Google Antigravity (AGY).
+    name: 'market_query',
+    description: `AGY Market Query (Read-Only) — discover, search, inspect, check updates, run diagnostics, and preview backups/presets for Google Antigravity (AGY) plugins.
+
+Read-only actions (never modifies disk state):
+- search: browse/filter catalog (query?, category?, source_id?, sort?, limit <= 50).
+- find_plugin: bilingual natural-language synonym-aware plugin finder (query, limit <= 30).
+- recommend: personalized "Guess You Like" recommendations (limit?).
+- list_installed: list installed plugins in ~/.gemini/config/plugins with components, notes, groups, and static capability scans.
+- inspect: inspect a catalog or installed plugin by name/dir (target).
+- check_updates: check npm & GitHub releases for available updates across installed plugins.
+- diagnose: run health & conflict diagnostics (duplicate names, MCP collisions, invalid manifests/logos, missing entrypoints, orphan dirs) + AI repair prompt.
+- compatibility: check Node.js engines & MCP runtime binaries (node/uvx/python3) for a plugin (target).
+- backup_export: export portable JSON backup of plugins + workspace state.
+- export_logs: export redacted diagnostic audit logs.
+- list_groups / list_favorites / list_catalogs / list_snapshots / list_presets: inspect workspace organization & history.
+- preview_backup_restore: validate & diff a backup JSON without applying (backup_json).
+- preview_preset: diff a built-in or user preset against installed plugins (preset_id or preset_name).`,
+    annotations: {
+      title: 'AGY Market Query (Read-Only)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: [...MARKET_QUERY_ACTIONS],
+          description: 'Read-only query action to perform.',
+        },
+        query: { type: 'string', description: 'Search keywords or natural-language description.' },
+        category: { type: 'string', description: 'Category slug filter.' },
+        source_id: { type: 'string', description: 'Catalog source ID filter.' },
+        sort: { type: 'string', enum: ['stars', 'downloads', 'newest', 'name'] },
+        limit: { type: 'number', description: 'Maximum results to return (capped at 50 for search).' },
+        target: { type: 'string', description: 'Plugin name or install directory name.' },
+        backup_json: { type: 'object', description: 'Backup JSON object for preview_backup_restore.' },
+        preset_id: { type: 'string', description: 'Preset ID for preview_preset.' },
+        preset_name: { type: 'string', description: 'Preset name for preview_preset.' },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: 'market_manage',
+    description: `AGY Market Manage (Write) — install, update, uninstall, organize, restore backups, manage snapshots/presets, and switch release channels for Google Antigravity (AGY) plugins.
 
 Security & Guardrails:
-- NEVER hand-edit ~/.gemini/config/config.json. To enable/disable plugins in Antigravity, present the user with [<name>](customization://<dir>).
-- Mutating actions (install, update, uninstall, restore_backup, clean_orphans) return NEEDS_CONFIRMATION with a one-time challengeId (SHA-256 bound, 5-min TTL). Present the capability disclosure & risks to the user and ONLY retry with challenge_id after explicit user confirmation!
-- Static capability scanning reports shell, network, fs-write, credentials, dynamic-code, hooks, mcp-server, and mcp-app usage.
+- NEVER hand-edit ~/.gemini/config/config.json. Present [<name>](customization://<dir>) to enable/disable plugins in Antigravity Customizations.
+- High-impact mutations (install, update, uninstall, backup_restore, clean_orphans, snapshots rollback, presets apply) return NEEDS_CONFIRMATION with a one-time SHA-256 challengeId (5-min TTL). Present the summary, source, and static capability/red-line risks to the user and ONLY retry with challenge_id after explicit user approval!
+- npm lifecycle scripts stay disabled (--ignore-scripts) by default (allow_scripts: false).
 
-Actions:
-- search: browse/filter catalog (query?, category?, source_id?, sort?, limit?).
-- find_plugin: bilingual natural-language synonym-aware plugin finder (query, limit?).
-- recommend: "Guess You Like" personalized recommendations based on installed & favorited plugins (limit?).
-- list_installed: list installed plugins in ~/.gemini/config/plugins with components, notes, groups, and capability scan.
-- inspect: inspect a specific catalog or installed plugin by name/dir (target).
-- check_updates: check npm & GitHub releases for available updates across installed plugins.
-- diagnose: run health & conflict diagnostics (duplicate plugin names, MCP collisions, invalid manifests, missing entrypoints, orphan staging dirs) + generate AI repair prompt.
+Write actions:
 - install: install a plugin from catalog, npm, github, tarball, or local path (source_kind, spec, target_dir?, link_local?, allow_scripts?, challenge_id?).
-- update: update an installed plugin (target, challenge_id?).
+- update: update an installed plugin atomically (target, challenge_id?).
 - uninstall: remove an installed plugin directory (target, challenge_id?).
-- clean_orphans: delete leftover .agy-market-tmp-* / .agy-market-bak-* directories (challenge_id?).
+- clean_orphans: delete stale (>10m) .agy-market-tmp-* / .agy-market-bak-* directories (challenge_id?).
 - manage_groups: create/rename/delete groups or assign plugins (group_op, group_name, new_group_name?, target?, members?).
-- manage_favorites: toggle favorite bookmark or list favorites (target?).
+- manage_favorites: toggle favorite bookmark (target).
 - set_note: set or clear personal note on an installed plugin (target, note).
-- catalogs: list/add/remove/toggle custom catalog sources (catalog_op, catalog_id?, catalog_url?, catalog_file?, enabled?).
-- backup_export: export portable JSON backup of plugins + groups/favorites/notes/catalogs.
-- backup_restore: preview or apply merge-mode backup restore (backup_json, apply?, challenge_id?).
-- compatibility: check Node.js engines & MCP runtime binaries (node/uvx/python3) for an installed or catalog plugin (target).
-- snapshots: list/create/rollback/delete local timestamped workspace snapshots (snapshot_op, snapshot_id?, reason?, challenge_id?).
-- presets: list/save/preview/apply/delete named plugin combination presets (preset_op, preset_id?, preset_name?, description?, members?, challenge_id?).
-- self_update: check or switch AGY Market's own release channel (stable/beta/dev) (channel?, apply?).
-- export_logs: export redacted diagnostic log text.`,
+- catalogs: add/remove/toggle/refresh custom catalog sources (catalog_op, catalog_id?, catalog_url?, catalog_file?, enabled?).
+- backup_restore: apply merge-mode backup restore with auto-snapshot (backup_json, apply?, challenge_id?).
+- snapshots: create/rollback/delete local workspace snapshots (snapshot_op, snapshot_id?, reason?, challenge_id?).
+- presets: save/apply/delete named plugin combination presets (preset_op, preset_id?, preset_name?, description?, members?, challenge_id?).
+- self_update: check or switch AGY Market release channel (stable/beta/dev) (channel?, apply?).`,
     annotations: {
-      title: 'AGY Market Manager',
+      title: 'AGY Market Manage (Write)',
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: false,
@@ -109,37 +215,9 @@ Actions:
       properties: {
         action: {
           type: 'string',
-          enum: [
-            'search',
-            'find_plugin',
-            'recommend',
-            'list_installed',
-            'inspect',
-            'check_updates',
-            'diagnose',
-            'install',
-            'update',
-            'uninstall',
-            'clean_orphans',
-            'manage_groups',
-            'manage_favorites',
-            'set_note',
-            'catalogs',
-            'backup_export',
-            'backup_restore',
-            'compatibility',
-            'snapshots',
-            'presets',
-            'self_update',
-            'export_logs',
-          ],
-          description: 'Operation to perform.',
+          enum: [...MARKET_MANAGE_ACTIONS],
+          description: 'Write operation to perform.',
         },
-        query: { type: 'string', description: 'Search keywords or natural-language description.' },
-        category: { type: 'string', description: 'Category slug filter.' },
-        source_id: { type: 'string', description: 'Catalog source ID filter.' },
-        sort: { type: 'string', enum: ['stars', 'downloads', 'newest', 'name'] },
-        limit: { type: 'number', description: 'Maximum results to return.' },
         target: { type: 'string', description: 'Plugin name or install directory name.' },
         source_kind: { type: 'string', enum: ['catalog', 'npm', 'github', 'tarball', 'local'] },
         spec: { type: 'string', description: 'Install specifier (catalog id, npm pkg, owner/repo, HTTPS tarball, or local path).' },
@@ -156,8 +234,8 @@ Actions:
         catalog_url: { type: 'string' },
         catalog_file: { type: 'string' },
         enabled: { type: 'boolean' },
-        backup_json: { type: 'object', description: 'Backup JSON object for restore preview/apply.' },
-        apply: { type: 'boolean', description: 'When true on backup_restore or self_update, applies the change.' },
+        backup_json: { type: 'object', description: 'Backup JSON object for backup_restore.' },
+        apply: { type: 'boolean', description: 'When false on backup_restore previews only; when true on self_update switches channel.' },
         snapshot_op: { type: 'string', enum: ['list', 'create', 'rollback', 'delete'] },
         snapshot_id: { type: 'string' },
         reason: { type: 'string' },
@@ -198,7 +276,7 @@ Actions:
       ui: { resourceUri: APP_RESOURCE_URI },
       'com.google.antigravity/ui': {
         entrypoints: [
-          { type: 'aux_pane', title: 'AGY Market' },
+          { type: 'aux_pane', title: 'AGY Market', hideFloatingComposer: true },
           { type: 'global', title: 'AGY Market' },
         ],
       },
@@ -403,10 +481,45 @@ Actions:
   },
 ];
 
-function okJson(data: unknown) {
+/**
+ * Strip large inline base64 Data URI `icon` fields from model-facing responses so LLM context stays lean.
+ */
+function stripDataUriIcons(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(stripDataUriIcons);
+  }
+  if (value && typeof value === 'object') {
+    const src = value as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(src)) {
+      if (k === 'icon' && typeof v === 'string' && v.startsWith('data:')) {
+        continue;
+      }
+      out[k] = stripDataUriIcons(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+function okAppJson(data: unknown) {
   return {
-    content: [{ type: 'text' as const, text: JSON.stringify({ ok: true, data }, null, 2) }],
+    content: [{ type: 'text' as const, text: JSON.stringify({ ok: true, data }) }],
     structuredContent: { ok: true, data },
+  };
+}
+
+function okModelJson(data: unknown) {
+  const slim = stripDataUriIcons(data);
+  const payload = { ok: true, data: slim };
+  const compact = JSON.stringify(payload);
+  const trunc = truncateUtf8(compact, MAX_MODEL_TEXT_BYTES);
+  const text = trunc.truncated
+    ? `${trunc.text}\n...[truncated: ${trunc.keptBytes}/${trunc.originalBytes} bytes; narrow query or lower limit]`
+    : trunc.text;
+  return {
+    content: [{ type: 'text' as const, text }],
+    structuredContent: payload,
   };
 }
 
@@ -414,9 +527,13 @@ function errJson(code: string, error: string, extra?: Record<string, unknown>) {
   const payload = { ok: false, code, error, ...(extra ?? {}) };
   return {
     isError: true,
-    content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }],
+    content: [{ type: 'text' as const, text: JSON.stringify(payload) }],
     structuredContent: payload,
   };
+}
+
+function formatZodError(err: z.ZodError): string {
+  return err.issues.map((i) => `${i.path.join('.') || 'args'}: ${i.message}`).join('; ');
 }
 
 export function createMarketMcpServer(service: MarketService): Server {
@@ -430,7 +547,7 @@ export function createMarketMcpServer(service: MarketService): Server {
   function buildUiMeta(): {
     ui: {
       prefersBorder: boolean;
-      csp: { resourceDomains: string[] };
+      csp: { resourceDomains: string[]; frameDomains: string[] };
     };
   } {
     const domains = new Set<string>([
@@ -443,6 +560,7 @@ export function createMarketMcpServer(service: MarketService): Server {
       'https://ghfast.top',
       'https://gh-proxy.com',
       'https://yawanaika.github.io',
+      'https://giscus.app',
     ]);
     const customProxy = service.store.getState().settings.githubProxy?.trim();
     if (customProxy) {
@@ -458,6 +576,7 @@ export function createMarketMcpServer(service: MarketService): Server {
         prefersBorder: false,
         csp: {
           resourceDomains: [...domains],
+          frameDomains: ['https://giscus.app'],
         },
       },
     };
@@ -511,11 +630,15 @@ export function createMarketMcpServer(service: MarketService): Server {
     try {
       // --- 1. open_market_console ---
       if (toolName === 'open_market_console') {
+        const parsed = OpenConsoleArgsSchema.safeParse(args);
+        if (!parsed.success) {
+          return errJson('INVALID_ARGUMENT', formatZodError(parsed.error));
+        }
         const snapshot = await service.getSnapshot({ skipNetwork: true });
         const initial = {
-          tab: typeof args.tab === 'string' ? args.tab : 'discover',
-          query: typeof args.query === 'string' ? args.query : '',
-          category: typeof args.category === 'string' ? args.category : 'all',
+          tab: parsed.data.tab ?? 'discover',
+          query: parsed.data.query ?? '',
+          category: parsed.data.category ?? 'all',
         };
         const structured = { ...sliceSnapshotForApp(snapshot), initial };
         return {
@@ -529,36 +652,44 @@ export function createMarketMcpServer(service: MarketService): Server {
         };
       }
 
-      // --- 2. market_manager (Model Tool) ---
-      if (toolName === 'market_manager') {
-        const action = String(args.action ?? '');
-        switch (action) {
+      // --- 2. market_query (Read-Only Model Tool) ---
+      if (toolName === 'market_query') {
+        const parsed = MarketQueryArgsSchema.safeParse(args);
+        if (!parsed.success) {
+          return errJson('INVALID_ARGUMENT', formatZodError(parsed.error));
+        }
+        const a = parsed.data;
+        switch (a.action) {
           case 'search': {
+            const clampedLimit = Math.min(50, Math.max(1, a.limit ?? 20));
             const res = await service.searchCatalog({
-              query: typeof args.query === 'string' ? args.query : undefined,
-              category: typeof args.category === 'string' ? args.category : undefined,
-              sourceId: typeof args.source_id === 'string' ? args.source_id : undefined,
-              sort: typeof args.sort === 'string' ? (args.sort as 'stars' | 'downloads' | 'newest' | 'name') : undefined,
-              limit: typeof args.limit === 'number' ? args.limit : 20,
+              query: a.query,
+              category: a.category,
+              sourceId: a.source_id,
+              sort: a.sort,
+              limit: clampedLimit,
             });
-            return okJson(res);
+            return okModelJson({ items: res.items, total: res.total });
           }
           case 'find_plugin': {
+            const clampedLimit = Math.min(30, Math.max(1, a.limit ?? 10));
             const res = await service.searchCatalog({
-              query: String(args.query ?? ''),
+              query: a.query ?? '',
               natural: true,
-              limit: typeof args.limit === 'number' ? args.limit : 10,
+              limit: clampedLimit,
             });
-            return okJson(res);
+            // Avoid duplicating full plugin objects across both `items` and `matches`
+            return okModelJson({ matches: res.matches ?? [], total: res.total });
           }
           case 'recommend': {
-            const recs = await service.getRecommendations(typeof args.limit === 'number' ? args.limit : 6);
-            return okJson({ recommendations: recs });
+            const clampedLimit = Math.min(20, Math.max(1, a.limit ?? 6));
+            const recs = await service.getRecommendations(clampedLimit);
+            return okModelJson({ recommendations: recs });
           }
           case 'list_installed': {
             const cat = await service.loadCatalog({ skipNetwork: true });
             const installed = service.getInstalled(cat.plugins);
-            return okJson({
+            return okModelJson({
               pluginsDir: service.store.pluginsDir,
               count: installed.length,
               plugins: installed.map((p) => ({
@@ -568,21 +699,21 @@ export function createMarketMcpServer(service: MarketService): Server {
             });
           }
           case 'inspect': {
-            const target = String(args.target ?? '').trim().toLowerCase();
+            const target = (a.target ?? '').trim().toLowerCase();
             if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
             const cat = await service.loadCatalog({ skipNetwork: false });
             const installed = service.getInstalled(cat.plugins);
             const inst = installed.find((p) => p.dir.toLowerCase() === target || p.name.toLowerCase() === target);
             const catEntry = cat.plugins.find((p) => p.id.toLowerCase() === target || p.name.toLowerCase() === target);
-            if (!inst && !catEntry) return errJson('NOT_FOUND', `Plugin "${args.target}" not found`);
-            return okJson({
+            if (!inst && !catEntry) return errJson('NOT_FOUND', `Plugin "${a.target}" not found`);
+            return okModelJson({
               installed: inst ? { ...inst, customizationLink: `[${inst.name}](customization://${inst.dir})` } : null,
               catalog: catEntry ?? null,
             });
           }
           case 'check_updates': {
             const updates = await service.checkUpdates(false);
-            return okJson({
+            return okModelJson({
               totalChecked: updates.length,
               updatesAvailable: updates.filter((u) => u.updateAvailable && !u.dismissed).length,
               updates,
@@ -590,222 +721,258 @@ export function createMarketMcpServer(service: MarketService): Server {
           }
           case 'diagnose': {
             const report = await service.runDiagnose(true);
-            return okJson(report);
+            return okModelJson(report);
           }
+          case 'compatibility': {
+            const target = (a.target ?? '').trim();
+            if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
+            return okModelJson(await service.checkCompatibility(target));
+          }
+          case 'backup_export': {
+            return okModelJson(service.exportBackup());
+          }
+          case 'export_logs': {
+            const locale = service.store.getState().settings.locale;
+            return okModelJson({ log: service.store.exportRedactedLog(MARKET_VERSION, locale) });
+          }
+          case 'list_groups': {
+            const st = service.store.getState();
+            return okModelJson({ groups: st.groups, groupOrder: st.groupOrder });
+          }
+          case 'list_favorites': {
+            return okModelJson({ favorites: service.store.getState().favorites });
+          }
+          case 'list_catalogs': {
+            const cat = await service.loadCatalog({ skipNetwork: true });
+            return okModelJson({ sources: cat.sources, userCatalogs: service.store.getState().userCatalogs });
+          }
+          case 'list_snapshots': {
+            return okModelJson({ snapshots: service.listSnapshots() });
+          }
+          case 'list_presets': {
+            return okModelJson({ presets: service.listPresets() });
+          }
+          case 'preview_backup_restore': {
+            if (!a.backup_json) return errJson('INVALID_ARGUMENT', 'backup_json is required');
+            return okModelJson(service.previewBackupRestore(a.backup_json));
+          }
+          case 'preview_preset': {
+            const idOrName = (a.preset_id ?? a.preset_name ?? '').trim();
+            if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
+            return okModelJson(service.previewPreset(idOrName));
+          }
+        }
+      }
+
+      // --- 3. market_manage (Write Model Tool) ---
+      if (toolName === 'market_manage') {
+        const parsed = MarketManageArgsSchema.safeParse(args);
+        if (!parsed.success) {
+          return errJson('INVALID_ARGUMENT', formatZodError(parsed.error));
+        }
+        const a = parsed.data;
+        switch (a.action) {
           case 'install': {
-            const sourceKind = String(args.source_kind ?? 'catalog') as InstallSourceKind;
-            const spec = String(args.spec ?? args.target ?? '').trim();
+            const sourceKind: InstallSourceKind = a.source_kind ?? 'catalog';
+            const spec = (a.spec ?? a.target ?? '').trim();
             if (!spec) return errJson('INVALID_ARGUMENT', 'spec (or target) is required');
             const out = await service.install({
               sourceKind,
               spec,
-              targetDir: typeof args.target_dir === 'string' ? args.target_dir : undefined,
-              linkLocal: args.link_local === true,
-              allowLifecycleScripts: args.allow_scripts === true,
+              targetDir: a.target_dir,
+              linkLocal: a.link_local === true,
+              allowLifecycleScripts: a.allow_scripts,
               requireConfirm: true,
-              challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+              challengeId: a.challenge_id,
             });
-            return okJson(out);
+            return okModelJson(out);
           }
           case 'update': {
-            const target = String(args.target ?? '').trim();
+            const target = (a.target ?? '').trim();
             if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
             const out = await service.updatePlugin(target, {
               requireConfirm: true,
-              challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+              challengeId: a.challenge_id,
             });
-            return okJson(out);
+            return okModelJson(out);
           }
           case 'uninstall': {
-            const target = String(args.target ?? '').trim();
+            const target = (a.target ?? '').trim();
             if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
             const out = service.uninstall(target, {
               requireConfirm: true,
-              challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+              challengeId: a.challenge_id,
             });
-            return okJson(out);
+            return okModelJson(out);
           }
           case 'clean_orphans': {
-            const out = service.cleanOrphans(true, typeof args.challenge_id === 'string' ? args.challenge_id : undefined);
-            return okJson(out);
+            const out = service.cleanOrphans(true, a.challenge_id);
+            return okModelJson(out);
           }
           case 'manage_groups': {
-            const op = String(args.group_op ?? 'list');
+            const op = a.group_op ?? 'list';
             if (op === 'list') {
               const st = service.store.getState();
-              return okJson({ groups: st.groups, groupOrder: st.groupOrder });
+              return okModelJson({ groups: st.groups, groupOrder: st.groupOrder });
             }
-            if (op === 'create') return okJson(service.store.createGroup(String(args.group_name ?? '')));
+            if (op === 'create') return okModelJson(service.store.createGroup(a.group_name ?? ''));
             if (op === 'rename') {
-              return okJson(service.store.renameGroup(String(args.group_name ?? ''), String(args.new_group_name ?? '')));
+              return okModelJson(service.store.renameGroup(a.group_name ?? '', a.new_group_name ?? ''));
             }
-            if (op === 'delete') return okJson(service.store.deleteGroup(String(args.group_name ?? '')));
+            if (op === 'delete') return okModelJson(service.store.deleteGroup(a.group_name ?? ''));
             if (op === 'assign') {
-              const g = typeof args.group_name === 'string' && args.group_name.trim() ? args.group_name.trim() : null;
-              return okJson(service.store.assignPluginToGroup(String(args.target ?? ''), g));
+              const g = a.group_name && a.group_name.trim() ? a.group_name.trim() : null;
+              return okModelJson(service.store.assignPluginToGroup(a.target ?? '', g));
             }
             if (op === 'set_members') {
-              const members = Array.isArray(args.members) ? args.members.map(String) : [];
-              return okJson(service.store.setGroupMembers(String(args.group_name ?? ''), members));
+              return okModelJson(service.store.setGroupMembers(a.group_name ?? '', a.members ?? []));
             }
-            return errJson('INVALID_ARGUMENT', `Unknown group_op: ${op}`);
+            return errJson('INVALID_ARGUMENT', `Unknown group_op: ${String(op)}`);
           }
           case 'manage_favorites': {
-            const target = typeof args.target === 'string' ? args.target.trim() : '';
-            if (!target) return okJson({ favorites: service.store.getState().favorites });
-            return okJson(service.store.toggleFavorite(target));
+            const target = (a.target ?? '').trim();
+            if (!target) return okModelJson({ favorites: service.store.getState().favorites });
+            return okModelJson(service.store.toggleFavorite(target));
           }
           case 'set_note': {
-            const target = String(args.target ?? '').trim();
+            const target = (a.target ?? '').trim();
             if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
-            const notes = service.store.setNote(target, typeof args.note === 'string' ? args.note : '');
-            return okJson({ notes });
+            const notes = service.store.setNote(target, a.note ?? '');
+            return okModelJson({ notes });
           }
           case 'catalogs': {
-            const op = String(args.catalog_op ?? 'list');
+            const op = a.catalog_op ?? 'list';
             if (op === 'list') {
               const cat = await service.loadCatalog({ skipNetwork: true });
-              return okJson({ sources: cat.sources, userCatalogs: service.store.getState().userCatalogs });
+              return okModelJson({ sources: cat.sources, userCatalogs: service.store.getState().userCatalogs });
             }
             if (op === 'refresh') {
               const cat = await service.loadCatalog({ forceRefresh: true, skipNetwork: false });
-              return okJson({ sources: cat.sources, totalPlugins: cat.plugins.length });
+              return okModelJson({ sources: cat.sources, totalPlugins: cat.plugins.length });
             }
             if (op === 'add') {
               const res = service.store.addUserCatalog({
-                id: typeof args.catalog_id === 'string' ? args.catalog_id : undefined,
-                url: typeof args.catalog_url === 'string' ? args.catalog_url : undefined,
-                file: typeof args.catalog_file === 'string' ? args.catalog_file : undefined,
+                id: a.catalog_id,
+                url: a.catalog_url,
+                file: a.catalog_file,
               });
               service.catalog.invalidate();
-              return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed to add catalog');
+              return res.ok ? okModelJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed to add catalog');
             }
             if (op === 'remove') {
-              const res = service.store.removeUserCatalog(String(args.catalog_id ?? ''));
+              const res = service.store.removeUserCatalog(a.catalog_id ?? '');
               service.catalog.invalidate();
-              return res.ok ? okJson(res) : errJson('NOT_FOUND', res.error ?? 'Catalog not found');
+              return res.ok ? okModelJson(res) : errJson('NOT_FOUND', res.error ?? 'Catalog not found');
             }
             if (op === 'toggle') {
-              const res = service.store.toggleUserCatalog(String(args.catalog_id ?? ''), args.enabled !== false);
+              const res = service.store.toggleUserCatalog(a.catalog_id ?? '', a.enabled !== false);
               service.catalog.invalidate();
-              return res.ok ? okJson(res) : errJson('NOT_FOUND', res.error ?? 'Catalog not found');
+              return res.ok ? okModelJson(res) : errJson('NOT_FOUND', res.error ?? 'Catalog not found');
             }
-            return errJson('INVALID_ARGUMENT', `Unknown catalog_op: ${op}`);
-          }
-          case 'backup_export': {
-            return okJson(service.exportBackup());
+            return errJson('INVALID_ARGUMENT', `Unknown catalog_op: ${String(op)}`);
           }
           case 'backup_restore': {
-            if (!args.backup_json) return errJson('INVALID_ARGUMENT', 'backup_json is required');
-            if (args.apply === true) {
-              const res = service.restoreBackup(args.backup_json, {
-                requireConfirm: true,
-                challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
-              });
-              return okJson(res);
+            if (!a.backup_json) return errJson('INVALID_ARGUMENT', 'backup_json is required');
+            if (a.apply === false) {
+              return okModelJson(service.previewBackupRestore(a.backup_json));
             }
-            return okJson(service.previewBackupRestore(args.backup_json));
-          }
-          case 'compatibility': {
-            const target = String(args.target ?? '').trim();
-            if (!target) return errJson('INVALID_ARGUMENT', 'target is required');
-            return okJson(await service.checkCompatibility(target));
+            const res = service.restoreBackup(a.backup_json, {
+              requireConfirm: true,
+              challengeId: a.challenge_id,
+            });
+            return okModelJson(res);
           }
           case 'snapshots': {
-            const op = String(args.snapshot_op ?? 'list');
+            const op = a.snapshot_op ?? 'list';
             if (op === 'list') {
-              return okJson({ snapshots: service.listSnapshots() });
+              return okModelJson({ snapshots: service.listSnapshots() });
             }
             if (op === 'create') {
-              const snap = service.createSnapshot(typeof args.reason === 'string' ? args.reason : 'manual');
-              return okJson({ snapshot: snap });
+              const snap = service.createSnapshot(a.reason ?? 'manual');
+              return okModelJson({ snapshot: snap });
             }
             if (op === 'delete') {
-              const id = String(args.snapshot_id ?? '').trim();
+              const id = (a.snapshot_id ?? '').trim();
               if (!id) return errJson('INVALID_ARGUMENT', 'snapshot_id is required');
-              return okJson({ deleted: service.deleteSnapshot(id) });
+              return okModelJson({ deleted: service.deleteSnapshot(id) });
             }
             if (op === 'rollback') {
-              const id = String(args.snapshot_id ?? '').trim();
+              const id = (a.snapshot_id ?? '').trim();
               if (!id) return errJson('INVALID_ARGUMENT', 'snapshot_id is required');
-              return okJson(
+              return okModelJson(
                 service.rollbackSnapshot(id, {
                   requireConfirm: true,
-                  challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+                  challengeId: a.challenge_id,
                 }),
               );
             }
-            return errJson('INVALID_ARGUMENT', `Unknown snapshot_op: ${op}`);
+            return errJson('INVALID_ARGUMENT', `Unknown snapshot_op: ${String(op)}`);
           }
           case 'presets': {
-            const op = String(args.preset_op ?? 'list');
+            const op = a.preset_op ?? 'list';
             if (op === 'list') {
-              return okJson({ presets: service.listPresets() });
+              return okModelJson({ presets: service.listPresets() });
             }
             if (op === 'save') {
-              const name = String(args.preset_name ?? '').trim();
+              const name = (a.preset_name ?? '').trim();
               if (!name) return errJson('INVALID_ARGUMENT', 'preset_name is required');
-              const selectedDirs = Array.isArray(args.members) ? args.members.map(String) : undefined;
-              return okJson({
+              return okModelJson({
                 preset: service.savePreset({
                   name,
-                  description: typeof args.description === 'string' ? args.description : undefined,
-                  selectedDirs,
+                  description: a.description,
+                  selectedDirs: a.members,
                 }),
               });
             }
             if (op === 'preview') {
-              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              const idOrName = (a.preset_id ?? a.preset_name ?? '').trim();
               if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
-              return okJson(service.previewPreset(idOrName));
+              return okModelJson(service.previewPreset(idOrName));
             }
             if (op === 'apply') {
-              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              const idOrName = (a.preset_id ?? a.preset_name ?? '').trim();
               if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
-              return okJson(
+              return okModelJson(
                 service.prepareApplyPreset(idOrName, {
                   requireConfirm: true,
-                  challengeId: typeof args.challenge_id === 'string' ? args.challenge_id : undefined,
+                  challengeId: a.challenge_id,
                 }),
               );
             }
             if (op === 'delete') {
-              const idOrName = String(args.preset_id ?? args.preset_name ?? '').trim();
+              const idOrName = (a.preset_id ?? a.preset_name ?? '').trim();
               if (!idOrName) return errJson('INVALID_ARGUMENT', 'preset_id or preset_name is required');
-              return okJson({ deleted: service.deletePreset(idOrName) });
+              return okModelJson({ deleted: service.deletePreset(idOrName) });
             }
-            return errJson('INVALID_ARGUMENT', `Unknown preset_op: ${op}`);
+            return errJson('INVALID_ARGUMENT', `Unknown preset_op: ${String(op)}`);
           }
           case 'self_update': {
-            const ch = asChannel(args.channel) ?? undefined;
-            if (ch && args.apply === true) {
+            const ch = asChannel(a.channel) ?? undefined;
+            if (ch && a.apply === true) {
               service.store.patchSettings({ updateChannel: ch });
             }
-            return okJson(await service.checkSelfUpdate({ channelOverride: ch }));
+            return okModelJson(await service.checkSelfUpdate({ channelOverride: ch }));
           }
-          case 'export_logs': {
-            const locale = service.store.getState().settings.locale;
-            return okJson({ log: service.store.exportRedactedLog(MARKET_VERSION, locale) });
-          }
-          default:
-            return errJson('INVALID_ACTION', `Unknown market_manager action: ${action}`);
         }
       }
 
-      // --- 3. App-Only Tools ---
+      // --- 4. App-Only Tools ---
       if (toolName === 'app_state') {
         const op = String(args.op ?? 'get');
         if (op === 'get') {
-          return okJson(sliceSnapshotForApp(await service.getSnapshot({ skipNetwork: false })));
+          return okAppJson(sliceSnapshotForApp(await service.getSnapshot({ skipNetwork: false })));
         }
         if (op === 'refresh_catalog') {
-          return okJson(sliceSnapshotForApp(await service.getSnapshot({ forceRefreshCatalog: true, skipNetwork: false })));
+          return okAppJson(
+            sliceSnapshotForApp(await service.getSnapshot({ forceRefreshCatalog: true, skipNetwork: false })),
+          );
         }
         if (op === 'patch_settings') {
           const patch = (args.patch ?? {}) as Partial<MarketSettings>;
           const prev = service.store.getState().settings;
           const next = service.store.patchSettings(patch);
           if (
+            prev.githubProxy !== next.githubProxy ||
             prev.enableNpmDiscovery !== next.enableNpmDiscovery ||
             prev.npmRegistry !== next.npmRegistry ||
             prev.region !== next.region
@@ -818,21 +985,21 @@ export function createMarketMcpServer(service: MarketService): Server {
           if (prev.webdavAutoBackupIntervalHours !== next.webdavAutoBackupIntervalHours) {
             service.reconfigureWebdavAutoBackupScheduler();
           }
-          return okJson({ settings: next, effectiveChannel: service.getEffectiveChannel() });
+          return okAppJson({ settings: next, effectiveChannel: service.getEffectiveChannel() });
         }
         if (op === 'probe_region') {
-          return okJson(await service.probeRegion({ apply: true }));
+          return okAppJson(await service.probeRegion({ apply: true }));
         }
         if (op === 'check_self_update') {
           const ch = asChannel(args.channel) ?? undefined;
-          return okJson(await service.checkSelfUpdate({ channelOverride: ch }));
+          return okAppJson(await service.checkSelfUpdate({ channelOverride: ch }));
         }
         if (op === 'export_logs') {
           const locale = service.store.getState().settings.locale;
-          return okJson({ log: service.store.exportRedactedLog(MARKET_VERSION, locale) });
+          return okAppJson({ log: service.store.exportRedactedLog(MARKET_VERSION, locale) });
         }
         if (op === 'audit_tail') {
-          return okJson({ entries: service.store.readAuditTail(typeof args.limit === 'number' ? args.limit : 50) });
+          return okAppJson({ entries: service.store.readAuditTail(typeof args.limit === 'number' ? args.limit : 50) });
         }
       }
 
@@ -847,14 +1014,17 @@ export function createMarketMcpServer(service: MarketService): Server {
             natural: op === 'find' || args.natural === true,
             limit: typeof args.limit === 'number' ? args.limit : 100,
           });
-          return okJson(res);
+          return okAppJson(res);
         }
         if (op === 'catalog_page') {
           const cat = await service.loadCatalog({ skipNetwork: true });
           const offset = Math.max(0, typeof args.offset === 'number' ? Math.floor(args.offset) : 0);
-          const limit = Math.min(500, Math.max(1, typeof args.limit === 'number' ? Math.floor(args.limit) : APP_CATALOG_PAGE_SIZE));
+          const limit = Math.min(
+            500,
+            Math.max(1, typeof args.limit === 'number' ? Math.floor(args.limit) : APP_CATALOG_PAGE_SIZE),
+          );
           const items = cat.plugins.slice(offset, offset + limit);
-          return okJson({
+          return okAppJson({
             items,
             offset,
             total: cat.plugins.length,
@@ -863,12 +1033,12 @@ export function createMarketMcpServer(service: MarketService): Server {
         }
         if (op === 'recommend') {
           const recs = await service.getRecommendations(typeof args.limit === 'number' ? args.limit : 6);
-          return okJson({ recommendations: recs });
+          return okAppJson({ recommendations: recs });
         }
         if (op === 'readme') {
           const pluginId = String(args.pluginId ?? '');
           const loc = args.locale === 'en' ? 'en' : args.locale === 'zh' ? 'zh' : undefined;
-          return okJson(await service.getPluginReadme(pluginId, { locale: loc }));
+          return okAppJson(await service.getPluginReadme(pluginId, { locale: loc }));
         }
       }
 
@@ -880,14 +1050,15 @@ export function createMarketMcpServer(service: MarketService): Server {
             spec: String(args.spec ?? ''),
             targetDir: typeof args.targetDir === 'string' ? args.targetDir : undefined,
             linkLocal: args.linkLocal === true,
-            allowLifecycleScripts: args.allowLifecycleScripts === true,
+            allowLifecycleScripts:
+              typeof args.allowLifecycleScripts === 'boolean' ? args.allowLifecycleScripts : undefined,
             requireConfirm: false,
           });
-          return okJson(out);
+          return okAppJson(out);
         }
         if (op === 'update') {
           const out = await service.updatePlugin(String(args.dir ?? ''), { requireConfirm: false });
-          return okJson(out);
+          return okAppJson(out);
         }
         if (op === 'update_all') {
           const updates = await service.checkUpdates(false);
@@ -901,61 +1072,61 @@ export function createMarketMcpServer(service: MarketService): Server {
               results.push({ dir: item.dir, ok: false, error: e instanceof Error ? e.message : String(e) });
             }
           }
-          return okJson({ results });
+          return okAppJson({ results });
         }
         if (op === 'uninstall') {
-          return okJson(service.uninstall(String(args.dir ?? ''), { requireConfirm: false }));
+          return okAppJson(service.uninstall(String(args.dir ?? ''), { requireConfirm: false }));
         }
         if (op === 'check_updates') {
           const updates = await service.checkUpdates(false);
-          return okJson({ updates });
+          return okAppJson({ updates });
         }
         if (op === 'dismiss_update') {
           service.store.dismissUpdate(String(args.dir ?? ''), String(args.version ?? ''));
-          return okJson({ dismissed: true });
+          return okAppJson({ dismissed: true });
         }
         if (op === 'changelog') {
-          return okJson(await service.getPluginChangelog(String(args.dir ?? '')));
+          return okAppJson(await service.getPluginChangelog(String(args.dir ?? '')));
         }
         if (op === 'check_compatibility') {
-          return okJson(await service.checkCompatibility(String(args.target ?? args.dir ?? '')));
+          return okAppJson(await service.checkCompatibility(String(args.target ?? args.dir ?? '')));
         }
       }
 
       if (toolName === 'app_organize') {
         const op = String(args.op ?? '');
         if (op === 'toggle_favorite') {
-          return okJson(service.store.toggleFavorite(String(args.pluginId ?? '')));
+          return okAppJson(service.store.toggleFavorite(String(args.pluginId ?? '')));
         }
         if (op === 'prune_favorites') {
           const cat = await service.loadCatalog({ skipNetwork: true });
           const valid = new Set(cat.plugins.map((p) => p.id));
-          return okJson({ removed: service.store.pruneFavorites(valid) });
+          return okAppJson({ removed: service.store.pruneFavorites(valid) });
         }
         if (op === 'set_note') {
-          return okJson({ notes: service.store.setNote(String(args.dir ?? ''), String(args.note ?? '')) });
+          return okAppJson({ notes: service.store.setNote(String(args.dir ?? ''), String(args.note ?? '')) });
         }
         if (op === 'create_group') {
           const res = service.store.createGroup(String(args.name ?? ''));
-          return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
         }
         if (op === 'rename_group') {
           const res = service.store.renameGroup(String(args.name ?? ''), String(args.newName ?? ''));
-          return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
         }
         if (op === 'delete_group') {
           const res = service.store.deleteGroup(String(args.name ?? ''));
-          return res.ok ? okJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
         }
         if (op === 'assign_group') {
           const g = typeof args.groupName === 'string' && args.groupName.trim() ? args.groupName.trim() : null;
           const res = service.store.assignPluginToGroup(String(args.dir ?? ''), g);
-          return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
         }
         if (op === 'set_group_members') {
           const members = Array.isArray(args.members) ? args.members.map(String) : [];
           const res = service.store.setGroupMembers(String(args.name ?? ''), members);
-          return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
         }
         if (op === 'add_catalog') {
           const res = service.store.addUserCatalog({
@@ -964,17 +1135,17 @@ export function createMarketMcpServer(service: MarketService): Server {
             file: typeof args.file === 'string' ? args.file : undefined,
           });
           service.catalog.invalidate();
-          return res.ok ? okJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('INVALID_ARGUMENT', res.error ?? 'Failed');
         }
         if (op === 'remove_catalog') {
           const res = service.store.removeUserCatalog(String(args.id ?? ''));
           service.catalog.invalidate();
-          return res.ok ? okJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
         }
         if (op === 'toggle_catalog') {
           const res = service.store.toggleUserCatalog(String(args.id ?? ''), args.enabled !== false);
           service.catalog.invalidate();
-          return res.ok ? okJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
+          return res.ok ? okAppJson(res) : errJson('NOT_FOUND', res.error ?? 'Failed');
         }
       }
 
@@ -982,13 +1153,13 @@ export function createMarketMcpServer(service: MarketService): Server {
         const op = String(args.op ?? '');
         if (op === 'export') {
           const dirs = Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined;
-          return okJson({ backup: service.exportBackup(dirs) });
+          return okAppJson({ backup: service.exportBackup(dirs) });
         }
         if (op === 'preview') {
-          return okJson({ preview: service.previewBackupRestore(args.backup) });
+          return okAppJson({ preview: service.previewBackupRestore(args.backup) });
         }
         if (op === 'apply') {
-          return okJson(service.restoreBackup(args.backup, { requireConfirm: false }));
+          return okAppJson(service.restoreBackup(args.backup, { requireConfirm: false }));
         }
         if (op === 'webdav_push') {
           const customHeaders =
@@ -1003,7 +1174,7 @@ export function createMarketMcpServer(service: MarketService): Server {
             remember: args.remember === true,
             selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
           });
-          return okJson({ ...res, webdavStatus: service.getWebdavStatus() });
+          return okAppJson({ ...res, webdavStatus: service.getWebdavStatus() });
         }
         if (op === 'webdav_pull') {
           const customHeaders =
@@ -1017,30 +1188,30 @@ export function createMarketMcpServer(service: MarketService): Server {
             headers: customHeaders,
             remember: args.remember === true,
           });
-          return okJson({ ...res, webdavStatus: service.getWebdavStatus() });
+          return okAppJson({ ...res, webdavStatus: service.getWebdavStatus() });
         }
         if (op === 'webdav_secret_clear') {
-          return okJson({ webdavStatus: service.clearWebdavSecret() });
+          return okAppJson({ webdavStatus: service.clearWebdavSecret() });
         }
         if (op === 'snapshot_list') {
-          return okJson({ snapshots: service.listSnapshots() });
+          return okAppJson({ snapshots: service.listSnapshots() });
         }
         if (op === 'snapshot_create') {
-          return okJson({
+          return okAppJson({
             snapshot: service.createSnapshot(typeof args.reason === 'string' ? args.reason : 'manual'),
             snapshots: service.listSnapshots(),
           });
         }
         if (op === 'snapshot_rollback') {
           const res = service.rollbackSnapshot(String(args.id ?? ''), { requireConfirm: false });
-          return okJson({ ...res, snapshots: service.listSnapshots() });
+          return okAppJson({ ...res, snapshots: service.listSnapshots() });
         }
         if (op === 'snapshot_delete') {
           const deleted = service.deleteSnapshot(String(args.id ?? ''));
-          return okJson({ deleted, snapshots: service.listSnapshots() });
+          return okAppJson({ deleted, snapshots: service.listSnapshots() });
         }
         if (op === 'preset_list') {
-          return okJson({ presets: service.listPresets() });
+          return okAppJson({ presets: service.listPresets() });
         }
         if (op === 'preset_save') {
           const preset = service.savePreset({
@@ -1048,24 +1219,24 @@ export function createMarketMcpServer(service: MarketService): Server {
             description: typeof args.description === 'string' ? args.description : undefined,
             selectedDirs: Array.isArray(args.selectedDirs) ? args.selectedDirs.map(String) : undefined,
           });
-          return okJson({ preset, presets: service.listPresets() });
+          return okAppJson({ preset, presets: service.listPresets() });
         }
         if (op === 'preset_import') {
           const preset = service.importPreset(args.preset);
-          return okJson({ preset, presets: service.listPresets() });
+          return okAppJson({ preset, presets: service.listPresets() });
         }
         if (op === 'preset_delete') {
           const deleted = service.deletePreset(String(args.id ?? args.name ?? ''));
-          return okJson({ deleted, presets: service.listPresets() });
+          return okAppJson({ deleted, presets: service.listPresets() });
         }
         if (op === 'preset_preview') {
-          return okJson({ diff: service.previewPreset(String(args.id ?? args.name ?? '')) });
+          return okAppJson({ diff: service.previewPreset(String(args.id ?? args.name ?? '')) });
         }
         if (op === 'preset_prepare_apply') {
-          return okJson(service.prepareApplyPreset(String(args.id ?? args.name ?? ''), { requireConfirm: false }));
+          return okAppJson(service.prepareApplyPreset(String(args.id ?? args.name ?? ''), { requireConfirm: false }));
         }
         if (op === 'gist_push') {
-          return okJson(
+          return okAppJson(
             await service.gistPush({
               token: String(args.token ?? ''),
               gistId: typeof args.gistId === 'string' ? args.gistId : undefined,
@@ -1074,7 +1245,7 @@ export function createMarketMcpServer(service: MarketService): Server {
           );
         }
         if (op === 'gist_pull') {
-          return okJson(
+          return okAppJson(
             await service.gistPull({
               token: String(args.token ?? ''),
               gistId: String(args.gistId ?? ''),
@@ -1086,10 +1257,10 @@ export function createMarketMcpServer(service: MarketService): Server {
       if (toolName === 'app_diagnostics') {
         const op = String(args.op ?? 'scan');
         if (op === 'scan') {
-          return okJson(await service.runDiagnose(true));
+          return okAppJson(await service.runDiagnose(true));
         }
         if (op === 'clean_orphans') {
-          return okJson(service.cleanOrphans(false));
+          return okAppJson(service.cleanOrphans(false));
         }
       }
 
@@ -1113,27 +1284,17 @@ async function main() {
   void service.ensureAutoRegionProbed();
   service.reconfigureAutoUpdateScheduler();
   service.reconfigureWebdavAutoBackupScheduler();
-  for (const sig of ['SIGINT', 'SIGTERM'] as const) {
-    process.once(sig, () => {
-      service.stopAutoUpdateScheduler();
-      service.stopWebdavAutoBackupScheduler();
-    });
-  }
+
   const server = createMarketMcpServer(service);
+  setupGracefulShutdown(async () => {
+    service.stopAutoUpdateScheduler();
+    service.stopWebdavAutoBackupScheduler();
+    service.guard.dispose();
+    await server.close();
+  });
+
   const transport = new StdioServerTransport();
   await server.connect(transport);
-}
-
-function isDirectEntrypoint(argv1: string | undefined, metaUrl: string): boolean {
-  if (!argv1) return false;
-  const selfPath = fileURLToPath(metaUrl);
-  const resolvedArgv = path.resolve(argv1);
-  if (resolvedArgv === selfPath) return true;
-  try {
-    return fs.realpathSync(resolvedArgv) === fs.realpathSync(selfPath);
-  } catch {
-    return false;
-  }
 }
 
 if (isDirectEntrypoint(process.argv[1], import.meta.url)) {

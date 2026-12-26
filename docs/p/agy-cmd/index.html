@@ -15,7 +15,7 @@
 <meta property="og:title" content="agy-cmd (自动路由与防停机面板) — Google Antigravity Plugin · AGY Market">
 <meta property="og:description" content="Antigravity 桌面端/IDE 高阶能力自动路由插件（v2.16.4）：多智能体与 Swarm 隔离调度、Plan Mode 硬拦截、交付测试门禁、Stop 防停机自动续跑、右侧边栏面板与 SHA-256 在线自更新。">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-cmd/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"agy-cmd (自动路由与防停机面板)","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"2.16.4","description":"Antigravity 桌面端/IDE 高阶能力自动路由插件（v2.16.4）：多智能体与 Swarm 隔离调度、Plan Mode 硬拦截、交付测试门禁、Stop 防停机自动续跑、右侧边栏面板与 SHA-256 在线自更新。","url":"https://yawanaika.github.io/agy-market/p/agy-cmd/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"agy-cmd (自动路由与防停机面板)","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"2.18.4","description":"Antigravity 桌面端/IDE 高阶能力自动路由插件（v2.16.4）：多智能体与 Swarm 隔离调度、Plan Mode 硬拦截、交付测试门禁、Stop 防停机自动续跑、右侧边栏面板与 SHA-256 在线自更新。","url":"https://yawanaika.github.io/agy-market/p/agy-cmd/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CM</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/zou172866/Antigravity-agy-cmd/main/assets/logo.svg" alt="agy-cmd (自动路由与防停机面板)" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CM</span></div>
       <div>
         <h1>agy-cmd (自动路由与防停机面板)</h1>
-        <div class="powner">zou172866/agy-cmd · v2.16.4</div>
+        <div class="powner">zou172866/agy-cmd · v2.18.4</div>
       </div>
     </div>
 
@@ -112,12 +112,11 @@
 
     <div class="detail-box web-readme">
       <h2>README</h2>
-      <div class="prose" style="margin-top:.6rem;"><p>[简体中文](README.zh-CN.md) · <strong>English</strong></p>
+      <div class="prose" style="margin-top:.6rem;"><p><a href="https://github.com/zou172866/Antigravity-agy-cmd/blob/HEAD/README.zh-CN.md" rel="noopener" target="_blank">简体中文</a> · <strong>English</strong></p>
 <h2>agy-cmd</h2>
 <p><strong>Guardrail &amp; auto-router plugin for Google Antigravity Desktop / IDE: never stop on failing tests · fresh-perspective recovery · free-tier safe · no skipped approvals</strong></p>
-<p><a href="https://img.shields.io/badge/License-MIT-10b981.svg" rel="noopener" target="_blank">![License: MIT</a>](LICENSE) <a href="https://glama.ai/mcp/servers/zou172866/Antigravity-agy-cmd/badges/score.svg" rel="noopener" target="_blank">![Glama MCP</a>](https://glama.ai/mcp/servers/zou172866/Antigravity-agy-cmd) <a href="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zou172866/repo-traffic-archive/main/badges/Antigravity-agy-cmd.json" rel="noopener" target="_blank">![Clones</a>](https://github.com/zou172866/Antigravity-agy-cmd) <a href="https://img.shields.io/badge/Sponsor-❤_Support-ec4899.svg" rel="noopener" target="_blank">![Sponsor</a>](#sponsors--support) <a href="https://img.shields.io/badge/QQ_Group-1131633447-12B7F5.svg" rel="noopener" target="_blank">![QQ Group</a>](#community--custom-workflows) <a href="https://img.shields.io/badge/Custom_MCP_&amp;_Consulting-mr.prj%40qq.com-07c160.svg" rel="noopener" target="_blank">![Contact</a>](#community--custom-workflows)</p>
-<p>[Quick Install](#quick-install) · [How to Update](#how-to-update) · [Features](#features) · [Recent Updates](#recent-updates) · [Sponsors](#sponsors--support) · [Community &amp; Consulting](#community--custom-workflows) · <a href="https://github.com/zou172866/Antigravity-agy-dart" rel="noopener" target="_blank">Pair with agy-dart</a> · [CLI Management](#cli-management)</p>
-<p>---</p>
+<p>Quick Install · How to Update · Features · Recent Updates · Sponsors · Community &amp; Consulting · <a href="https://github.com/zou172866/Antigravity-agy-dart" rel="noopener" target="_blank">Pair with agy-dart</a> · CLI Management</p>
+<hr>
 <h3>Quick Install</h3>
 <p>Requires <strong>Google Antigravity Desktop</strong> and <strong>Node.js 20+</strong> (no Python). Run the pinned one-liner (verifies <code>SHA256SUMS.txt</code> before unpacking), then reload Antigravity:</p>
 <pre><code># Windows (PowerShell)
@@ -136,20 +135,20 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
 <ul><li><strong>Optional standalone MCP stdio server</strong> (for external MCP clients or registry inspection; not auto-mounted inside Antigravity Desktop so chat sessions incur zero `<code> prefix overhead): run </code>node mcp/server.mjs<code> from a Git clone (add </code>--sandbox-tmp<code> for isolated </code>/tmp` state).</li></ul>
 <h3>How to Update</h3>
 <p>Already using <code>agy-cmd</code>? Upgrade in place with either option below — <strong>no need to uninstall first; your retry caps, tier, gates, and custom check commands are preserved automatically</strong>:</p>
-<ul><li><strong>Option 1: One-click update in the side panel (Recommended)</strong>: Open the right-hand <strong>agy-cmd Auto-Router</strong> panel, click <strong>Check Update</strong>, and click <strong>Update Now</strong> when a newer version appears. Switch <strong>Auto / Official / CN Mirror</strong> if downloads are slow; background update checks are on by default, and <strong>Silent Auto-Update</strong> (same-major only) can be enabled on demand. Every manifest is verified with Ed25519 and every ZIP with SHA-256, with automatic rollback on failure.</li><li><strong>Option 2: Re-run the one-line install command</strong>: Run the pinned PowerShell or Shell one-liner from [Quick Install](#quick-install) again to upgrade in place, then reload Antigravity.</li><li><strong>Special setups &amp; fallbacks</strong>:</li><li><strong>Manual <code>git clone</code> install</strong>: When <code>.git</code> exists in <code>plugins/agy-cmd</code>, in-panel self-update disables itself to protect your checkout. Run <code>git pull</code> followed by <code>node skills/agy-cmd/scripts/setup-auto-router.mjs --install</code>.</li><li><strong><code>agy plugin install</code> / Marketplace</strong>: Update through Antigravity's built-in plugin manager.</li><li><strong>Offline update</strong>: Download the official ZIP and <code>SHA256SUMS.txt</code> from <a href="https://github.com/zou172866/Antigravity-agy-cmd/releases/latest" rel="noopener" target="_blank">GitHub Releases</a> and run the <code>--archive</code> / <code>--checksums</code> installer command in the collapsible install block above.</li><li><strong>Upgrading from <code>&lt;= v2.8.1</code></strong>: If an older in-panel updater reports <code>incomplete</code> when jumping across major changes, run Option 2's one-line installer once to catch up cleanly.</li></ul>
+<ul><li><strong>Option 1: One-click update in the side panel (Recommended)</strong>: Open the right-hand <strong>agy-cmd Auto-Router</strong> panel, click <strong>Check Update</strong>, and click <strong>Update Now</strong> when a newer version appears. Switch <strong>Auto / Official / CN Mirror</strong> if downloads are slow; background update checks are on by default, and <strong>Silent Auto-Update</strong> (same-major only) can be enabled on demand. Every manifest is verified with Ed25519 and every ZIP with SHA-256, with automatic rollback on failure.</li><li><strong>Option 2: Re-run the one-line install command</strong>: Run the pinned PowerShell or Shell one-liner from Quick Install again to upgrade in place, then reload Antigravity.</li><li><strong>Special setups &amp; fallbacks</strong>:</li><li><strong>Manual `git clone` install</strong>: When <code>.git</code> exists in <code>plugins/agy-cmd</code>, in-panel self-update disables itself to protect your checkout. Run <code>git pull</code> followed by <code>node skills/agy-cmd/scripts/setup-auto-router.mjs --install</code>.</li><li><strong>`agy plugin install` / Marketplace</strong>: Update through Antigravity's built-in plugin manager.</li><li><strong>Offline update</strong>: Download the official ZIP and <code>SHA256SUMS.txt</code> from <a href="https://github.com/zou172866/Antigravity-agy-cmd/releases/latest" rel="noopener" target="_blank">GitHub Releases</a> and run the <code>--archive</code> / <code>--checksums</code> installer command in the collapsible install block above.</li><li><strong>Upgrading from `&lt;= v2.8.1`</strong>: If an older in-panel updater reports <code>incomplete</code> when jumping across major changes, run Option 2's one-line installer once to catch up cleanly.</li></ul>
 <h3>Why agy-cmd?</h3>
-<p>Coding agents still announce &quot;all done&quot; on red tests, mask failures with <code>|| true</code> or weakened assertions, skip approval when read-only Plan Mode blocks disk writes, loop blindly on the same bug, or crash free accounts on paid-only commands. <strong><code>agy-cmd</code> runs silently in the background to prevent all of these:</strong></p>
+<p>Coding agents still announce &quot;all done&quot; on red tests, mask failures with <code>|| true</code> or weakened assertions, skip approval when read-only Plan Mode blocks disk writes, loop blindly on the same bug, or crash free accounts on paid-only commands. <strong>`agy-cmd` runs silently in the background to prevent all of these:</strong></p>
 <ul><li><strong>Scope-aware routing</strong>: small edits run straight through; ≥3 files or risky changes wait for a plan; batch and multi-module tasks match native workflows.</li><li><strong>Stop-hook auto-retry</strong>: failing tests or builds block early stop and keep the agent fixing until green or the retry cap hits.</li><li><strong>Anti-shortcut Integrity Guard &amp; Strict Delivery</strong>: blocks fake-green test masking, weakened assertions, executable stubs, and zero-edit false completions at zero extra quota; opt-in <strong>Strict Delivery Mode</strong> combines test gates with bounded independent blind review.</li><li><strong>Fresh-perspective recovery</strong>: repeated failures stop blind edits immediately—switching to read-only diagnosis on free tiers or Boost subagents on Pro / Ultra.</li><li><strong>Hard approval &amp; free-tier guards</strong>: forces inline plans and blocks <code>exit_plan_mode</code> bypasses in read-only Plan Mode, while keeping paid-only commands off by default.</li><li><strong>Plan-High / Execute-Light &amp; Sidecar panel</strong>: optionally delegates implementation to built-in 1× <code>self</code> (<code>flash</code> / <code>flash_lite</code>) behind a 6-dimension ROI gate, with live controls and verified self-updates in the right-hand panel.</li></ul>
 <h3>First Two Settings to Check</h3>
 <p>Open the right-hand <strong>agy-cmd Auto-Router</strong> panel (or click <code>sidecar://agy-cmd/panel/</code> in chat) to confirm:</p>
-<p>1. <strong>Auto-retry limit</strong>: <strong>Off (0)</strong>, <strong>Fixed count (1–50, default 3)</strong>, or <strong>Unlimited</strong>. 2. <strong>Account tier</strong>: Google AI Pro / Ultra subscribers can switch to <strong>Pro / Ultra</strong> to enable automatic Boost dispatch on hard debugging tasks (deadlocks, race conditions, memory leaks) and repeated failures. <strong>Use Boost after plan approval</strong> stays off by default; turning it on shows <code>[agy-cmd → 计划获批，自动 Boost]</code> and dispatches <code>DeepCoder</code> / <code>DeepInvestigator</code> once when you approve a plan (falling back cleanly on invocation error, deduplicated across background wakeups).</p>
+<ol><li><strong>Auto-retry limit</strong>: <strong>Off (0)</strong>, <strong>Fixed count (1–50, default 3)</strong>, or <strong>Unlimited</strong>.</li><li><strong>Account tier</strong>: Google AI Pro / Ultra subscribers can switch to <strong>Pro / Ultra</strong> to enable automatic Boost dispatch on hard debugging tasks (deadlocks, race conditions, memory leaks) and repeated failures. <strong>Use Boost after plan approval</strong> stays off by default; turning it on shows <code>[agy-cmd → 计划获批，自动 Boost]</code> and dispatches <code>DeepCoder</code> / <code>DeepInvestigator</code> once when you approve a plan (falling back cleanly on invocation error, deduplicated across background wakeups).</li></ol>
 <h3>Features</h3>
 <h4>1. Small tasks straight through, big changes planned first</h4>
-<ul><li><strong>1–2 files, explanations, or local lookups</strong>: responds directly with zero banners or popups.</li><li><strong>Ambiguous requests</strong>: asks focused multiple-choice questions on blocking gaps (batching independent questions) before writing code.</li><li><strong>3+ files or higher-risk edits</strong>: drafts a plan and waits for your approval. In read-only Plan Mode, it writes the plan inline and blocks silent bypasses. For non-colliding multi-module or 5+ batch writes on paid App tiers, the plan embeds admission, lane/shard ownership, and the approved track (<code>[agy-cmd → /swarm]</code> or <code>[agy-cmd → /run-workflow]</code>) so approval launches directly (manual <code>/swarm execute our plan</code> remains supported); ordinary plans with post-approval Boost enabled get a single Boost dispatch while keeping <code>Stop</code> auto-retry state intact across background wakeups.</li><li><strong>Focused side tasks &amp; batch checks</strong>: a self-contained investigation (such as tracing a call chain or checking a page) can go to one subagent. Checks across 5+ similar items run in batches by default; when a heavy candidate appears, the router checks tier on demand via <code>--tier --json</code>, and on paid App tiers read-only batch audits launch <code>/run-workflow</code> directly while write batches launch right after <code>/plan</code> approval.</li><li><strong>Independent lanes &amp; multi-day work</strong>: non-colliding multi-module edits, multi-lens read-only reviews, or Best-of-N comparisons on paid App tiers clear the negative veto gate and Pre-flight, then launch <code>swarm</code> directly via explicit <code>agy-cmd</code> skill authorization (reading <code>swarm_pane</code> first when available in the runtime skill list; read-only launches immediately, write launches right after <code>/plan</code> approval, backed by 6 playbooks, Gemini 4 model pairing, and a pre-launch checklist). Free tiers, IDE sessions, and tightly coupled edits stay in the main session / Orchestrator; single hard failures fit <code>/boost</code>, and multi-day milestone migrations fit <code>/teamwork</code>. Active <code>/swarm</code> sessions and workers (including forked workers) are isolated by hooks so board collaboration and prompt prefix caching stay intact. [Command matrix](skills/agy-cmd/references/desktop-commands-matrix.md) · [Multi-agent &amp; Swarm playbooks](skills/agy-cmd/references/multi-agent-playbooks.md)</li><li><strong>Live web pages &amp; interactive visuals</strong>: launches the built-in browser or interactive UI renderer automatically.</li><li><strong>Natural-language conversation compaction guidance</strong>: recognizes requests like &quot;compact this conversation&quot; or &quot;summarize and free up context&quot; with zero steady-state overhead, providing a copyable <code>/compact</code> or <code>/compact </code> command on supported App / CLI surfaces (avoiding redundant manual summaries while respecting the host boundary that plugins cannot auto-execute <code>/compact</code>), and falling back to a concise handoff summary / new-chat <code>@</code>-mention guide on IDE or disabled hosts.</li></ul>
+<ul><li><strong>1–2 files, explanations, or local lookups</strong>: responds directly with zero banners or popups.</li><li><strong>Ambiguous requests</strong>: asks focused multiple-choice questions on blocking gaps (batching independent questions) before writing code.</li><li><strong>3+ files or higher-risk edits</strong>: drafts a plan and waits for your approval. In read-only Plan Mode, it writes the plan inline and blocks silent bypasses. For non-colliding multi-module or 5+ batch writes on paid App tiers, the plan embeds admission, lane/shard ownership, and the approved track (<code>[agy-cmd → /swarm]</code> or <code>[agy-cmd → /run-workflow]</code>) so approval launches directly (manual <code>/swarm execute our plan</code> remains supported); ordinary plans with post-approval Boost enabled get a single Boost dispatch while keeping <code>Stop</code> auto-retry state intact across background wakeups.</li><li><strong>Focused side tasks &amp; batch checks</strong>: a self-contained investigation (such as tracing a call chain or checking a page) can go to one subagent. Checks across 5+ similar items run in batches by default; when a heavy candidate appears, the router checks tier on demand via <code>--tier --json</code>, and on paid App tiers read-only batch audits launch <code>/run-workflow</code> directly while write batches launch right after <code>/plan</code> approval.</li><li><strong>Independent lanes &amp; multi-day work</strong>: non-colliding multi-module edits, multi-lens read-only reviews, or Best-of-N comparisons on paid App tiers clear the negative veto gate and Pre-flight, then launch <code>swarm</code> directly via explicit <code>agy-cmd</code> skill authorization (reading <code>swarm_pane</code> first when available in the runtime skill list; read-only launches immediately, write launches right after <code>/plan</code> approval, backed by 6 playbooks, Gemini 4 model pairing, and a pre-launch checklist). Free tiers, IDE sessions, and tightly coupled edits stay in the main session / Orchestrator; single hard failures fit <code>/boost</code>, and multi-day milestone migrations fit <code>/teamwork</code>. Active <code>/swarm</code> sessions and workers (including forked workers) are isolated by hooks so board collaboration and prompt prefix caching stay intact. <a href="https://github.com/zou172866/Antigravity-agy-cmd/blob/HEAD/skills/agy-cmd/references/desktop-commands-matrix.md" rel="noopener" target="_blank">Command matrix</a> · <a href="https://github.com/zou172866/Antigravity-agy-cmd/blob/HEAD/skills/agy-cmd/references/multi-agent-playbooks.md" rel="noopener" target="_blank">Multi-agent &amp; Swarm playbooks</a></li><li><strong>Live web pages &amp; interactive visuals</strong>: launches the built-in browser or interactive UI renderer automatically.</li><li><strong>Natural-language conversation compaction guidance</strong>: recognizes requests like &quot;compact this conversation&quot; or &quot;summarize and free up context&quot; with zero steady-state overhead, providing a copyable <code>/compact</code> or <code>/compact </code> command on supported App / CLI surfaces (avoiding redundant manual summaries while respecting the host boundary that plugins cannot auto-execute <code>/compact</code>), and falling back to a concise handoff summary / new-chat <code>@</code>-mention guide on IDE or disabled hosts.</li></ul>
 <h4>2. Never stop while tests are failing</h4>
 <p>When you ask the agent to change code or fix a bug and verification fails, the <code>Stop</code> hook sends it back to investigate and fix until checks pass or your retry cap runs out.</p>
 <p>For stricter enforcement, enable <strong>Delivery Test Gate (run full tests before delivery)</strong> in the panel (off by default, available on all tiers). Whenever a turn makes substantive source edits:</p>
-<ul><li><strong>Custom verification command or detected project tests</strong>: the full check suite (single commands or <code>&amp;&amp;</code> chains like <code>npm run typecheck &amp;&amp; npm test</code>) must pass *after* the final edit before delivery. Missing checks trigger a reminder; failing checks loop within your retry budget. Unverified edits also carry over cleanly across <code>/compact</code> (skipping monorepo scopes that already passed and never reviving explicitly exempted turns).</li><li><strong>No project tests and no custom command</strong>: delivery is allowed conservatively without touching repo test setup, and the agent explicitly discloses missing test coverage at the end.</li><li><strong>One-turn bypass</strong>: add <code>skip tests</code> or <code>这次跳过测试</code> in your prompt to skip the gate for that turn.</li></ul>
+<ul><li><strong>Custom verification command or detected project tests</strong>: the full check suite (single commands or <code>&amp;&amp;</code> chains like <code>npm run typecheck &amp;&amp; npm test</code>) must pass <em>after</em> the final edit before delivery. Missing checks trigger a reminder; failing checks loop within your retry budget. Unverified edits also carry over cleanly across <code>/compact</code> (skipping monorepo scopes that already passed and never reviving explicitly exempted turns).</li><li><strong>No project tests and no custom command</strong>: delivery is allowed conservatively without touching repo test setup, and the agent explicitly discloses missing test coverage at the end.</li><li><strong>One-turn bypass</strong>: add <code>skip tests</code> or <code>这次跳过测试</code> in your prompt to skip the gate for that turn.</li></ul>
 <p>In free mode, implementing an approved plan with source edits and a missed project check can also trigger one check reminder within your existing retry budget. Documentation edits, cancellations, and pending approvals never trigger it.</p>
 <p>The hook lets the agent stop right away when:</p>
 <ul><li>You only asked a question or ran read-only inspection (e.g., &quot;why did this fail?&quot; or &quot;run tests to see&quot;).</li><li>The agent just presented a plan and is waiting for approval.</li><li>The agent stopped to ask for missing information.</li><li>You manually clicked Stop.</li></ul>
@@ -160,10 +159,75 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
 <ul><li><strong>Plan and quota</strong>: Google restricts <code>/boost</code> and <code>/teamwork</code> to paid tiers, while <code>/swarm</code> and <code>/run-workflow</code> are open on all App tiers. In free mode, <code>agy-cmd</code> runs sequentially by default to conserve weekly quota; you can still invoke the latter two explicitly in supported App sessions. In the IDE or unknown hosts, routing stays safely in the main session. <a href="https://antigravity.google/docs/boost/" rel="noopener" target="_blank">Boost and plan comparison</a> · <a href="https://antigravity.google/docs/dynamic-workflows/" rel="noopener" target="_blank">Dynamic Workflows</a></li><li><strong>Plan-High / Execute-Light 3-mode switch</strong>: keep your high-reasoning standalone main session for architecture and planning, then delegate implementation and tests to the built-in <code>self</code> subagent (<code>flash</code> or <code>flash_lite</code>, 1× standard quota—avoiding custom-agent quota premiums) only when a built-in 6-dimension ROI gate clears (auto-skips native Orchestrator, trivial micro-edits, and tight debug loops; dispatches multi-file work on price spread, auto single-file edits at XHigh ≥60k / standard ≥100k, and same-tier isolation only at ≥120k).</li><li><strong>Optional pre-plan cold review &amp; post-edit reconciliation</strong>: available on all tiers and off by default: (1) <strong>Pre-code plan cold review</strong> dispatches at most 1 round of the built-in read-only <code>research</code> subagent (1× standard quota, zero chat history) before ≥3-file/high-risk plan approval or light-executor dispatch to surface hidden assumptions, missing requirements, and boundary contradictions (say <code>skip plan review</code> or <code>跳过计划审查</code> to bypass for one turn); (2) <strong>Post-code blind review</strong> reconciles every approved plan clause against the actual diff (<code>已实现 / 遗漏 / 偏离原方案</code>) while preserving test-assertion weakening audits, raw terminal evidence checks, and <code>Stop</code>-phase invocation enforcement (prompting at most once if <code>research</code> was skipped); (3) <strong>External annotation revision guard</strong> accurately classifies structured rejection/redline feedback (such as Plannotator exports) as revision-requested instead of approved, preventing accidental light-executor or Boost dispatch. If <code>research</code> is unavailable, the main agent notes the skip without blocking.</li><li><strong>Stuck-loop circuit breaker</strong>: on free plans (or with Boost off), 3 consecutive command failures or 2 edit-fail cycles pause blind edits and switch to read-only root-cause diagnosis. With paid Boost enabled, explicit hard debugging tasks, 3 consecutive command failures, or 3 edit-fail cycles (leaving Orchestrator's native 2-failure planner hand-back room to self-heal) dispatch <code>DeepInvestigator</code> / <code>DeepCoder</code> while the main session verifies the fix.</li></ul>
 <p>Historical design &amp; architecture archive: <a href="https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.16.4/docs/research/multi-agent-routing-best-practices.md" rel="noopener" target="_blank">Routing research</a> · <a href="https://github.com/zou172866/Antigravity-agy-cmd/blob/v2.16.4/docs/proposals/free-tier-v2.3.md" rel="noopener" target="_blank">Free-tier v2.3 proposal</a></p>
 <h4>5. Sidecar panel &amp; verified self-updates</h4>
-<ul><li><strong>Instant controls</strong>: change retry caps, trigger scope, test gates, Integrity Guard, Strict Delivery Mode, update source, and plan tier in the right-hand <strong>agy-cmd</strong> panel with immediate effect.</li><li><strong>One-click verified updates</strong>: click <strong>Check Update</strong> in the panel header anytime for a live check and one-click upgrade (with CN mirror switching and automatic rollback; see [How to Update](#how-to-update)). Background auto-check is on by default (<code>--auto-update-check off</code> or <code>AGY_CMD_DISABLE_AUTO_UPDATE_CHECK=1</code> to disable); silent same-major auto-install is off by default.</li><li><strong>Restrained Star prompt</strong>: click <code>★ Star</code> in the header anytime. After 3 successful auto-retry saves, a single dismissible reminder appears once and never returns once resolved.</li><li><strong>Chat commands</strong>: ask directly in chat to set auto-retry to 5, enable Boost, or compare built-in Antigravity desktop slash commands.</li></ul>
+<ul><li><strong>Instant controls</strong>: change retry caps, trigger scope, test gates, Integrity Guard, Strict Delivery Mode, update source, and plan tier in the right-hand <strong>agy-cmd</strong> panel with immediate effect.</li><li><strong>One-click verified updates</strong>: click <strong>Check Update</strong> in the panel header anytime for a live check and one-click upgrade (with CN mirror switching and automatic rollback; see How to Update). Background auto-check is on by default (<code>--auto-update-check off</code> or <code>AGY_CMD_DISABLE_AUTO_UPDATE_CHECK=1</code> to disable); silent same-major auto-install is off by default.</li><li><strong>Restrained Star prompt</strong>: click <code>★ Star</code> in the header anytime. After 3 successful auto-retry saves, a single dismissible reminder appears once and never returns once resolved.</li><li><strong>Chat commands</strong>: ask directly in chat to set auto-retry to 5, enable Boost, or compare built-in Antigravity desktop slash commands.</li></ul>
 <h3>CLI Management</h3>
 <p>You can inspect and configure <code>agy-cmd</code> from the terminal with pure Node.js (<code>skills/agy-cmd/scripts/setup_auto_router.py</code> remains as a thin forwarding shim for legacy commands):</p>
-<pre><code></code></pre></div>
+<pre><code># Fast read-only query for plan tier, Boost flag, and configRev (no directory scan)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --tier --json
+
+# Inspect plugin, panel, hook, and retry status
+node skills/agy-cmd/scripts/setup-auto-router.mjs --status
+
+# Configure auto-retry limit (off / 1..50 / infinite) and trigger scope (smart / all_failures / goal_only)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry 5 --retry-scope smart
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-retry infinite
+
+# Switch account tier and toggle post-plan Boost / fallbacks
+node skills/agy-cmd/scripts/setup-auto-router.mjs --plan-tier free
+node skills/agy-cmd/scripts/setup-auto-router.mjs --plan-tier paid --boost on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --boost-after-plan-approval on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --free-fallback on --plan-fallback on
+
+# Reset cumulative auto-retry statistics without altering tier or Boost
+node skills/agy-cmd/scripts/setup-auto-router.mjs --reset-stats
+
+# Toggle Delivery Test Gate (off by default) and optionally configure a custom command
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-gate on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-cmd &quot;npm run typecheck &amp;&amp; npm test&quot;
+node skills/agy-cmd/scripts/setup-auto-router.mjs --delivery-test-gate off
+
+# Toggle Anti-Shortcut Integrity Guard (default on, 0 extra quota) &amp; Strict Delivery Mode (default off)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --integrity-guard on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --strict-delivery on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --strict-delivery off
+
+# Enable pre-code plan cold review (off by default; &lt;=1 round of built-in 1x research before approval or light-exec dispatch)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --pre-plan-review on
+
+# Enable one independent blind review (1x built-in research) after an approved plan or light-executor run on any tier (with approved plan-vs-diff clause reconciliation)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --free-plan-review on
+
+# Configure Plan-High / Execute-Light mode (off / plan_approved / auto) and built-in 1x self tier (flash / flash_lite)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor plan_approved --light-executor-model flash
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor auto --light-executor-model flash_lite
+node skills/agy-cmd/scripts/setup-auto-router.mjs --light-executor off
+
+# Toggle background automatic GitHub Releases check (on by default)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-check off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-check on
+
+# Opt in to silent same-major + Ed25519/SHA-256 auto-updates (off by default) and choose update source (auto / official / cn)
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-install on
+node skills/agy-cmd/scripts/setup-auto-router.mjs --auto-update-install off
+node skills/agy-cmd/scripts/setup-auto-router.mjs --update-source auto
+
+# Verify plugin bundle integrity and local sync
+node skills/agy-cmd/scripts/setup-auto-router.mjs --sync-check
+
+# Disable / remove plugin
+node skills/agy-cmd/scripts/setup-auto-router.mjs --remove</code></pre>
+<p>Run the full pure-Node test suite and strict plugin validation (works from both a source checkout and an extracted release ZIP root, with no Python required):</p>
+<pre><code>npm test
+agy plugin validate --strict .</code></pre>
+<p>Source-repository maintainer checks (<code>scripts/</code> is intentionally excluded from release ZIPs):</p>
+<pre><code>npm run version:check
+npm run prefix:budget
+npm run pack:release</code></pre>
+<hr>
+<h3>Recent Updates</h3>
+<p>See <a href="https://github.com/zou172866/Antigravity-agy-cmd/releases" rel="noopener" target="_blank">GitHub Releases</a> for full release history and verified packages.</p>
+<h4>v2.16.4</h4></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -183,8 +247,8 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
       <h2>Package Details</h2>
       <dl class="kv-list">
         <dt>Author</dt><dd>zou172866</dd>
-        <dt>Version</dt><dd>v2.16.4</dd>
-        <dt>Stars</dt><dd>★ 92</dd>
+        <dt>Version</dt><dd>v2.18.4</dd>
+        <dt>Stars</dt><dd>★ 98</dd>
         
         <dt>Listed</dt><dd>2026-12-10</dd>
         <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
@@ -202,9 +266,9 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-fast agy-fast ink-q agy-fast productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization agy shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">FA</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/INK-Q/agy-fast/main/assets/logo.svg" alt="agy-fast" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">FA</span></div>
     <div>
       <a class="pname" href="../../p/agy-fast/">agy-fast</a>
       <div class="powner">INK-Q/agy-fast</div>
@@ -212,11 +276,11 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
   </div>
   <p>Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 5,203</span><span>v0.3.5</span><span class="pc">Productivity</span></div>
+  <div class="pmeta"><span>★ 6,359</span><span>↓ 14,369</span><span>v0.4.0</span><span class="pc">Productivity</span></div>
 </li>
-<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="agy-memory agy-memory maxlws agy-memory memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">ME</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg" alt="agy-memory" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">ME</span></div>
     <div>
       <a class="pname" href="../../p/agy-memory/">agy-memory</a>
       <div class="powner">maxLWS/agy-memory</div>
@@ -224,11 +288,11 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
   </div>
   <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 9</span><span>↓ 625</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush antigravity-plugin-context-mode memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag gemini context-window bm25 rrf mcp model-context-protocol lifecycle-hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">CO</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg" alt="Context Mode" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
     <div>
       <a class="pname" href="../../p/context-mode/">Context Mode</a>
       <div class="powner">Domush/context-mode</div>
@@ -236,7 +300,7 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
   </div>
   <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 244</span><span>↓ 4,889</span><span>v2.2.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
   </ul>
 </section>
@@ -244,7 +308,7 @@ node ~/.agents/skills/agy-cmd/scripts/setup-auto-router.mjs --install --standalo
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>

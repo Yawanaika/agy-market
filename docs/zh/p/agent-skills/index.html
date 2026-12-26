@@ -15,7 +15,7 @@
 <meta property="og:title" content="agent-skills — Google Antigravity 插件 · AGY 插件市场">
 <meta property="og:description" content="Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/agent-skills/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"agent-skills","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.6.19","description":"Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.","url":"https://yawanaika.github.io/agy-market/zh/p/agent-skills/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"agent-skills","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.6.21","description":"Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.","url":"https://yawanaika.github.io/agy-market/zh/p/agent-skills/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">AG</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://avatars.githubusercontent.com/u/110953?v=4&amp;s=96" alt="agent-skills" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
       <div>
         <h1>agent-skills</h1>
-        <div class="powner">addyosmani/agent-skills · v0.6.19</div>
+        <div class="powner">addyosmani/agent-skills · v0.6.21</div>
       </div>
     </div>
 
@@ -121,14 +121,14 @@
  │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
  └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
   /spec          /plan          /build        /test         /review       /ship</code></pre>
-<p>---</p>
+<hr>
 <h3>Commands</h3>
 <p>10 slash commands that map to the development lifecycle. Each one activates the right skills automatically.</p>
-<p>| What you're doing | Command | Key principle | |-------------------|---------|---------------| | Define what to build | <code>/spec</code> | Spec before code | | Plan how to build it | <code>/plan</code> | Small, atomic tasks | | Build incrementally | <code>/build</code> | One slice at a time | | Prove it works | <code>/test</code> | Tests are proof | | Set the quality bar | <code>/constraints</code> | Decide it once, enforce it everywhere | | Review before merge | <code>/review</code> | Improve code health | | Audit web performance | <code>/webperf</code> | Measure before you optimize | | Audit accessibility | <code>/a11y</code> | Automation is a smoke test; manual verification completes the audit | | Simplify the code | <code>/code-simplify</code> | Clarity over cleverness | | Ship to production | <code>/ship</code> | Faster is safer |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">What you're doing</th><th style="text-align:left">Command</th><th style="text-align:left">Key principle</th></tr></thead><tbody><tr><td style="text-align:left">Define what to build</td><td style="text-align:left"><code>/spec</code></td><td style="text-align:left">Spec before code</td></tr><tr><td style="text-align:left">Plan how to build it</td><td style="text-align:left"><code>/plan</code></td><td style="text-align:left">Small, atomic tasks</td></tr><tr><td style="text-align:left">Build incrementally</td><td style="text-align:left"><code>/build</code></td><td style="text-align:left">One slice at a time</td></tr><tr><td style="text-align:left">Prove it works</td><td style="text-align:left"><code>/test</code></td><td style="text-align:left">Tests are proof</td></tr><tr><td style="text-align:left">Set the quality bar</td><td style="text-align:left"><code>/constraints</code></td><td style="text-align:left">Decide it once, enforce it everywhere</td></tr><tr><td style="text-align:left">Review before merge</td><td style="text-align:left"><code>/review</code></td><td style="text-align:left">Improve code health</td></tr><tr><td style="text-align:left">Audit web performance</td><td style="text-align:left"><code>/webperf</code></td><td style="text-align:left">Measure before you optimize</td></tr><tr><td style="text-align:left">Audit accessibility</td><td style="text-align:left"><code>/a11y</code></td><td style="text-align:left">Automation is a smoke test; manual verification completes the audit</td></tr><tr><td style="text-align:left">Simplify the code</td><td style="text-align:left"><code>/code-simplify</code></td><td style="text-align:left">Clarity over cleverness</td></tr><tr><td style="text-align:left">Ship to production</td><td style="text-align:left"><code>/ship</code></td><td style="text-align:left">Faster is safer</td></tr></tbody></table></div>
 <p>In Claude Code these install as plugin commands. Where a built-in command has the same name, as <code>/review</code> does, use the namespaced form: <code>/agent-skills:review</code>.</p>
-<p>Want fewer manual steps once the spec exists? <strong><code>/build auto</code></strong> generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping *between* tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.</p>
+<p>Want fewer manual steps once the spec exists? <strong>`/build auto`</strong> generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping <em>between</em> tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.</p>
 <p>Skills also activate automatically based on what you're doing — designing an API triggers <code>api-and-interface-design</code>, building UI triggers <code>frontend-ui-engineering</code>, and so on.</p>
-<p>---</p>
+<hr>
 <h3>Quick Start</h3>
 <p><strong>Fastest path — any agent, one command.</strong> The open <a href="https://github.com/vercel-labs/skills" rel="noopener" target="_blank">skills CLI</a> installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):</p>
 <pre><code>npx skills add addyosmani/agent-skills            # install all 26 skills
@@ -142,31 +142,59 @@ npx skills add addyosmani/agent-skills --skill test-driven-development   # red-g
 <p><strong>Marketplace install:</strong></p>
 <pre><code>/plugin marketplace add addyosmani/agent-skills
 /plugin install agent-skills@addy-agent-skills</code></pre>
-<p>&gt; <strong>SSH errors?</strong> The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account" rel="noopener" target="_blank">add your SSH key</a> or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step: &gt; ``<code>bash &gt; /plugin marketplace add https://github.com/addyosmani/agent-skills.git &gt; /plugin install agent-skills@addy-agent-skills &gt; </code>`<code> &gt; &gt; If </code>/plugin install<code> still fails with </code>git@github.com: Permission denied (publickey)<code> on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones: &gt; </code>`<code>bash &gt; git config --global url.&quot;https://github.com/&quot;.insteadOf git@github.com: &gt; </code>``</p>
+<blockquote><p><strong>SSH errors?</strong> The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account" rel="noopener" target="_blank">add your SSH key</a> or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step:</p><p>```bash</p><p>/plugin marketplace add https://github.com/addyosmani/agent-skills.git</p><p>/plugin install agent-skills@addy-agent-skills</p><p>```</p><p>If <code>/plugin install</code> still fails with <code>git@github.com: Permission denied (publickey)</code> on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones:</p><p>```bash</p><p>git config --global url.&quot;https://github.com/&quot;.insteadOf git@github.com:</p><p>```</p></blockquote>
 <p><strong>Local / development:</strong></p>
 <pre><code>git clone https://github.com/addyosmani/agent-skills.git
 claude --plugin-dir /path/to/agent-skills</code></pre>
 <p>Cursor</p>
-<p>Put workflow skills under <code>.cursor/skills/</code> (sync from <code>agent-skills/skills/</code>) and short policies in <code>.cursor/rules/*.mdc</code> — do not paste full skills into rules. Both directories live in your project; this repo does not ship a <code>.cursor/</code> folder. See [docs/cursor-setup.md](docs/cursor-setup.md).</p>
+<p>Put workflow skills under <code>.cursor/skills/</code> (sync from <code>agent-skills/skills/</code>) and short policies in <code>.cursor/rules/*.mdc</code> — do not paste full skills into rules. Both directories live in your project; this repo does not ship a <code>.cursor/</code> folder. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/cursor-setup.md" rel="noopener" target="_blank">docs/cursor-setup.md</a>.</p>
 <p>Antigravity CLI</p>
-<p>Install as a native plugin for skills and subagents. In affected Antigravity CLI releases, legacy command TOMLs are reported as converted but their wrapper commands are not discoverable; invoke the underlying namespaced skills directly. See [docs/antigravity-setup.md](docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility).</p>
+<p>Install as a native plugin for skills and subagents. In affected Antigravity CLI releases, legacy command TOMLs are reported as converted but their wrapper commands are not discoverable; invoke the underlying namespaced skills directly. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility" rel="noopener" target="_blank">docs/antigravity-setup.md</a>.</p>
 <p><strong>Install from the repo:</strong></p>
 <pre><code>agy plugin install https://github.com/addyosmani/agent-skills.git</code></pre>
 <p><strong>Install from a local clone:</strong></p>
 <pre><code>git clone https://github.com/addyosmani/agent-skills.git
 agy plugin install ./agent-skills</code></pre>
 <p>Gemini CLI</p>
-<p>Install as native skills for auto-discovery, or add to <code>GEMINI.md</code> for persistent context. See [docs/gemini-cli-setup.md](docs/gemini-cli-setup.md).</p>
+<p>Install as native skills for auto-discovery, or add to <code>GEMINI.md</code> for persistent context. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/gemini-cli-setup.md" rel="noopener" target="_blank">docs/gemini-cli-setup.md</a>.</p>
 <p><strong>Install from the repo:</strong></p>
 <pre><code>gemini skills install https://github.com/addyosmani/agent-skills.git --path skills</code></pre>
 <p><strong>Install from a local clone:</strong></p>
 <pre><code>gemini skills install ./agent-skills/skills/</code></pre>
 <p>Windsurf</p>
-<p>Add skill contents to your Windsurf rules configuration. See [docs/windsurf-setup.md](docs/windsurf-setup.md).</p>
+<p>Add skill contents to your Windsurf rules configuration. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/windsurf-setup.md" rel="noopener" target="_blank">docs/windsurf-setup.md</a>.</p>
 <p>OpenCode</p>
 <p>Copy skills to <code>.opencode/skills/</code> (or <code>~/.config/opencode/skills/</code>), add a project-local <code>AGENTS.md</code>, and use the built-in <code>skill</code> tool for agent-driven execution. Optional slash commands can be added under <code>.opencode/commands/</code>.</p>
-<p>See [docs/opencode-setup.md](docs/opencode-setup.md).</p>
-<p>GitHub Copilot</p></div>
+<p>See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/opencode-setup.md" rel="noopener" target="_blank">docs/opencode-setup.md</a>.</p>
+<p>GitHub Copilot</p>
+<p>Use agent definitions from <code>agents/</code> as Copilot personas and skill content in <code>.github/copilot-instructions.md</code>. The lifecycle slash commands (<code>/spec</code>, <code>/plan</code>, <code>/build</code>, <code>/test</code>, <code>/review</code>, <code>/ship</code>) are Claude Code commands and do not appear in Copilot; invoke the skills by name (<code>/spec-driven-development</code>, …) instead. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/copilot-setup.md" rel="noopener" target="_blank">docs/copilot-setup.md</a>.</p>
+<p>Using the standalone <code>copilot</code> CLI? Install it as a plugin — see <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/copilot-cli-setup.md" rel="noopener" target="_blank">docs/copilot-cli-setup.md</a>.</p>
+<p>Kiro IDE &amp; CLI Skills for Kiro reside under &quot;.kiro/skills/&quot; and can be stored under Project or Global level. Kiro also supports Agents.md. See Kiro docs at https://kiro.dev/docs/skills/</p>
+<p>Codex</p>
+<p>Install as a native Codex plugin (Codex CLI v0.122+):</p>
+<pre><code>codex plugin marketplace add addyosmani/agent-skills
+codex plugin add agent-skills@agent-skills</code></pre>
+<p>The first command registers the marketplace; the second installs the plugin. Codex reads the root <code>skills/</code> directory directly through <code>.codex-plugin/plugin.json</code>. Once installed, invoke skills in chat using <code>@</code> (e.g., <code>@spec-driven-development</code>). See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/codex-setup.md" rel="noopener" target="_blank">docs/codex-setup.md</a> for local installation and troubleshooting.</p>
+<p>Command Code</p>
+<p>Install natively with the built-in <code>cmd skills</code> command. Command Code clones the repo, discovers every <code>SKILL.md</code>, and installs into <code>.commandcode/skills/</code>:</p>
+<pre><code>cmd skills add addyosmani/agent-skills            # pick skills to install (project)
+cmd skills add addyosmani/agent-skills --global   # install for all projects (~/.commandcode/skills/)
+cmd skills add addyosmani/agent-skills -s spec-driven-development  # install a specific skill</code></pre>
+<p>Installed skills show up in the TUI slash menu, e.g. <code>/spec-driven-development</code>. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/commandcode-setup.md" rel="noopener" target="_blank">docs/commandcode-setup.md</a>.</p>
+<p>Other Agents</p>
+<p>Skills are plain Markdown - they work with any agent that accepts system prompts or instruction files. See <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/getting-started.md" rel="noopener" target="_blank">docs/getting-started.md</a>. Hosts that install the pack but aren't listed above are in <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/docs/other-hosts.md" rel="noopener" target="_blank">docs/other-hosts.md</a>.</p>
+<hr>
+<h3>Adoption</h3>
+<p>Already installed? How you roll the pack out depends on your codebase. The <strong>[Adoption Guide](docs/adoption-guide.md)</strong> covers two paths: the full lifecycle from day one for a greenfield project, or an incremental, verification-first rollout for an established codebase.</p>
+<hr>
+<h3>All 26 Skills</h3>
+<p>The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the <code>using-agent-skills</code> meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.</p>
+<h4>Meta - Discover which skill applies</h4>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Skill</th><th style="text-align:left">What It Does</th><th style="text-align:left">Use When</th></tr></thead><tbody><tr><td style="text-align:left"><a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/using-agent-skills/SKILL.md" rel="noopener" target="_blank">using-agent-skills</a></td><td style="text-align:left">Maps incoming work to the right skill workflow and defines shared operating rules</td><td style="text-align:left">Starting a session or deciding which skill applies</td></tr></tbody></table></div>
+<h4>Define - Clarify what to build</h4>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Skill</th><th style="text-align:left">What It Does</th><th style="text-align:left">Use When</th></tr></thead><tbody><tr><td style="text-align:left"><a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/interview-me/SKILL.md" rel="noopener" target="_blank">interview-me</a></td><td style="text-align:left">One-question-at-a-time interview that extracts what the user actually wants instead of what they think they should want, until ~95% confidence</td><td style="text-align:left">The ask is underspecified, or the user invokes &quot;interview me&quot; / &quot;grill me&quot;</td></tr><tr><td style="text-align:left"><a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/idea-refine/SKILL.md" rel="noopener" target="_blank">idea-refine</a></td><td style="text-align:left">Structured divergent/convergent thinking to turn vague ideas into concrete proposals</td><td style="text-align:left">You have a rough concept that needs exploration</td></tr><tr><td style="text-align:left"><a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/spec-driven-development/SKILL.md" rel="noopener" target="_blank">spec-driven-development</a></td><td style="text-align:left">Write a PRD covering objectives, commands, structure, code style, testing, and boundaries before any code</td><td style="text-align:left">Starting a new project, feature, or significant change</td></tr><tr><td style="text-align:left"><a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/constraint-driven-development/SKILL.md" rel="noopener" target="_blank">constraint-driven-development</a></td><td style="text-align:left">Interviews you for a quality bar with sane default thresholds, writes CONSTRAINTS.md, places each check by cost, and catches agents silencing checks or skipping tests to get green</td><td style="text-align:left">No standards are written down, or an agent is producing more than anyone reads</td></tr></tbody></table></div>
+<h4>Plan - Break it down</h4>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Skill</th><th style="text-align:left">What It Does</th><th style="text-align:left">Use When</th></tr></thead><tbody></tbody></table></div></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -186,8 +214,8 @@ agy plugin install ./agent-skills</code></pre>
       <h2>插件信息</h2>
       <dl class="kv-list">
         <dt>作者</dt><dd>addyosmani</dd>
-        <dt>版本</dt><dd>v0.6.19</dd>
-        <dt>Star 数</dt><dd>★ 123,894</dd>
+        <dt>版本</dt><dd>v0.6.21</dd>
+        <dt>Star 数</dt><dd>★ 126,801</dd>
         
         <dt>收录日期</dt><dd>2026-12-10</dd>
         <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
@@ -205,9 +233,9 @@ agy plugin install ./agent-skills</code></pre>
 <section class="section">
   <h2>同分类更多插件</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client agy-plugin sep-1865 ssh2 web-terminal cluster network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-sshtool/main/assets/logo.svg" alt="AGY SSH Tool" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-sshtool/">AGY SSH Tool</a>
       <div class="powner">Yawanaika/agy-sshtool</div>
@@ -215,11 +243,11 @@ agy plugin install ./agent-skills</code></pre>
   </div>
   <p>原生 SSH &amp; SFTP MCP 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、ProxyJump 跳板机、可视化 SFTP 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">含高权限</span></div>
-  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">运维与终端</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 1,338</span><span>v1.0.4</span><span class="pc">运维与终端</span></div>
 </li>
-<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app agy agy-marketplace agy-plugin ai-agent antigravity antigravity-market antigravity-marketplace antigravity-plugin google-antigravity mcp mcp-server react typescript mcp-apps model-context-protocol sep-1865 shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-market/main/assets/logo.svg" alt="AGY Market" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-market/">AGY Market</a>
       <div class="powner">Yawanaika/agy-market</div>
@@ -227,11 +255,11 @@ agy plugin install ./agent-skills</code></pre>
   </div>
   <p>Google Antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">插件管理</span></div>
+  <div class="pmeta"><span>★ 5</span><span>↓ 1,225</span><span>v1.0.3</span><span class="pc">插件管理</span></div>
 </li>
 <li class="pcard" data-search="scientific-agent-skills scientific-agent-skills k-dense-ai utility agent-skills ai-scientist bioinformatics chemoinformatics claude claude-skills claudecode clinical-research computational-biology data-analysis drug-discovery genomics materials-science metabolomics proteomics scientific-computing scientific-visualization ready-to-use scientific and research agent skills for biology, chemistry, medicine, and related workflows. ready-to-use scientific and research agent skills for biology, chemistry, medicine, and related workflows." data-cats="utility" data-caps="" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">SC</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/238572432?v=4&amp;s=96" alt="scientific-agent-skills" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">SC</span></div>
     <div>
       <a class="pname" href="../../../zh/p/scientific-agent-skills/">scientific-agent-skills</a>
       <div class="powner">K-Dense-AI/scientific-agent-skills</div>
@@ -239,7 +267,7 @@ agy plugin install ./agent-skills</code></pre>
   </div>
   <p>Ready-to-use scientific and research Agent Skills for biology, chemistry, medicine, and related workflows.</p>
   <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 60,152</span><span>v2.72.0</span><span class="pc">工具集</span></div>
+  <div class="pmeta"><span>★ 61,776</span><span>v2.72.0</span><span class="pc">工具集</span></div>
 </li>
   </ul>
 </section>
@@ -247,7 +275,7 @@ agy plugin install ./agent-skills</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span>MITNC-1.1 协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
     <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
   </div>
 </footer>

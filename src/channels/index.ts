@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { compareSemver } from '../plugins/installer.js';
 import { fetchWithTimeout } from '../net/http.js';
 import type { MarketSettings, SelfUpdateInfo, UpdateChannel } from '../types.js';
 
@@ -35,30 +36,12 @@ export function resolveChannel(setting: UpdateChannel | undefined, runningVersio
   return runningVersion.includes('-') ? 'beta' : 'stable';
 }
 
-function parseVersionParts(v: string): { core: number[]; pre: string | null } {
-  const clean = v.trim().replace(/^v/i, '');
-  const [coreRaw = '', preRaw] = clean.split('-', 2);
-  const core = coreRaw.split('.').map((n) => Number.parseInt(n, 10) || 0);
-  return { core, pre: preRaw ?? null };
-}
-
 /**
  * Compare two semver strings (`> 0` if `a > b`).
- * Handles prerelease precedence (`1.2.0 > 1.2.0-beta.2 > 1.2.0-beta.1`).
+ * Delegates to the unified SemVer 2.0.0 comparator (handles numeric prereleases like `alpha.10 > alpha.2`).
  */
 export function compareVersions(a: string, b: string): number {
-  const pa = parseVersionParts(a);
-  const pb = parseVersionParts(b);
-  const len = Math.max(pa.core.length, pb.core.length);
-  for (let i = 0; i < len; i += 1) {
-    const da = pa.core[i] ?? 0;
-    const db = pb.core[i] ?? 0;
-    if (da !== db) return da - db;
-  }
-  if (pa.pre === pb.pre) return 0;
-  if (pa.pre === null) return 1;
-  if (pb.pre === null) return -1;
-  return pa.pre.localeCompare(pb.pre, undefined, { numeric: true });
+  return compareSemver(a, b);
 }
 
 function isSelfSymlink(pluginsDir: string): boolean {

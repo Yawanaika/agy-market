@@ -39,6 +39,8 @@ interface Props {
   onToast: (msg: string) => void;
 }
 
+const DISCOVER_PAGE_SIZE = 48;
+
 export const DiscoverPanel: React.FC<Props> = ({
   state,
   locale,
@@ -48,6 +50,7 @@ export const DiscoverPanel: React.FC<Props> = ({
   onToast,
 }) => {
   const [query, setQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
   const [smartMode, setSmartMode] = useState(false);
   const [smartResults, setSmartResults] = useState<SearchMatchResult[] | null>(null);
   const [smartBusy, setSmartBusy] = useState(false);
@@ -55,6 +58,24 @@ export const DiscoverPanel: React.FC<Props> = ({
   const [category, setCategory] = useState(initialCategory);
   const [sourceId, setSourceId] = useState('all');
   const [sort, setSort] = useState<'stars' | 'downloads' | 'newest' | 'name'>('stars');
+  const [visibleCount, setVisibleCount] = useState(DISCOVER_PAGE_SIZE);
+
+  // Sync secondary open_market_console calls passing updated initialQuery / initialCategory
+  useEffect(() => {
+    setQuery(initialQuery);
+    setDebouncedQuery(initialQuery);
+    setSmartResults(null);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    setCategory(initialCategory);
+  }, [initialCategory]);
+
+  // Debounce local search filtering (200ms) for smooth typing across 1,300+ cards
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQuery(query), 200);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const [recs, setRecs] = useState<SearchMatchResult[] | null>(null);
   const [recsBusy, setRecsBusy] = useState(false);
@@ -68,6 +89,12 @@ export const DiscoverPanel: React.FC<Props> = ({
   const [allowScripts, setAllowScripts] = useState(state.settings.allowLifecycleScripts);
   const [customDir, setCustomDir] = useState('');
   const [installingId, setInstallingId] = useState<string | null>(null);
+
+  // Reset per-plugin install flags whenever switching the inspected plugin modal
+  useEffect(() => {
+    setAllowScripts(state.settings.allowLifecycleScripts);
+    setCustomDir('');
+  }, [detailPlugin?.id, state.settings.allowLifecycleScripts]);
 
   useEffect(() => {
     if (!detailPlugin) {
@@ -178,7 +205,7 @@ export const DiscoverPanel: React.FC<Props> = ({
     if (sourceId !== 'all') {
       list = list.filter((p) => p.source.id === sourceId);
     }
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     if (q) {
       list = list.filter((p) => {
         const hay = `${p.name} ${p.displayName ?? ''} ${p.owner} ${p.npm ?? ''} ${p.description.zh} ${p.description.en} ${(p.keywords ?? []).join(' ')} ${p.categories.join(' ')}`.toLowerCase();
@@ -192,7 +219,16 @@ export const DiscoverPanel: React.FC<Props> = ({
       return (b.stars ?? -1) - (a.stars ?? -1) || (b.downloads ?? -1) - (a.downloads ?? -1);
     });
     return list.map((plugin) => ({ plugin, reason: undefined as SearchMatchResult['reason'] | undefined }));
-  }, [state.catalog, category, sourceId, query, sort, smartMode, smartResults]);
+  }, [state.catalog, category, sourceId, debouncedQuery, query, sort, smartMode, smartResults]);
+
+  useEffect(() => {
+    setVisibleCount(DISCOVER_PAGE_SIZE);
+  }, [debouncedQuery, category, sourceId, sort, smartMode, smartResults]);
+
+  const visiblePlugins = useMemo(
+    () => filteredPlugins.slice(0, visibleCount),
+    [filteredPlugins, visibleCount],
+  );
 
   const toggleFavorite = async (pluginId: string) => {
     const res = await bridge.callTool('app_organize', { op: 'toggle_favorite', pluginId });
@@ -398,8 +434,9 @@ export const DiscoverPanel: React.FC<Props> = ({
       {filteredPlugins.length === 0 ? (
         <div className="empty-state">{t(locale, 'noResults')}</div>
       ) : (
-        <div className="card-grid">
-          {filteredPlugins.map(({ plugin, reason }) => {
+        <>
+          <div className="card-grid">
+            {visiblePlugins.map(({ plugin, reason }) => {
             const inst = installedByName.get(plugin.name.toLowerCase());
             const isFav = favSet.has(plugin.id);
             return (
@@ -493,7 +530,34 @@ export const DiscoverPanel: React.FC<Props> = ({
               </div>
             );
           })}
-        </div>
+          </div>
+          {visiblePlugins.length < filteredPlugins.length && (
+            <div
+              className="section-bar"
+              style={{ justifyContent: 'center', marginTop: 14, gap: 10 }}
+            >
+              <span className="muted">
+                {locale === 'zh'
+                  ? `已显示 ${visiblePlugins.length} / ${filteredPlugins.length} 个插件`
+                  : `Showing ${visiblePlugins.length} of ${filteredPlugins.length} plugins`}
+              </span>
+              <button
+                className="btn btn-primary btn-sm"
+                onClick={() => setVisibleCount((c) => c + DISCOVER_PAGE_SIZE)}
+              >
+                {locale === 'zh'
+                  ? `加载更多 (+${Math.min(DISCOVER_PAGE_SIZE, filteredPlugins.length - visiblePlugins.length)})`
+                  : `Load More (+${Math.min(DISCOVER_PAGE_SIZE, filteredPlugins.length - visiblePlugins.length)})`}
+              </button>
+              <button
+                className="btn btn-sm"
+                onClick={() => setVisibleCount(filteredPlugins.length)}
+              >
+                {locale === 'zh' ? '显示全部' : 'Show All'}
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Plugin Detail & Pre-Install Capability Disclosure Modal */}

@@ -15,7 +15,7 @@
 <meta property="og:title" content="Superpowers — Google Antigravity 插件 · AGY 插件市场">
 <meta property="og:description" content="Core skills library for Google Antigravity (2.0 app, IDE and CLI): TDD, debugging, collaboration patterns, and proven techniques">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/superpowers/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Superpowers","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"7.0.2","description":"Core skills library for Google Antigravity (2.0 app, IDE and CLI): TDD, debugging, collaboration patterns, and proven techniques","url":"https://yawanaika.github.io/agy-market/zh/p/superpowers/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Superpowers","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"7.1.0","description":"Core skills library for Google Antigravity (2.0 app, IDE and CLI): TDD, debugging, collaboration patterns, and proven techniques","url":"https://yawanaika.github.io/agy-market/zh/p/superpowers/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">SU</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/roundpilot/superpowers-antigravity/main/assets/antigravity-logo.png" alt="Superpowers" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">SU</span></div>
       <div>
         <h1>Superpowers</h1>
-        <div class="powner">roundpilot/superpowers · v7.0.2</div>
+        <div class="powner">roundpilot/superpowers · v7.1.0</div>
       </div>
     </div>
 
@@ -107,35 +107,35 @@
 
     <div class="detail-box web-readme">
       <h2>README</h2>
-      <div class="prose" style="margin-top:.6rem;"><p>Superpowers for Google Antigravity: a complete software development methodology for your coding agent. Composable skills that trigger automatically — your agent just has Superpowers.</p>
-<p>---</p>
-<p>&gt; <strong>This is a fork of <a href="https://github.com/obra/superpowers" rel="noopener" target="_blank">obra/superpowers</a> rebuilt natively for <a href="https://antigravity.google" rel="noopener" target="_blank">Google Antigravity</a>: the 2.0 app, the IDE and the CLI (<code>agy</code>).</strong> If you need multi-platform support (Claude Code, Codex, Cursor, etc.), use the upstream repo instead.</p>
+      <div class="prose" style="margin-top:.6rem;"><p>Superpowers for Google Antigravity: a complete software development methodology for your coding agent. · Composable skills that trigger automatically — your agent just has Superpowers.</p>
+<hr>
+<blockquote><p><strong>This is a fork of [obra/superpowers](https://github.com/obra/superpowers) rebuilt natively for [Google Antigravity](https://antigravity.google): the 2.0 app, the IDE and the CLI (`agy`).</strong> If you need multi-platform support (Claude Code, Codex, Cursor, etc.), use the upstream repo instead.</p></blockquote>
 <p><strong>Quick install.</strong> CLI:</p>
 <pre><code>agy plugin install https://github.com/roundpilot/superpowers-antigravity</code></pre>
-<p>2.0 app and IDE (macOS / Linux; Windows and workspace installs are under [Installation](#-installation)):</p>
+<p>2.0 app and IDE (macOS / Linux; Windows and workspace installs are under Installation):</p>
 <pre><code>git clone https://github.com/roundpilot/superpowers-antigravity ~/.gemini/config/plugins/superpowers</code></pre>
-<p>---</p>
+<hr>
 <h3>✨ How It Works</h3>
-<p>It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.</p>
+<p>It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it <em>doesn't</em> just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do.</p>
 <p>How much ceremony follows depends on what you asked for. A quick, clear task just gets done. Otherwise it draws out what you want, and why, plays its understanding back for correction, and has you pick one of two or three approaches. Then it sizes the work: a small change gets a short design doc, and a project gets the full written design, which a builder check reads before you do. What never scales down is the approval: nothing gets built until you say yes.</p>
 <p>After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasises true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY.</p>
-<p>Next up, once you say &quot;go&quot;, it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for agents to work autonomously for a couple hours at a time without deviating from the plan you put together.</p>
-<p>There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers. (See [Activation](#-activation) for how the loading works — and how to scope it if you don't want it everywhere.)</p>
+<p>Next up, once you say &quot;go&quot;, it launches a <em>subagent-driven-development</em> process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for agents to work autonomously for a couple hours at a time without deviating from the plan you put together.</p>
+<p>There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers. (See Activation for how the loading works — and how to scope it if you don't want it everywhere.)</p>
 <h3>🔀 What's Different from Upstream?</h3>
 <p>The original superpowers supports 9+ platforms via a tool mapping abstraction layer — skills are written with Claude Code tool names, and per-platform reference files translate at runtime.</p>
 <p>This fork <strong>removes the abstraction entirely</strong>. All skills use native Antigravity tool names directly (<code>view_file</code>, <code>run_command</code>, <code>invoke_subagent</code>, etc.), eliminating translation overhead and making every skill read exactly as the agent will execute it.</p>
 <p>Why remove cross-platform support? (click to expand)</p>
 <p>The abstraction layer costs tokens on every interaction, and those costs compound across a session:</p>
-<p>1. <strong>Tool mapping file loaded every session.</strong> The upstream approach loads a ~500-token tool mapping reference into context at session start. Every turn carries this translation table. This fork eliminates it entirely.</p>
-<p>2. <strong>Agent reasoning overhead.</strong> When a skill says &quot;use the Bash tool,&quot; the agent must look up the mapping, reason about which native tool to call, and potentially make mistakes. When skills say <code>run_command</code> directly, there's zero translation cost.</p>
-<p>3. <strong>Platform-conditional branching in skills.</strong> The upstream <code>using-superpowers</code> skill points each harness to its own reference file: Claude Code, Codex, Pi, Antigravity, Hermes Agent and Muse (as of v7.0.2). Only one applies.</p>
-<p>4. <strong>85 fewer files than upstream (as of v7.0.2 on both sides).</strong> When agents explore the repo, fewer files means less noise in <code>list_dir</code> output and faster orientation.</p>
-<p>5. <strong>Leaner skills without platform detection.</strong> No harness-detection or fallback branches inside skills — <code>using-git-worktrees</code> is 103 lines to upstream's 167 (as of v7.0.2). Shorter skills = less context consumed.</p>
+<ol><li><strong>Tool mapping file loaded every session.</strong> The upstream approach loads a ~500-token tool mapping reference into context at session start. Every turn carries this translation table. This fork eliminates it entirely.</li></ol>
+<ol><li><strong>Agent reasoning overhead.</strong> When a skill says &quot;use the Bash tool,&quot; the agent must look up the mapping, reason about which native tool to call, and potentially make mistakes. When skills say <code>run_command</code> directly, there's zero translation cost.</li></ol>
+<ol><li><strong>Platform-conditional branching in skills.</strong> The upstream <code>using-superpowers</code> skill points each harness to its own reference file: Claude Code, Codex, Pi, Antigravity, Hermes Agent and Muse (as of v7.0.2). Only one applies.</li></ol>
+<ol><li><strong>85 fewer files than upstream (as of v7.0.2 on both sides).</strong> When agents explore the repo, fewer files means less noise in <code>list_dir</code> output and faster orientation.</li></ol>
+<ol><li><strong>Leaner skills without platform detection.</strong> No harness-detection or fallback branches inside skills — <code>using-git-worktrees</code> is 103 lines to upstream's 167 (as of v7.0.2). Shorter skills = less context consumed.</li></ol>
 <h4>Comparison Table</h4>
-<p>| Area | Upstream (obra/superpowers) | This fork | |------|---------------------------|-----------| | <strong>Platforms</strong> | 9+ (Claude Code, Codex, Cursor, etc.) | Antigravity only (2.0 app, IDE, CLI) | | <strong>Tool names in skills</strong> | Claude Code names + mapping files | Native Antigravity names | | <strong>Subagent dispatch</strong> | <code>Task tool (general-purpose)</code> | Bundled custom agents + <code>invoke_subagent</code> | | <strong>Workspace isolation</strong> | <code>git worktree</code> with fallback | Native <code>Workspace: &quot;branch&quot;</code> / <code>&quot;inherit&quot;</code> (<code>&quot;share&quot;</code> not recommended: untested) | | <strong>Task tracking</strong> | <code>TodoWrite</code> tool | <code>task.md</code> artifacts | | <strong>Visual brainstorming</strong> | Browser-based server | Native <code>generate_image</code> (no server needed) | | <strong>Plan formatting</strong> | Plain markdown | Mermaid diagrams, file links, diff blocks, GitHub alerts | | <strong>Background tasks</strong> | Not documented | <code>manage_task</code>, <code>send_message</code>, <code>schedule</code> (incl. cron) | | <strong>UI verification</strong> | Not available | <code>browser-testing</code> skill with screenshot evidence | | <strong>Read-only subagents</strong> | Full tool set for all | Bundled read-only reviewer agents: <code>spec-reviewer</code>, <code>re-reviewer</code>, <code>code-reviewer</code> (one task or a small range) and <code>final-reviewer</code> (whole branch) | | <strong>Web research</strong> | Not guided | <code>search_web</code> + <code>read_url_content</code> integrated |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Area</th><th style="text-align:left">Upstream (obra/superpowers)</th><th style="text-align:left">This fork</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Platforms</strong></td><td style="text-align:left">9+ (Claude Code, Codex, Cursor, etc.)</td><td style="text-align:left">Antigravity only (2.0 app, IDE, CLI)</td></tr><tr><td style="text-align:left"><strong>Tool names in skills</strong></td><td style="text-align:left">Claude Code names + mapping files</td><td style="text-align:left">Native Antigravity names</td></tr><tr><td style="text-align:left"><strong>Subagent dispatch</strong></td><td style="text-align:left"><code>Task tool (general-purpose)</code></td><td style="text-align:left">Bundled custom agents + <code>invoke_subagent</code></td></tr><tr><td style="text-align:left"><strong>Workspace isolation</strong></td><td style="text-align:left"><code>git worktree</code> with fallback</td><td style="text-align:left">Native <code>Workspace: &quot;branch&quot;</code> / <code>&quot;inherit&quot;</code> (<code>&quot;share&quot;</code> not recommended: untested)</td></tr><tr><td style="text-align:left"><strong>Task tracking</strong></td><td style="text-align:left"><code>TodoWrite</code> tool</td><td style="text-align:left"><code>task.md</code> artifacts</td></tr><tr><td style="text-align:left"><strong>Visual brainstorming</strong></td><td style="text-align:left">Browser-based server</td><td style="text-align:left">Native <code>generate_image</code> (no server needed)</td></tr><tr><td style="text-align:left"><strong>Plan formatting</strong></td><td style="text-align:left">Plain markdown</td><td style="text-align:left">Mermaid diagrams, file links, diff blocks, GitHub alerts</td></tr><tr><td style="text-align:left"><strong>Background tasks</strong></td><td style="text-align:left">Not documented</td><td style="text-align:left"><code>manage_task</code>, <code>send_message</code>, <code>schedule</code> (incl. cron)</td></tr><tr><td style="text-align:left"><strong>UI verification</strong></td><td style="text-align:left">Not available</td><td style="text-align:left"><code>browser-testing</code> skill with screenshot evidence</td></tr><tr><td style="text-align:left"><strong>Read-only subagents</strong></td><td style="text-align:left">Full tool set for all</td><td style="text-align:left">Bundled read-only reviewer agents: <code>spec-reviewer</code>, <code>re-reviewer</code>, <code>code-reviewer</code> (one task or a small range) and <code>final-reviewer</code> (whole branch)</td></tr><tr><td style="text-align:left"><strong>Web research</strong></td><td style="text-align:left">Not guided</td><td style="text-align:left"><code>search_web</code> + <code>read_url_content</code> integrated</td></tr></tbody></table></div>
 <h4>Core Enhancements</h4>
 <p>Beyond the platform port, this fork adds capabilities that don't exist upstream:</p>
-<ul><li>🎨 <strong><code>generate_image</code> in brainstorming</strong> — native mockup generation with carousel comparisons</li><li>📐 <strong>Rich plan formatting</strong> — Mermaid architecture diagrams, clickable <code>file:///</code> links, diff blocks</li><li>🔄 <strong>Async subagent coordination</strong> — <code>manage_task</code> for builds, <code>send_message</code> mid-flight, <code>schedule</code> for timeouts</li><li>🌐 <strong>Browser-testing skill</strong> — evidence-before-assertions discipline for UI work</li><li>💰 <strong>Token-saving subagents</strong> — reviewers are read-only bundled agents</li><li>✅ <strong>Review gates</strong> — design docs wait for your partner's approval, and plans end with an <code>ask_question</code> your partner answers before work goes on</li><li>🔀 <strong>Workspace mode guidance</strong> — decision tables for <code>branch</code> and <code>inherit</code> per role; <code>share</code> is not recommended (untested)</li><li>🛡️ <strong>Edit-time purity gate</strong> — contributors can enable a <code>PreToolUse</code> hook (<code>hooks/purity-check.mjs</code>, needs <code>node</code>) through their global <code>hooks.json</code>; the release gate <code>tests/antigravity/test-skill-tool-purity.sh</code> enforces the same law. See CONTRIBUTING.</li><li>📋 <strong>Live step checklist</strong> — where the session has a step checklist tool (CLI 1.5.16+ interactive sessions), both executors mirror the plan's tasks to it; the ledger file stays the record</li><li>🔍 <strong>Web research integration</strong> — <code>search_web</code> woven into debugging, brainstorming, and planning</li></ul>
+<ul><li>🎨 <strong>`generate_image` in brainstorming</strong> — native mockup generation with carousel comparisons</li><li>📐 <strong>Rich plan formatting</strong> — Mermaid architecture diagrams, clickable <code>file:///</code> links, diff blocks</li><li>🔄 <strong>Async subagent coordination</strong> — <code>manage_task</code> for builds, <code>send_message</code> mid-flight, <code>schedule</code> for timeouts</li><li>🌐 <strong>Browser-testing skill</strong> — evidence-before-assertions discipline for UI work</li><li>💰 <strong>Token-saving subagents</strong> — reviewers are read-only bundled agents</li><li>✅ <strong>Review gates</strong> — design docs wait for your partner's approval, and plans end with an <code>ask_question</code> your partner answers before work goes on</li><li>🔀 <strong>Workspace mode guidance</strong> — decision tables for <code>branch</code> and <code>inherit</code> per role; <code>share</code> is not recommended (untested)</li><li>🛡️ <strong>Edit-time purity gate</strong> — contributors can enable a <code>PreToolUse</code> hook (<code>hooks/purity-check.mjs</code>, needs <code>node</code>) through their global <code>hooks.json</code>; the release gate <code>tests/antigravity/test-skill-tool-purity.sh</code> enforces the same law. See CONTRIBUTING.</li><li>📋 <strong>Live step checklist</strong> — where the session has a step checklist tool (CLI 1.5.16+ interactive sessions), both executors mirror the plan's tasks to it; the ledger file stays the record</li><li>🔍 <strong>Web research integration</strong> — <code>search_web</code> woven into debugging, brainstorming, and planning</li></ul>
 <h3>🚀 The Workflow</h3>
 <pre><code> ┌─────────────┐     ┌──────────────┐     ┌───────────────┐     ┌──────────────────────────┐
  │ Brainstorm  │ ──▶ │ Write Plan   │ ──▶ │ Create Branch │ ──▶ │ Subagent-Driven Dev      │
@@ -151,7 +151,7 @@
                                                                 │  • Final review          │
                                                                 │  • Merge / PR / Keep     │
                                                                 └──────────────────────────┘</code></pre>
-<p>1. <strong>brainstorming</strong> — Draws out what you want, and why, plays it back, has you pick an approach through <code>ask_question</code>, then sizes the work as a short or full design doc with a builder check and <code>generate_image</code>/Mermaid visuals 2. <strong>using-git-worktrees</strong> — Isolates the session on a feature branch; concurrent writing subagents get native <code>Workspace: &quot;branch&quot;</code> 3. <strong>writing-plans</strong> — Breaks work into bite-sized tasks with exact file paths and verification steps 4. <strong>subagent-driven-development</strong> or <strong>executing-plans</strong> — Activates with plan. Either dispatches a fresh subagent per task with a two-stage review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest). 5. <strong>test-driven-development</strong> — RED-GREEN-REFACTOR: write failing test → minimal code → pass → commit 6. <strong>requesting-code-review</strong> — Reviews against plan, reports issues by severity 7. <strong>finishing-a-development-branch</strong> — Verifies tests, presents merge/PR/keep options</p>
+<ol><li><strong>brainstorming</strong> — Draws out what you want, and why, plays it back, has you pick an approach through <code>ask_question</code>, then sizes the work as a short or full design doc with a builder check and <code>generate_image</code>/Mermaid visuals</li><li><strong>using-git-worktrees</strong> — Isolates the session on a feature branch; concurrent writing subagents get native <code>Workspace: &quot;branch&quot;</code></li><li><strong>writing-plans</strong> — Breaks work into bite-sized tasks with exact file paths and verification steps</li><li><strong>subagent-driven-development</strong> or <strong>executing-plans</strong> — Activates with plan. Either dispatches a fresh subagent per task with a two-stage review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).</li><li><strong>test-driven-development</strong> — RED-GREEN-REFACTOR: write failing test → minimal code → pass → commit</li><li><strong>requesting-code-review</strong> — Reviews against plan, reports issues by severity</li><li><strong>finishing-a-development-branch</strong> — Verifies tests, presents merge/PR/keep options</li></ol>
 <p><strong>Where each executor runs.</strong> subagent-driven-development needs <code>invoke_subagent</code> and the plugin's bundled agents — documented for 2.0 and the CLI, not available in the IDE (it has no <code>invoke_subagent</code>). executing-plans runs on all three; its final review uses a subagent where one is available.</p>
 <p><strong>Skills trigger automatically.</strong> Mandatory workflows, not suggestions.</p>
 <h3>🩺 When Something Goes Wrong</h3>
@@ -160,13 +160,52 @@
 <p>You can also start it directly: <code>/diagnosing-superpowers</code> in the 2.0 app or <code>/superpowers:diagnosing-superpowers</code> in the CLI.</p>
 <h3>Running long plans</h3>
 <p>Both executors run a plan to the end, but an approval prompt can park a run. Every task runs read-only git commands (<code>git rev-parse</code>, <code>rev-list</code>, <code>merge-base</code>, <code>diff</code>, <code>log</code>, <code>status</code>), the plan's tests, <code>git add</code> and <code>git commit</code>.</p>
-<ul><li><strong>Easiest: Auto mode</strong> (2.0 app 2.23+, 2.26+ on Windows; CLI 1.3.5+, 1.4.4+ on Windows; personal accounts, sandbox required). It asks only about risky or irreversible commands.</li><li><strong>Otherwise, allow each git subcommand above and the test command</strong>, for example <code>command(git diff)</code>. Never allow all of <code>command(git)</code>: that lets <code>git push</code> through.</li><li><strong>CLI on Windows:</strong> one rule covers them: <code>command(regex:git (rev-parse|rev-list|merge-base|diff|log|status|add|commit).*)</code>. Headless runs (<code>agy -p</code>) deny any command not under <code>permissions.allow</code>.</li><li><strong>IDE:</strong> add them to the terminal allowlist. Strict mode ignores it.</li><li><strong>Don't use <code>/goal</code>:</strong> it skips the executors' stops and the finishing menu.</li></ul>
+<ul><li><strong>Easiest: Auto mode</strong> (2.0 app 2.23+, 2.26+ on Windows; CLI 1.3.5+, 1.4.4+ on Windows; personal accounts, sandbox required). It asks only about risky or irreversible commands.</li><li><strong>Otherwise, allow each git subcommand above and the test command</strong>, for example <code>command(git diff)</code>. Never allow all of <code>command(git)</code>: that lets <code>git push</code> through.</li><li><strong>CLI on Windows:</strong> one rule covers them: <code>command(regex:git (rev-parse|rev-list|merge-base|diff|log|status|add|commit).*)</code>. Headless runs (<code>agy -p</code>) deny any command not under <code>permissions.allow</code>.</li><li><strong>IDE:</strong> add them to the terminal allowlist. Strict mode ignores it.</li><li><strong>Don't use `/goal`:</strong> it skips the executors' stops and the finishing menu.</li></ul>
 <p>If a subagent's commit approval times out (60 seconds in the CLI), the controller makes the commit itself.</p>
 <h3>📦 Installation</h3>
-<p>&gt; <strong>Already installed <code>obra/superpowers</code>?</strong> In the CLI, upstream's install most likely uses the same plugin name, <code>superpowers</code>, so installing one replaces the other. Run <code>agy plugin uninstall superpowers</code> before installing this one. Upstream's install also brings its own session-start bootstrap. In the 2.0 app and the IDE, if a folder named <code>superpowers</code> already exists in <code>~/.gemini/config/plugins/</code>, move it out of that folder before cloning this one.</p>
+<blockquote><p><strong>Already installed `obra/superpowers`?</strong> In the CLI, upstream's install most likely uses the same plugin name, <code>superpowers</code>, so installing one replaces the other. Run <code>agy plugin uninstall superpowers</code> before installing this one. Upstream's install also brings its own session-start bootstrap. In the 2.0 app and the IDE, if a folder named <code>superpowers</code> already exists in <code>~/.gemini/config/plugins/</code>, move it out of that folder before cloning this one.</p></blockquote>
 <h4>Antigravity 2.0 app and Antigravity IDE</h4>
 <p>Both discover plugins in the same folders, so one clone serves both. Install globally unless you want superpowers in chosen projects only.</p>
-<p>A workspace install (<code>.agents/plugins/superpowers</code>) is project-level. In a 2.0 Project conversation started in New Worktree Mode, check Customizations that superpowers is listed; if it is not, use the global install for those conversations.</p></div>
+<p>A workspace install (<code>.agents/plugins/superpowers</code>) is project-level. In a 2.0 Project conversation started in New Worktree Mode, check Customizations that superpowers is listed; if it is not, use the global install for those conversations.</p>
+<h4>macOS / Linux</h4>
+<p><strong>Global plugin</strong> (available in all projects):</p>
+<pre><code>git clone https://github.com/roundpilot/superpowers-antigravity ~/.gemini/config/plugins/superpowers</code></pre>
+<p><strong>Workspace plugin</strong> (project-level only):</p>
+<pre><code>git clone https://github.com/roundpilot/superpowers-antigravity .agents/plugins/superpowers</code></pre>
+<p><strong>Update later:</strong></p>
+<pre><code>cd ~/.gemini/config/plugins/superpowers &amp;&amp; git pull</code></pre>
+<h4>Windows (PowerShell)</h4>
+<p><strong>Global plugin</strong> (available in all projects):</p>
+<pre><code>git clone https://github.com/roundpilot/superpowers-antigravity &quot;$env:USERPROFILE\.gemini\config\plugins\superpowers&quot;</code></pre>
+<p><strong>Workspace plugin</strong> (project-level only):</p>
+<pre><code>git clone https://github.com/roundpilot/superpowers-antigravity .agents\plugins\superpowers</code></pre>
+<p><strong>Update later:</strong></p>
+<pre><code>cd &quot;$env:USERPROFILE\.gemini\config\plugins\superpowers&quot;; git pull</code></pre>
+<h4>Windows (WSL)</h4>
+<p><strong>2.0 app connected to a WSL distribution</strong> (Application Settings): confirm in Settings &gt; Customizations that superpowers is listed. If it is not, clone into <code>~/.gemini/config/plugins/superpowers</code> inside the WSL distribution.</p>
+<p>If you run the <strong>Windows Antigravity IDE</strong> but your workspace is in <strong>WSL</strong>:</p>
+<pre><code># Global plugin (installed on Windows side):
+git clone https://github.com/roundpilot/superpowers-antigravity /mnt/c/Users/$USER/.gemini/config/plugins/superpowers
+
+# Workspace plugin (inside your WSL workspace):
+git clone https://github.com/roundpilot/superpowers-antigravity /path/to/your/wsl/project/.agents/plugins/superpowers</code></pre>
+<h4>Manual installation for the 2.0 app and the IDE (no git required)</h4>
+<p>Download ZIP instead of cloning (click to expand)</p>
+<p><strong>macOS / Linux:</strong></p>
+<pre><code>curl -L https://github.com/roundpilot/superpowers-antigravity/archive/refs/heads/main.zip -o superpowers.zip
+unzip superpowers.zip
+mkdir -p ~/.gemini/config/plugins
+mv superpowers-antigravity-main ~/.gemini/config/plugins/superpowers
+rm superpowers.zip</code></pre>
+<p><strong>Windows (PowerShell):</strong></p>
+<pre><code>Invoke-WebRequest -Uri &quot;https://github.com/roundpilot/superpowers-antigravity/archive/refs/heads/main.zip&quot; -OutFile superpowers.zip
+Expand-Archive superpowers.zip -DestinationPath .
+New-Item -ItemType Directory -Force -Path &quot;$env:USERPROFILE\.gemini\config\plugins&quot;
+Move-Item superpowers-antigravity-main &quot;$env:USERPROFILE\.gemini\config\plugins\superpowers&quot;
+Remove-Item superpowers.zip</code></pre>
+<p>To update later, delete the <code>superpowers</code> folder and repeat the steps above.</p>
+<h4>Migrating a 2.0 app or IDE install from <code>roundpilot/superpowers</code></h4>
+<p>If you previously installed from <code>roundpilot/superpowers</code>, update your remote:</p></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -186,9 +225,9 @@
       <h2>插件信息</h2>
       <dl class="kv-list">
         <dt>作者</dt><dd>roundpilot</dd>
-        <dt>版本</dt><dd>v7.0.2</dd>
-        <dt>Star 数</dt><dd>★ 114</dd>
-        <dt>下载量</dt><dd>1,604</dd>
+        <dt>版本</dt><dd>v7.1.0</dd>
+        <dt>Star 数</dt><dd>★ 121</dd>
+        <dt>下载量</dt><dd>2,161</dd>
         <dt>收录日期</dt><dd>2026-12-10</dd>
         <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
       </dl>
@@ -205,9 +244,9 @@
 <section class="section">
   <h2>同分类更多插件</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+    <li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client agy-plugin sep-1865 ssh2 web-terminal cluster network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-sshtool/main/assets/logo.svg" alt="AGY SSH Tool" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-sshtool/">AGY SSH Tool</a>
       <div class="powner">Yawanaika/agy-sshtool</div>
@@ -215,11 +254,11 @@
   </div>
   <p>原生 SSH &amp; SFTP MCP 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、ProxyJump 跳板机、可视化 SFTP 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">含高权限</span></div>
-  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">运维与终端</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 1,338</span><span>v1.0.4</span><span class="pc">运维与终端</span></div>
 </li>
-<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
+<li class="pcard" data-search="agy-market agy market yawanaika agy-market marketplace utility market marketplace plugin-manager discovery backup diagnostics mcp-app agy agy-marketplace agy-plugin ai-agent antigravity antigravity-market antigravity-marketplace antigravity-plugin google-antigravity mcp mcp-server react typescript mcp-apps model-context-protocol sep-1865 shell network fs-read fs-write mcp-server mcp-app google antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。 visual community plugin marketplace &amp; manager for google antigravity: multi-source discovery, smart search &amp; recommendations, pre-install static capability scanning, one-click install/update/uninstall, groups/favorites/notes, backup sync, and diagnostics." data-cats="marketplace,utility" data-caps="shell,network,fs-read,fs-write,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-market/main/assets/logo.svg" alt="AGY Market" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-market/">AGY Market</a>
       <div class="powner">Yawanaika/agy-market</div>
@@ -227,11 +266,11 @@
   </div>
   <p>Google Antigravity 可视化社区插件市场与管理器：多源目录发现、中英智能搜索与猜你喜欢、装前静态能力与安全扫描、一键安装/更新/卸载、分组收藏备注、备份同步与健康诊断。</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 0</span><span>↓ 120</span><span>v1.0.0</span><span class="pc">插件管理</span></div>
+  <div class="pmeta"><span>★ 5</span><span>↓ 1,225</span><span>v1.0.3</span><span class="pc">插件管理</span></div>
 </li>
 <li class="pcard" data-search="agent-skills agent-skills addyosmani utility agent-skills antigravity claude-code codex cursor skills hooks production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship. production-grade engineering skills for ai coding agents covering the full software development lifecycle from spec to ship." data-cats="utility" data-caps="hooks" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/110953?v=4&amp;s=96" alt="agent-skills" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agent-skills/">agent-skills</a>
       <div class="powner">addyosmani/agent-skills</div>
@@ -239,7 +278,7 @@
   </div>
   <p>Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.</p>
   <div class="tags"><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 123,894</span><span>v0.6.19</span><span class="pc">工具集</span></div>
+  <div class="pmeta"><span>★ 126,801</span><span>v0.6.21</span><span class="pc">工具集</span></div>
 </li>
   </ul>
 </section>
@@ -247,7 +286,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span>MITNC-1.1 协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
     <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
   </div>
 </footer>

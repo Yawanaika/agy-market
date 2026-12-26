@@ -86,8 +86,12 @@ export const DiagnosticsPanel: React.FC<Props> = ({ locale, canSendMessage, onRe
             <button
               className="btn"
               onClick={async () => {
-                await navigator.clipboard.writeText(report.repairPrompt);
-                onToast(locale === 'zh' ? '已复制 AI 修复提示词' : 'Copied AI repair prompt');
+                try {
+                  await navigator.clipboard.writeText(report.repairPrompt);
+                  onToast(locale === 'zh' ? '已复制 AI 修复提示词' : 'Copied AI repair prompt');
+                } catch {
+                  onToast(locale === 'zh' ? '无法访问剪贴板' : 'Clipboard unavailable');
+                }
               }}
             >
               <Copy size={13} /> {t(locale, 'diagCopyPrompt')}

@@ -414,10 +414,19 @@ export interface SearchMatchResult {
   reason: LocalizedText;
 }
 
+export interface CapabilityEvidence {
+  capability: CapabilityKind;
+  file: string;
+  line: number;
+}
+
 export interface CapabilityScanResult {
   capabilities: CapabilityKind[];
   redLines: string[];
   filesScanned: number;
+  truncated?: boolean;
+  skippedFiles?: number;
+  evidence?: CapabilityEvidence[];
 }
 
 export interface ConfirmationChallenge {

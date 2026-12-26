@@ -11,9 +11,10 @@
 [![Web Storefront](https://img.shields.io/badge/Storefront-Live-2563eb?logo=githubpages&logoColor=white)](https://yawanaika.github.io/agy-market/)
 [![npm version](https://img.shields.io/npm/v/agy-market?color=cb3837&logo=npm)](https://www.npmjs.com/package/agy-market)
 [![GitHub Release](https://img.shields.io/github/v/release/Yawanaika/agy-market?include_prereleases&logo=github)](https://github.com/Yawanaika/agy-market/releases)
+[![CI](https://github.com/Yawanaika/agy-market/actions/workflows/ci.yml/badge.svg)](https://github.com/Yawanaika/agy-market/actions/workflows/ci.yml)
 [![Daily GitHub Sync](https://github.com/Yawanaika/agy-market/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/Yawanaika/agy-market/actions/workflows/sync-and-deploy.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.5.0-339933?logo=node.js&logoColor=white)](package.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Yawanaika/agy-market?style=social)](https://github.com/Yawanaika/agy-market/stargazers)
 [![M8ven_Score](https://m8ven.ai/badge/mcp/yawanaika/agy-market)](https://m8ven.ai/mcp/yawanaika/agy-market?s=readme)
 
@@ -38,15 +39,15 @@
 - **Smart Bilingual Search & Recommendations**: Natural-language filler stripping, CJK bigram + synonym expansion (`find_plugin`), and personalized "Recommended for You" based on installed and bookmarked plugins.
 - **Rich Plugin Preview & Release Notes**: Screenshot carousel with Lightbox, sanitized Markdown README preview, inline Release Notes & recent commits modal, periodic background update checks (`0|6|12|72|168`h), and unified GitHub Discussions (giscus) comments.
 - **Pre-Install Static Capability & Compatibility Checks**:
-  - Pure static scan disclosing `shell`, `network`, `fs-read`, `fs-write`, `env`, `credentials`, `dynamic-code`, `hooks`, `mcp-server`, and `mcp-app` capabilities with high-privilege red-line warnings.
+  - Pure static scan inspecting `mcp_config.json`, `hooks.json`, `package.json` lifecycle scripts, and JS/TS/shell/Python sources (with head+tail sampling for >256 KB bundles and evidence line numbers) to disclose `shell`, `network`, `fs-read`, `fs-write`, `env`, `credentials`, `dynamic-code`, `hooks`, `mcp-server`, and `mcp-app` capabilities with high-privilege red-line warnings.
   - Runtime compatibility checker validating `engines.node`, OS/CPU, and required `mcp_config.json` command binaries on `PATH`.
-- **Safe Install / Update / Uninstall & Live Operations Queue**: Supports catalog entries, npm packages, GitHub repos (`owner/repo#ref`), HTTPS release tarballs, and local directories (copy or symlink). Enforces `--ignore-scripts` by default, archive path-traversal guards, atomic swaps with rollback, SHA-256 one-time `NEEDS_CONFIRMATION` challenges for agent tool calls, and a live batch Operations Queue drawer with per-item progress and retry.
-- **Organize & Plugin Presets**: Bookmarks (Favorites), custom named Groups, per-plugin Personal Notes shown directly on cards, plus built-in and custom **Plugin Presets** (save, import/export, diff preview, and one-click apply with automatic safety snapshot).
+- **Safe Install / Update / Uninstall & Live Operations Queue**: Supports catalog entries, npm packages, GitHub repos (`owner/repo#ref`), HTTPS release tarballs, and local directories (copy or symlink). Enforces `--ignore-scripts` by default, strict `tar -tvzf` symlink/hardlink/device/tar-bomb & path-traversal rejection, cross-process file locks, atomic swaps with rollback, SHA-256 one-time `NEEDS_CONFIRMATION` challenges (including secondary post-extraction red-line checks) via split `market_query` (read-only) & `market_manage` (write) MCP tools, and a live batch Operations Queue drawer with per-item progress and retry.
+- **Organize & Plugin Presets**: Bookmarks (Favorites), custom named Groups, per-plugin Personal Notes shown directly on cards, plus built-in and custom **Plugin Presets** (save, import/export, diff preview with explicit install source/spec disclosure, and one-click apply with automatic safety snapshot).
 - **Local Snapshots, Portable Backup & Cloud Sync**:
   - Timestamped local workspace snapshots (`0600`) with configurable retention and one-click rollback.
-  - Readable JSON export/import in safe merge mode.
-  - HTTPS-only SSRF-protected **WebDAV sync** with `0600` credential persistence, **custom HTTP Headers authentication** (e.g. Bearer tokens / Cloudflare Access headers, redacted from logs & errors), and scheduled background auto-backup (`0|24|72|168`h).
-  - Direct-to-`api.github.com` private **GitHub Gist** sync.
+  - Readable JSON export/import in safe merge mode (full canonical SHA-256 challenge binding).
+  - HTTPS-only SSRF-protected **WebDAV sync** (with manual redirect validation & cross-origin auth header stripping), **AES-256-GCM encrypted** `0600` credential persistence via `agy-plugin-kit/vault` (transparently reading legacy plaintext secrets), **custom HTTP Headers authentication** (e.g. Bearer tokens / Cloudflare Access headers, redacted from logs & errors), and scheduled background auto-backup (`0|24|72|168`h).
+  - Direct-to-`api.github.com` private **GitHub Gist** sync (supporting truncated large files via `raw_url` with SSRF & size checks).
 - **Health & Conflict Diagnostics**: Detects duplicate plugin `name` collisions (silently dropped by Antigravity), MCP server collisions, missing runtime binaries, incompatible Node versions, invalid `plugin.json` / logo paths, missing build entrypoints, broken symlinks, and orphan staging directories — with one-click orphan cleanup, AI Repair Prompt generation, and redacted diagnostic logs.
 - **Auto Region Probe & Release Channels**: First-past-the-post `global` / `cn` region probe with China Mainland multi-mirror fallback (rejecting HTML proxy error pages; authenticated calls always connect directly), plus `stable` / `beta` / `dev` self-update channels.
 
@@ -73,7 +74,7 @@ agy-market install
 ### Direct from GitHub Release (prebuilt `.tgz` with `dist/`)
 
 ```bash
-npx -y https://github.com/Yawanaika/agy-market/releases/download/v1.0.0/agy-market-v1.0.0.tgz install
+npx -y https://github.com/Yawanaika/agy-market/releases/download/v1.1.0/agy-market-v1.1.0.tgz install
 ```
 
 ### Local Development (symlink mode)
@@ -159,4 +160,4 @@ If **AGY Market** helps your Antigravity workflow, consider giving it a ⭐ Star
 
 ## License
 
-MIT
+[MIT + No Capture License (MITNC-1.1)](LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`). See [`LICENSE`](LICENSE) for full terms.

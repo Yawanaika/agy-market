@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [v1.1.0] - 2026-12-26
+
+### Shared Core & Architecture / 共享底座与架构升级
+- **kit**: migrate CLI (`bin/cli.mjs`), WebDAV credential vault (`FileSecretVault` AES-256-GCM with transparent legacy plaintext migration), store (`writeJsonAtomic`, `readJson`, `RotatingAuditLog`, `redactText`), confirmation guard (`ChallengeStore` with `timingSafeEqual` and bounded capacity), MCP server helpers (`createAppHtmlReader`, `setupGracefulShutdown`), and MCP App bridge (`AgyAppBridge`) onto `agy-plugin-kit`.
+- **cli**: bundle `scripts/`, `site/`, `CHANGELOG.md`, and `package-lock.json` on `agy-market install` so `agy-market web` / `sync` work from installed copies; fix Windows Node 22 `npm.cmd` `EINVAL` and atomic staging swap.
+- **mcp**: split monolithic 22-action `market_manager` into read-only `market_query` and write `market_manage` tools with `zod` argument validation, base64 icon stripping, compact JSON + `truncateUtf8` context budgeting, `hideFloatingComposer: true` on `aux_pane`, and Giscus CSP (`resourceDomains` + `frameDomains`).
+- **license**: switch license to MITNC-1.1 (`SEE LICENSE IN LICENSE`).
+
+### Security Fixes / 安全加固
+- **installer,inventory,diagnostics (P0)**: eliminate Tarball Symlink -> Local Logo LFI chain — switch `extractTarballSafely` to async `spawn`, reject symlinks/hardlinks/devices/FIFOs via `tar -tvzf`, block Windows `..\` & drive prefixes, enforce file-count (4000) & extracted-size (100 MiB) anti-tar-bomb limits, verify `lstatSync` + `realpathSync` post-extraction, and enforce strict `lstatSync` + `realpathSync` + traversal guards in `readLocalLogoDataUri`, `hasLogo`, and diagnostics.
+- **ssrf (P1)**: harden `assertSafeRemoteHttpsUrl` & `isPrivateIp` for bracketed IPv6 (`[::1]`), `fe80::/10` (`fe90`–`febf`), `64:ff9b::/96`, `ff00::/8`, and reserved IPv4 CIDRs (`192.0.0.0/24`, `198.18.0.0/15`, `224.0.0.0/4`, `240.0.0.0/4`); switch `fetchWithTimeout` to manual redirect following (max 5 hops) with per-hop SSRF validation and cross-origin auth header stripping; apply SSRF & streaming byte caps to custom catalogs, npm/remote tarballs, WebDAV, and truncated GitHub Gists (`raw_url`).
+- **supply-chain (P1)**: bind `restoreBackup` and `prepareApplyPreset` challenges to canonical SHA-256 digests; add post-extraction secondary confirmation when static scanning discovers undisclosed capability red-lines; prevent dependency confusion by blocking public npm matching for `private: true` and `local`/`github`/`tarball` installs; preserve GitHub tags/refs & `catalogId` on updates and encode branch segments with `/`; lock target plugin directories with `withFileLock`, handle broken symlinks via `lstatSync`, reject invalid `sourceKind`, and restrict orphan cleanup to directories older than 10 minutes.
+- **scanner (P1)**: parse `hooks.json`, `mcp_config.json`, and `package.json` lifecycle scripts; expand static scanner to `.bash`/`.zsh`/`.ps1`/`.bat`/`.cmd`/`.py` and additional JS APIs; head+tail sample >256 KB files with `truncated`/`skippedFiles`/`evidence` reporting; tighten `credentials` rules to reduce false positives.
+
+### Bug Fixes & Frontend UX / 问题修复与前端体验
+- **markdown (P0)**: fix 100% infinite loop in `SafeMarkdown` and `renderSafeMarkdownHtml` on non-heading `#` lines (`#hashtag`, `#42`, `#######`, `#`) with strict `/^#{1,6}\s+\S/` alignment and forward-progress fallback; enforce `https?://` on generated `<a href>` links in `build-site.mjs`.
+- **catalog (P0)**: tag cache entries with `offlineOnly` so `skipNetwork: true` snapshots never poison subsequent live fetches, deduplicate concurrent `inFlight` requests, and invalidate cache on `restoreBackup`, `rollbackSnapshot`, and `githubProxy` settings changes.
+- **search,jsonc,semver**: remove destructive single-char CJK stopwords (`能`/`找`/`搜`/`个`) so compound queries like `性能` stay intact; add Latin prefix matching & precompiled regexes; protect string literals in JSONC trailing-comma cleanup; unify SemVer 2.0.0 numeric prerelease comparison (`alpha.10 > alpha.2`) and support spaced/wildcard `.x` ranges in `compatibility.ts`; cap update check concurrency at 6 with `GITHUB_TOKEN`/`GH_TOKEN` support; add LRU limits to README/changelog caches and TTL to runtime binary cache.
+- **ui**: add 48-card incremental pagination & 200ms search debounce to `DiscoverPanel`, react to secondary `open_market_console` queries/categories, reset `allowScripts` on plugin switch; show explicit `installSource`/`installSpec` in backup/preset/rollback diffs; guard clipboard writes in `BackupPanel` & `DiagnosticsPanel`; eliminate double startup RPC, locale closure overwrites, and queue ref races in `AppRoot`; reset `GithubRoutedImg` retry state on prop changes.
+
+**Full Changelog**: https://github.com/Yawanaika/agy-market/compare/v1.0.3...v1.1.0
+
+
 ## [v1.0.3] - 2026-12-12
 
 ### Security & Quality / 安全与质量改进

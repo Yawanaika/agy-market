@@ -1,6 +1,8 @@
-import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { RotatingAuditLog } from 'agy-plugin-kit/audit';
+import { ensureDir, FILE_MODE, readJson, writeJsonAtomic } from 'agy-plugin-kit/io';
+import { redactText } from 'agy-plugin-kit/redact';
 import type {
   AuditEntry,
   Locale,
@@ -11,6 +13,8 @@ import type {
   RegionProbeResult,
   UserCatalogConfig,
 } from '../types.js';
+
+export { redactText };
 
 export const DEFAULT_PLUGINS_DIR = path.join(os.homedir(), '.gemini', 'config', 'plugins');
 export const DEFAULT_DATA_DIR = path.join(os.homedir(), '.gemini', 'antigravity', 'plugin_data', 'agy-market');
@@ -49,30 +53,12 @@ export function defaultState(): MarketStateData {
   };
 }
 
-export function redactText(input: string, extraSecrets: string[] = []): string {
-  const home = os.homedir();
-  let out = input;
-  if (home && home.length > 1) {
-    out = out.split(home).join('~');
-  }
-  out = out
-    .replace(/\b(ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9_]{20,})\b/g, '[REDACTED_GH_TOKEN]')
-    .replace(/\b(npm_[A-Za-z0-9]{20,})\b/g, '[REDACTED_NPM_TOKEN]')
-    .replace(/\b(Bearer\s+)[A-Za-z0-9._~+/-]+=*/gi, '$1[REDACTED]')
-    .replace(/([a-z][a-z0-9+.-]*:\/\/[^/\s:@]+):([^/\s@]+)@/gi, '$1:[REDACTED]@');
-  for (const secret of extraSecrets) {
-    if (secret && secret.length >= 4) {
-      out = out.split(secret).join('[REDACTED]');
-    }
-  }
-  return out;
-}
-
 export class MarketStore {
   readonly dataDir: string;
   readonly pluginsDir: string;
   private readonly statePath: string;
   private readonly auditPath: string;
+  private readonly audit: RotatingAuditLog<Record<string, unknown>>;
   private state: MarketStateData;
 
   constructor(opts?: { dataDir?: string; pluginsDir?: string }) {
@@ -80,60 +66,58 @@ export class MarketStore {
     this.pluginsDir = path.resolve(opts?.pluginsDir ?? DEFAULT_PLUGINS_DIR);
     this.statePath = path.join(this.dataDir, 'state.json');
     this.auditPath = path.join(this.dataDir, 'audit.jsonl');
-    fs.mkdirSync(this.dataDir, { recursive: true });
+    ensureDir(this.dataDir);
+    this.audit = new RotatingAuditLog<Record<string, unknown>>(this.auditPath, {
+      fileMode: FILE_MODE,
+      redactFields: ['target', 'detail'],
+      maxFieldLength: 500,
+    });
     this.state = this.loadState();
   }
 
   private loadState(): MarketStateData {
-    if (!fs.existsSync(this.statePath)) {
+    const raw = readJson<Partial<MarketStateData> | null>(this.statePath, null);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
       return defaultState();
     }
-    try {
-      const raw = JSON.parse(fs.readFileSync(this.statePath, 'utf8')) as Partial<MarketStateData>;
-      const base = defaultState();
-      const merged: MarketStateData = {
-        version: 1,
-        favorites: Array.isArray(raw.favorites) ? raw.favorites.filter((x): x is string => typeof x === 'string') : [],
-        groups: raw.groups && typeof raw.groups === 'object' && !Array.isArray(raw.groups) ? { ...raw.groups } : {},
-        groupOrder: Array.isArray(raw.groupOrder)
-          ? raw.groupOrder.filter((x): x is string => typeof x === 'string')
-          : [],
-        notes: raw.notes && typeof raw.notes === 'object' && !Array.isArray(raw.notes) ? { ...raw.notes } : {},
-        userCatalogs: Array.isArray(raw.userCatalogs) ? raw.userCatalogs : [],
-        presets: Array.isArray(raw.presets) ? raw.presets : [],
-        managed: raw.managed && typeof raw.managed === 'object' && !Array.isArray(raw.managed) ? { ...raw.managed } : {},
-        dismissedUpdates:
-          raw.dismissedUpdates && typeof raw.dismissedUpdates === 'object' && !Array.isArray(raw.dismissedUpdates)
-            ? { ...raw.dismissedUpdates }
-            : {},
-        settings: {
-          ...base.settings,
-          ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}),
-        },
-        lastUpdateCheck: typeof raw.lastUpdateCheck === 'string' ? raw.lastUpdateCheck : undefined,
-        lastRegionProbe:
-          raw.lastRegionProbe && typeof raw.lastRegionProbe === 'object'
-            ? raw.lastRegionProbe
-            : undefined,
-        lastWebdavBackupAt: typeof raw.lastWebdavBackupAt === 'string' ? raw.lastWebdavBackupAt : undefined,
-        lastWebdavBackupError: typeof raw.lastWebdavBackupError === 'string' ? raw.lastWebdavBackupError : undefined,
-      };
-      // Reconcile groupOrder with groups map
-      merged.groupOrder = merged.groupOrder.filter((g) => Array.isArray(merged.groups[g]));
-      for (const key of Object.keys(merged.groups)) {
-        if (!merged.groupOrder.includes(key)) merged.groupOrder.push(key);
-      }
-      return merged;
-    } catch {
-      return defaultState();
+    const base = defaultState();
+    const merged: MarketStateData = {
+      version: 1,
+      favorites: Array.isArray(raw.favorites) ? raw.favorites.filter((x: unknown): x is string => typeof x === 'string') : [],
+      groups: raw.groups && typeof raw.groups === 'object' && !Array.isArray(raw.groups) ? { ...raw.groups } : {},
+      groupOrder: Array.isArray(raw.groupOrder)
+        ? raw.groupOrder.filter((x: unknown): x is string => typeof x === 'string')
+        : [],
+      notes: raw.notes && typeof raw.notes === 'object' && !Array.isArray(raw.notes) ? { ...raw.notes } : {},
+      userCatalogs: Array.isArray(raw.userCatalogs) ? raw.userCatalogs : [],
+      presets: Array.isArray(raw.presets) ? raw.presets : [],
+      managed: raw.managed && typeof raw.managed === 'object' && !Array.isArray(raw.managed) ? { ...raw.managed } : {},
+      dismissedUpdates:
+        raw.dismissedUpdates && typeof raw.dismissedUpdates === 'object' && !Array.isArray(raw.dismissedUpdates)
+          ? { ...raw.dismissedUpdates }
+          : {},
+      settings: {
+        ...base.settings,
+        ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}),
+      },
+      lastUpdateCheck: typeof raw.lastUpdateCheck === 'string' ? raw.lastUpdateCheck : undefined,
+      lastRegionProbe:
+        raw.lastRegionProbe && typeof raw.lastRegionProbe === 'object'
+          ? raw.lastRegionProbe
+          : undefined,
+      lastWebdavBackupAt: typeof raw.lastWebdavBackupAt === 'string' ? raw.lastWebdavBackupAt : undefined,
+      lastWebdavBackupError: typeof raw.lastWebdavBackupError === 'string' ? raw.lastWebdavBackupError : undefined,
+    };
+    // Reconcile groupOrder with groups map
+    merged.groupOrder = merged.groupOrder.filter((g) => Array.isArray(merged.groups[g]));
+    for (const key of Object.keys(merged.groups)) {
+      if (!merged.groupOrder.includes(key)) merged.groupOrder.push(key);
     }
+    return merged;
   }
 
   private saveState(): void {
-    fs.mkdirSync(this.dataDir, { recursive: true });
-    const tmp = `${this.statePath}.tmp-${process.pid}-${Date.now()}`;
-    fs.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: 'utf8', mode: 0o600 });
-    fs.renameSync(tmp, this.statePath);
+    writeJsonAtomic(this.statePath, this.state, FILE_MODE);
   }
 
   getState(): MarketStateData {
@@ -545,34 +529,24 @@ export class MarketStore {
   // --- Audit & Diagnostic Logs ---
 
   log(action: string, ok: boolean, target?: string, detail?: string, extraSecrets: string[] = []): void {
-    const entry: AuditEntry = {
+    const entry: Record<string, unknown> = {
       ts: new Date().toISOString(),
       action,
-      ...(target ? { target: redactText(target, extraSecrets) } : {}),
+      ...(target ? { target } : {}),
       ok,
-      ...(detail ? { detail: redactText(detail, extraSecrets).slice(0, 500) } : {}),
+      ...(detail ? { detail } : {}),
     };
     try {
-      fs.appendFileSync(this.auditPath, `${JSON.stringify(entry)}\n`, { encoding: 'utf8', mode: 0o600 });
+      this.audit.append(entry, extraSecrets);
     } catch {
       // Never crash on audit write failure
     }
   }
 
   readAuditTail(limit = 50): AuditEntry[] {
-    if (!fs.existsSync(this.auditPath)) return [];
+    const clamped = Math.max(1, Math.min(limit, 500));
     try {
-      const lines = fs.readFileSync(this.auditPath, 'utf8').trim().split('\n').filter(Boolean);
-      const slice = lines.slice(-Math.max(1, Math.min(limit, 500)));
-      const out: AuditEntry[] = [];
-      for (const line of slice) {
-        try {
-          out.push(JSON.parse(line) as AuditEntry);
-        } catch {
-          // ignore malformed line
-        }
-      }
-      return out.reverse();
+      return this.audit.tail(clamped, { newestFirst: true }) as unknown as AuditEntry[];
     } catch {
       return [];
     }

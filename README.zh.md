@@ -11,9 +11,10 @@
 [![Web Storefront](https://img.shields.io/badge/Web%20商店-在线访问-2563eb?logo=githubpages&logoColor=white)](https://yawanaika.github.io/agy-market/zh/)
 [![npm version](https://img.shields.io/npm/v/agy-market?color=cb3837&logo=npm)](https://www.npmjs.com/package/agy-market)
 [![GitHub Release](https://img.shields.io/github/v/release/Yawanaika/agy-market?include_prereleases&logo=github)](https://github.com/Yawanaika/agy-market/releases)
+[![CI](https://github.com/Yawanaika/agy-market/actions/workflows/ci.yml/badge.svg)](https://github.com/Yawanaika/agy-market/actions/workflows/ci.yml)
 [![Daily GitHub Sync](https://github.com/Yawanaika/agy-market/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/Yawanaika/agy-market/actions/workflows/sync-and-deploy.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.5.0-339933?logo=node.js&logoColor=white)](package.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Yawanaika/agy-market?style=social)](https://github.com/Yawanaika/agy-market/stargazers)
 [![M8ven_Score](https://m8ven.ai/badge/mcp/yawanaika/agy-market)](https://m8ven.ai/mcp/yawanaika/agy-market?s=readme)
 
@@ -38,15 +39,15 @@
 - **中英智能找插件与猜你喜欢**：支持自然语言口语去噪、中文二元切词与同义词扩展（`find_plugin`），并基于已装和收藏的插件智能推荐互补插件。
 - **插件详情预览与更新日志**：支持截图轮播与 Lightbox 大图、安全清洗后的 README 预览、内嵌 Release Notes 与最近 Commits 弹窗、后台周期自动检查更新（`0|6|12|72|168` 小时），以及基于 GitHub Discussions（giscus）的统一评论区。
 - **装前静态能力披露与运行环境兼容性检测**：
-  - 纯静态扫描插件代码与清单，披露 `shell`、`network`、`fs-read`、`fs-write`、`env`、`credentials`、`dynamic-code`、`hooks`、`mcp-server`、`mcp-app` 等能力，并高亮高权限红线组合。
+  - 纯静态扫描 `mcp_config.json`、`hooks.json`、`package.json` 生命周期脚本以及 JS/TS/Shell/Python 源码（超大文件支持头尾抽样与证据行号输出），披露 `shell`、`network`、`fs-read`、`fs-write`、`env`、`credentials`、`dynamic-code`、`hooks`、`mcp-server`、`mcp-app` 等能力，并高亮高权限红线组合。
   - 自动检测 `engines.node`、系统平台与 `mcp_config.json` 所需命令（如 `node` / `python3` / `uvx`）是否已在 `PATH` 可用。
-- **安全一键安装 / 更新 / 卸载与实时操作队列**：支持从目录、npm 包、GitHub 仓库（`owner/repo#ref`）、HTTPS 压缩包或本地目录（复制 / 软链接）安装；默认禁用 npm 构建脚本（`--ignore-scripts`）、拦截压缩包路径穿越、采用原子替换与失败回滚；AI 工具调用强制走 SHA-256 一次性确认挑战（`NEEDS_CONFIRMATION`）；批量操作全程接入全局实时操作队列抽屉，支持进度追踪与单项重试。
-- **分组、收藏、个人备注与插件预设方案**：给已装插件写一行个人备注（直接在卡片展示）、自定义分组与书签收藏；内置并支持自定义 **Plugin Presets（插件预设组合）**，可一键保存当前组合、导入/导出 JSON、预览差异并带自动快照安全应用。
+- **安全一键安装 / 更新 / 卸载与实时操作队列**：支持从目录、npm 包、GitHub 仓库（`owner/repo#ref`）、HTTPS 压缩包或本地目录（复制 / 软链接）安装；默认禁用 npm 构建脚本（`--ignore-scripts`）、严格校验 `tar -tvzf` 拦截软硬链/设备节点/tar 炸弹与跨平台路径穿越、跨进程文件锁、原子替换与失败回滚；模型侧拆分 `market_query`（只读）与 `market_manage`（写入）双工具并强制走 SHA-256 一次性确认挑战（含解压后新增红线二次确认）；批量操作全程接入全局实时操作队列抽屉，支持进度追踪与单项重试。
+- **分组、收藏、个人备注与插件预设方案**：给已装插件写一行个人备注（直接在卡片展示）、自定义分组与书签收藏；内置并支持自定义 **Plugin Presets（插件预设组合）**，可一键保存当前组合、导入/导出 JSON、预览差异（醒目展示实际安装来源与 `installSpec` 防换包）并带自动快照安全应用。
 - **本地历史快照、便携备份与云端同步**：
   - 支持带时间戳的本地 `0600` 历史快照、自定义保留上限与一键回滚。
-  - 支持可读 JSON 导出与安全合并模式恢复（不覆盖已有项）。
-  - 支持仅限 HTTPS 且带防内网 SSRF 校验的 **WebDAV 同步**，提供 `0600` 凭据记忆、**自定义 HTTP Headers 认证**（支持 Bearer Token / Cloudflare Access 等请求头，自动日志脱敏）与后台定时自动备份（`0|24|72|168` 小时）。
-  - 支持直连 `api.github.com` 的私有 **GitHub Gist** 同步。
+  - 支持可读 JSON 导出与安全合并模式恢复（对完整规范化备份对象计算 SHA-256 绑定确认挑战）。
+  - 支持仅限 HTTPS 且带完整 IPv4/IPv6 与逐跳重定向防 SSRF 校验的 **WebDAV 同步**，凭据基于 `agy-plugin-kit/vault` 以 **AES-256-GCM 静态加密**存储（透明兼容旧版明文并自动升级），提供 **自定义 HTTP Headers 认证**（支持 Bearer Token / Cloudflare Access 等请求头，跨源重定向自动剥离认证头并脱敏日志）与后台定时自动备份（`0|24|72|168` 小时）。
+  - 支持直连 `api.github.com` 的私有 **GitHub Gist** 同步（支持超大截断文件经 `raw_url` 安全拉取）。
 - **插件健康诊断与 AI 修复**：检测 Antigravity 加载器会静默丢弃的同名插件冲突、MCP 服务名冲突、缺失运行依赖命令、Node 版本不兼容、清单/logo 路径错误、缺失构建入口、失效软链接和残留临时目录；支持一键清理残留、生成/发送 AI 修复提示词及导出脱敏诊断日志。
 - **自动测速选区与多频道自更新**：支持首次自动并发测速识别 `global` / `cn` 区域与中国大陆多线路 fallback（拒绝反代 HTML 伪 200 页，鉴权请求始终直连），并内置 `stable` / `beta` / `dev` 更新频道切换与自更新检查。
 
@@ -73,7 +74,7 @@ agy-market install
 ### 从 GitHub Release 预构建包直接安装（已包含 `dist/`）
 
 ```bash
-npx -y https://github.com/Yawanaika/agy-market/releases/download/v1.0.0/agy-market-v1.0.0.tgz install
+npx -y https://github.com/Yawanaika/agy-market/releases/download/v1.1.0/agy-market-v1.1.0.tgz install
 ```
 
 ### 本地源码软链接开发
@@ -155,6 +156,6 @@ npm test
 
 如果 **AGY Market** 提升了你的 Antigravity 使用体验，欢迎点亮一颗 ⭐ Star 支持项目发展，让更多社区插件被发现！
 
-## 开源协议
+## 许可协议
 
-MIT
+本仓库采用 [MIT + No Capture License (MITNC-1.1)](LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`），详情请见 [`LICENSE`](LICENSE)。

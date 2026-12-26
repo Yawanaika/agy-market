@@ -57,7 +57,7 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">乔木</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/joeseesun/qiaomu-ui-learn-agy/main/assets/logo.svg" alt="乔木 UI 学习" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">乔木</span></div>
       <div>
         <h1>乔木 UI 学习</h1>
         <div class="powner">joeseesun/qiaomu-ui-learn · v0.1.0</div>
@@ -113,29 +113,28 @@
     <div class="detail-box web-readme">
       <h2>README</h2>
       <div class="prose" style="margin-top:.6rem;"><h2>乔木 UI 学习 · Antigravity 插件</h2>
-<p><strong>中文</strong> | [English](#english)</p>
-<p>&gt; 把 <strong>13,561+ 真实设计参考、62 个交互组件词典、44 种视觉风格图鉴和审美测验</strong> 直接装进 Antigravity 侧边栏，一边浏览交互标本、一边一键把复刻 Prompt 和 HTML 源码喂给 Agent 写代码。 &gt; Bring <strong>13,561+ real UI designs, 62 bilingual interactive UI components, 44 visual style systems, and an aesthetic quiz</strong> straight into Antigravity's side pane — inspect live specimens and send Vibe Coding replication briefs directly to your coding agent.</p>
-<p><a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/actions/workflows/ci.yml/badge.svg" rel="noopener" target="_blank">![CI</a>](https://github.com/joeseesun/qiaomu-ui-learn-agy/actions/workflows/ci.yml) <a href="https://img.shields.io/badge/License-MIT-blue.svg" rel="noopener" target="_blank">![License: MIT</a>](LICENSE) <a href="https://img.shields.io/badge/Antigravity-MCP%20App%20Plugin-black" rel="noopener" target="_blank">![Antigravity Plugin</a>](plugin.json)</p>
+<p><strong>中文</strong> | English</p>
+<blockquote><p>把 <strong>13,561+ 真实设计参考、62 个交互组件词典、44 种视觉风格图鉴和审美测验</strong> 直接装进 Antigravity 侧边栏，一边浏览交互标本、一边一键把复刻 Prompt 和 HTML 源码喂给 Agent 写代码。</p><p>Bring <strong>13,561+ real UI designs, 62 bilingual interactive UI components, 44 visual style systems, and an aesthetic quiz</strong> straight into Antigravity's side pane — inspect live specimens and send Vibe Coding replication briefs directly to your coding agent.</p></blockquote>
 <p><strong>已验证：</strong> <code>npm run check</code>（21 项测试全部通过，构建产物 <code>dist/app.html</code> 3.92 MiB） · <code>agy plugin validate . --strict</code>（0 警告通过）</p>
-<p>---</p>
+<hr>
 <h3>这是什么</h3>
 <p>这是 <a href="https://github.com/joeseesun/qiaomu-ui-learn" rel="noopener" target="_blank">乔木 UI 学习（Qiaomu UI Learn）</a> 的 <strong>Antigravity 原生插件版</strong>，基于 <a href="https://github.com/joeseesun/qiaomu-ui-learn-dsh" rel="noopener" target="_blank">qiaomu-ui-learn-dsh</a> 改造而来：</p>
 <ul><li><strong>零外部依赖一键安装</strong>：仓库内已提交自包含编译产物 <code>dist/mcp-server.mjs</code> 和单文件 <code>dist/app.html</code>，安装后无需再跑 <code>npm install</code> 即可启动。</li><li><strong>双模式可视化工作室</strong>：同时注册了 Antigravity 右侧辅助面板（<code>aux_pane</code>）和左侧全页入口（<code>global</code>）。</li><li><strong>真正懂设计的 Agent 协同</strong>：不仅能“看图”，还内置 <code>ui_learn_search</code> MCP 工具与 <code>SKILL.md</code>，Agent 写前端前可直接检索组件解剖、API 速查、视觉信号与复刻 Prompt。</li></ul>
 <h3>为什么在 Antigravity 里用它</h3>
 <p>在笔记软件里逛设计图库时，看完灵感还要手动复制、切换窗口、再粘贴给编程工具；而在 Antigravity 里：</p>
-<p>1. <strong>左边写代码、右边看 106 个可交互标本</strong>：所有动效与风格标本都是沙盒内真实可点、可交互的活页面。 2. <strong>一键发送给当前对话</strong>：在设计灯箱「复刻 Prompt」菜单或词典/风格 Prompt 块点击 <strong>发给 Agent</strong>，即可直接把风格规范或参考 HTML 源码注入当前 Antigravity 会话。 3. <strong>让模型先查词典再写界面</strong>：说一句「帮我做一个带文字乱序动效的 Bento 首页」，Agent 会先调 <code>ui_learn_search</code> 拿到结构化设计规范，再动手写代码。</p>
+<ol><li><strong>左边写代码、右边看 106 个可交互标本</strong>：所有动效与风格标本都是沙盒内真实可点、可交互的活页面。</li><li><strong>一键发送给当前对话</strong>：在设计灯箱「复刻 Prompt」菜单或词典/风格 Prompt 块点击 <strong>发给 Agent</strong>，即可直接把风格规范或参考 HTML 源码注入当前 Antigravity 会话。</li><li><strong>让模型先查词典再写界面</strong>：说一句「帮我做一个带文字乱序动效的 Bento 首页」，Agent 会先调 <code>ui_learn_search</code> 拿到结构化设计规范，再动手写代码。</li></ol>
 <h3>核心能力</h3>
-<p>| 能力 | 用户得到什么 | |---|---| | <strong>13,561+ 设计参考图库</strong> | 覆盖 184 个分类（Pages / Sections / Animations / Systems），支持中英文检索、密度切换、收藏夹与最近浏览 | | <strong>62 个交互组件词典</strong> | 每个词条含中英双语定义、组件解剖、框架 API 速查、AI 复刻 Prompt、Debug Prompt 及可交互标本 | | <strong>44 种视觉风格图鉴</strong> | 包含识别信号、易混淆风格对比、无障碍说明、代码配方与“生成该风格”提示词 | | <strong>审美测验与复习</strong> | 支持组件/风格/混合四选一测验，键盘快捷键作答，自动记录掌握度与间隔复习 | | <strong>五星评价与学习笔记</strong> | 支持星级/标签/笔记点评、单条或批量导出 Markdown，笔记持久化保存在 <code>${PLUGIN_DATA}/notes</code> | | <strong>MCP 工具 + Skill 联动</strong> | 提供 <code>open_ui_learn</code>、<code>ui_learn_search</code>、<code>ui_learn_notes</code> 与 <code>SKILL.md</code> / <code>rules/AGENTS.md</code> |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">能力</th><th style="text-align:left">用户得到什么</th></tr></thead><tbody><tr><td style="text-align:left"><strong>13,561+ 设计参考图库</strong></td><td style="text-align:left">覆盖 184 个分类（Pages / Sections / Animations / Systems），支持中英文检索、密度切换、收藏夹与最近浏览</td></tr><tr><td style="text-align:left"><strong>62 个交互组件词典</strong></td><td style="text-align:left">每个词条含中英双语定义、组件解剖、框架 API 速查、AI 复刻 Prompt、Debug Prompt 及可交互标本</td></tr><tr><td style="text-align:left"><strong>44 种视觉风格图鉴</strong></td><td style="text-align:left">包含识别信号、易混淆风格对比、无障碍说明、代码配方与“生成该风格”提示词</td></tr><tr><td style="text-align:left"><strong>审美测验与复习</strong></td><td style="text-align:left">支持组件/风格/混合四选一测验，键盘快捷键作答，自动记录掌握度与间隔复习</td></tr><tr><td style="text-align:left"><strong>五星评价与学习笔记</strong></td><td style="text-align:left">支持星级/标签/笔记点评、单条或批量导出 Markdown，笔记持久化保存在 <code>${PLUGIN_DATA}/notes</code></td></tr><tr><td style="text-align:left"><strong>MCP 工具 + Skill 联动</strong></td><td style="text-align:left">提供 <code>open_ui_learn</code>、<code>ui_learn_search</code>、<code>ui_learn_notes</code> 与 <code>SKILL.md</code> / <code>rules/AGENTS.md</code></td></tr></tbody></table></div>
 <h3>快速开始</h3>
 <h4>最快安装路径（推荐）</h4>
 <p>要求已安装 Node.js &gt;= 22 与 Antigravity CLI（<code>agy</code>）：</p>
 <p><strong>方式 A · 一句话让 Antigravity 自己装（最省事）：</strong></p>
 <p>直接在 Antigravity 对话框里发送：</p>
-<p>&gt; 「请帮我用 <code>agy plugin install https://github.com/joeseesun/qiaomu-ui-learn-agy</code> 安装乔木 UI 学习插件，安装完成后打开它的侧边栏面板。」</p>
+<blockquote><p>「请帮我用 <code>agy plugin install https://github.com/joeseesun/qiaomu-ui-learn-agy</code> 安装乔木 UI 学习插件，安装完成后打开它的侧边栏面板。」</p></blockquote>
 <p><strong>方式 B · 终端一行命令安装：</strong></p>
 <pre><code>agy plugin install https://github.com/joeseesun/qiaomu-ui-learn-agy</code></pre>
 <p>安装完成后无需重启，可在对话中直接说：</p>
-<p>&gt; 「打开乔木 UI 学习面板，帮我挑一个适合 SaaS Dashboard 的参考设计」</p>
+<blockquote><p>「打开乔木 UI 学习面板，帮我挑一个适合 SaaS Dashboard 的参考设计」</p></blockquote>
 <p>或点击侧边栏 / 右侧面板 <code>+</code> 菜单中的 <strong>乔木 UI 学习</strong> 打开可视化界面。</p>
 <p>手动克隆安装（本地开发 / 离线调试）</p>
 <pre><code>git clone https://github.com/joeseesun/qiaomu-ui-learn-agy.git ~/.gemini/config/plugins/qiaomu-ui-learn</code></pre>
@@ -145,18 +144,18 @@ npm install
 npm run check
 agy plugin validate . --strict</code></pre>
 <h3>MCP 工具与 Skill 目录</h3>
-<p>| 名称 | 类型 | 说明 | |---|---|---| | <code>open_ui_learn</code> | MCP Tool（UI 入口） | 打开「乔木 UI 学习」面板，可选传入 <code>tab</code>（<code>gallery</code> / <code>dictionary</code> / <code>styles</code> / <code>quiz</code>）与 <code>query</code> | | <code>ui_learn_search</code> | MCP Tool（Agent 可调用） | 按关键词检索图库、UI 词典和视觉风格，返回结构化规范与 Prompt | | <code>ui_learn_notes</code> | MCP Tool（Agent 可调用） | 列出、读取、写入 <code>${PLUGIN_DATA}/notes</code> 下的 Markdown 学习笔记 | | <code>host_rpc</code> | MCP Tool（仅 App 内部可见） | 为 MCP App 前端提供设置/收藏/笔记读写与参考源码拉取 | | <code>qiaomu-ui-learn</code> | Agent Skill (<code>skills/qiaomu-ui-learn/SKILL.md</code>) | 指导 Agent 何时查询设计词典、风格信号并打开可视化面板 |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">名称</th><th style="text-align:left">类型</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>open_ui_learn</code></td><td style="text-align:left">MCP Tool（UI 入口）</td><td style="text-align:left">打开「乔木 UI 学习」面板，可选传入 <code>tab</code>（<code>gallery</code> / <code>dictionary</code> / <code>styles</code> / <code>quiz</code>）与 <code>query</code></td></tr><tr><td style="text-align:left"><code>ui_learn_search</code></td><td style="text-align:left">MCP Tool（Agent 可调用）</td><td style="text-align:left">按关键词检索图库、UI 词典和视觉风格，返回结构化规范与 Prompt</td></tr><tr><td style="text-align:left"><code>ui_learn_notes</code></td><td style="text-align:left">MCP Tool（Agent 可调用）</td><td style="text-align:left">列出、读取、写入 <code>${PLUGIN_DATA}/notes</code> 下的 Markdown 学习笔记</td></tr><tr><td style="text-align:left"><code>host_rpc</code></td><td style="text-align:left">MCP Tool（仅 App 内部可见）</td><td style="text-align:left">为 MCP App 前端提供设置/收藏/笔记读写与参考源码拉取</td></tr><tr><td style="text-align:left"><code>qiaomu-ui-learn</code></td><td style="text-align:left">Agent Skill (<code>skills/qiaomu-ui-learn/SKILL.md</code>)</td><td style="text-align:left">指导 Agent 何时查询设计词典、风格信号并打开可视化面板</td></tr></tbody></table></div>
 <h3>架构与安全边界</h3>
 <ul><li><strong>本地持久化</strong>：学习状态与收藏保存在 <code>--data-dir</code>（默认 <code>${PLUGIN_DATA}</code>）下的 <code>state.json</code>，采用原子写入与 <code>revision</code> 乐观锁防并发覆盖；笔记严格限制在 <code>${PLUGIN_DATA}/notes</code> 内，拒绝目录穿越与软链接跟随。</li><li><strong>CSP 与网络边界</strong>：MCP App 运行于独立隔离 iframe，仅对 Kombai 官方静态资源域名（<code>kombai-assets.b-cdn.net</code> / <code>agent.kombai.com</code>）与预览框（<code>player.vimeo.com</code>）放行；参考 HTML 源码拉取校验公开路径、15 秒超时与 2 MB 上限。</li><li><strong>零运行时依赖</strong>：<code>dist/mcp-server.mjs</code> 由 esbuild 打包，仅引用 <code>node:*</code> 内置模块；<code>dist/app.html</code> 将全部前端脚本、样式、词典与 106 个标本数据打包为单个 HTML（3.92 MiB）。</li></ul>
 <h3>来源谱系与开源协议</h3>
-<ul><li><strong>开源协议</strong>：MIT（详见 [LICENSE](LICENSE)）</li><li><strong>原版 Obsidian 插件</strong>：<a href="https://github.com/joeseesun/qiaomu-ui-learn" rel="noopener" target="_blank">joeseesun/qiaomu-ui-learn</a></li><li><strong>DSH 移植上游</strong>：<a href="https://github.com/joeseesun/qiaomu-ui-learn-dsh" rel="noopener" target="_blank">joeseesun/qiaomu-ui-learn-dsh</a>（基线 <code>f4b6a61</code>）</li><li><strong>数据来源与第三方声明</strong>：图库索引与缩略图来自 Kombai Gallery，UI 词典整理自 <code>joeseesun/learnui</code>（原英文内容来自 namethatui.com），其余依赖许可详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。</li></ul>
+<ul><li><strong>开源协议</strong>：MIT（详见 <a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/HEAD/LICENSE" rel="noopener" target="_blank">LICENSE</a>）</li><li><strong>原版 Obsidian 插件</strong>：<a href="https://github.com/joeseesun/qiaomu-ui-learn" rel="noopener" target="_blank">joeseesun/qiaomu-ui-learn</a></li><li><strong>DSH 移植上游</strong>：<a href="https://github.com/joeseesun/qiaomu-ui-learn-dsh" rel="noopener" target="_blank">joeseesun/qiaomu-ui-learn-dsh</a>（基线 <code>f4b6a61</code>）</li><li><strong>数据来源与第三方声明</strong>：图库索引与缩略图来自 Kombai Gallery，UI 词典整理自 <code>joeseesun/learnui</code>（原英文内容来自 namethatui.com），其余依赖许可详见 <a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/HEAD/THIRD_PARTY_NOTICES.md" rel="noopener" target="_blank">THIRD_PARTY_NOTICES.md</a>。</li></ul>
 <h3>实测验证</h3>
 <ul><li><code>npm run check</code>：构建 <code>dist/mcp-server.mjs</code> + <code>dist/app.html</code>（3.92 MiB），运行 21 项单元测试与 MCP stdio 集成测试全部通过。</li><li><code>agy plugin validate . --strict</code>：以严格模式校验 <code>plugin.json</code>、<code>mcp_config.json</code>、<code>assets/logo.svg</code>、<code>rules/AGENTS.md</code> 与 <code>skills/qiaomu-ui-learn/SKILL.md</code>，0 错误 0 警告。</li><li><strong>已知限制</strong>：在左侧全页模式（<code>global</code>）下，Antigravity 宿主不提供当前对话发送权限，「发给 Agent」会自动降级为复制提示词，需在右侧 <code>aux_pane</code> 面板中使用直接发送功能。</li></ul>
 <h3>关于向阳乔木</h3>
 <ul><li>个人主页：<a href="https://qiaomu.ai" rel="noopener" target="_blank">qiaomu.ai</a></li><li>博客：<a href="https://blog.qiaomu.ai" rel="noopener" target="_blank">blog.qiaomu.ai</a></li><li>乔木推荐导航：<a href="https://tuijian.qiaomu.ai" rel="noopener" target="_blank">tuijian.qiaomu.ai</a></li><li>X：<a href="https://x.com/vista8" rel="noopener" target="_blank">@vista8</a></li><li>GitHub：<a href="https://github.com/joeseesun" rel="noopener" target="_blank">@joeseesun</a></li><li>微信公众号：<strong>向阳乔木推荐看</strong></li></ul>
-<p>---</p>
+<hr>
 <h2>English</h2>
-<p>&gt; <strong>Qiaomu UI Learn for Antigravity</strong> — Browse 13,561+ real UI designs, a 62-entry bilingual UI component dictionary, 44 visual style systems, and an interactive aesthetic quiz directly inside Antigravity, with one-click Vibe Coding prompt handoff to your coding agent.</p>
+<blockquote><p><strong>Qiaomu UI Learn for Antigravity</strong> — Browse 13,561+ real UI designs, a 62-entry bilingual UI component dictionary, 44 visual style systems, and an interactive aesthetic quiz directly inside Antigravity, with one-click Vibe Coding prompt handoff to your coding agent.</p></blockquote>
 <h3>Quick Start</h3>
 <p>Requires Node.js &gt;= 22 and Antigravity CLI (<code>agy</code>):</p>
 <pre><code>agy plugin install https://github.com/joeseesun/qiaomu-ui-learn-agy</code></pre>
@@ -164,7 +163,7 @@ agy plugin validate . --strict</code></pre>
 <h3>What Is Included</h3>
 <ul><li><strong>Prebuilt zero-runtime bundle</strong>: <code>dist/mcp-server.mjs</code> (Node built-ins only) and self-contained single-file <code>dist/app.html</code> (3.92 MiB) are committed so <code>agy plugin install</code> works without running <code>npm install</code>.</li><li><strong>Dual entrypoints</strong>: Registered for both Antigravity's side pane (<code>aux_pane</code>) and full-page sidebar (<code>global</code>).</li><li><strong>Agent integration</strong>: Clicking <strong>Send to Agent</strong> in prompt blocks or the lightbox replication menu sends briefs straight into the active Antigravity conversation (falling back cleanly to clipboard copy in <code>global</code> full-page views).</li><li><strong>MCP tools</strong>: <code>open_ui_learn</code>, <code>ui_learn_search</code>, <code>ui_learn_notes</code>, and app-only <code>host_rpc</code>.</li></ul>
 <h3>Verification &amp; Limits</h3>
-<ul><li>Verified with <code>npm run check</code> (21/21 tests passing, including live stdio JSON-RPC integration tests against <code>dist/mcp-server.mjs</code>) and <code>agy plugin validate . --strict</code> (0 errors, 0 warnings).</li><li>Remote thumbnails and HTML source previews load on demand from Kombai's public CDN under strict CSP and URL allowlists.</li><li>Licensed under <strong>MIT</strong>; see [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [docs/ADAPTATION.md](docs/ADAPTATION.md).</li></ul></div>
+<ul><li>Verified with <code>npm run check</code> (21/21 tests passing, including live stdio JSON-RPC integration tests against <code>dist/mcp-server.mjs</code>) and <code>agy plugin validate . --strict</code> (0 errors, 0 warnings).</li><li>Remote thumbnails and HTML source previews load on demand from Kombai's public CDN under strict CSP and URL allowlists.</li><li>Licensed under <strong>MIT</strong>; see <a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/HEAD/LICENSE" rel="noopener" target="_blank">LICENSE</a>, <a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/HEAD/THIRD_PARTY_NOTICES.md" rel="noopener" target="_blank">THIRD_PARTY_NOTICES.md</a>, and <a href="https://github.com/joeseesun/qiaomu-ui-learn-agy/blob/HEAD/docs/ADAPTATION.md" rel="noopener" target="_blank">docs/ADAPTATION.md</a>.</li></ul></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -185,7 +184,7 @@ agy plugin validate . --strict</code></pre>
       <dl class="kv-list">
         <dt>Author</dt><dd>joeseesun</dd>
         <dt>Version</dt><dd>v0.1.0</dd>
-        <dt>Stars</dt><dd>★ 185</dd>
+        <dt>Stars</dt><dd>★ 224</dd>
         
         <dt>Listed</dt><dd>2026-12-10</dd>
         <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
@@ -203,33 +202,21 @@ agy plugin validate . --strict</code></pre>
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-powertools agy powertools agy-community ui productivity ui telemetry branch subagent codex claude dashboard shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：会话分支（branch-session）、外部子代理调度（codex / claude code / direct api）、上下文遥测与用量面板。 native ui enhancements, session branching, external subagent delegation (codex / claude code / direct api), context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-powertools agy powertools whitebr1ck ui productivity ui telemetry branch subagent codex claude dashboard antigravity antigravity-plugin ui-enhancement shell network fs-read env mcp-server antigravity 2.0 原生界面与工作流增强套件：界面汉化、类 codex 紧凑排版与阶段汇报、会话分支（branch-session）、外部子代理调度、上下文遥测与用量面板。 native ui enhancements, codex-style stage updates and compact layout, session branching, external subagent delegation, context telemetry, and usage dashboard for antigravity 2.0." data-cats="ui,productivity" data-caps="shell,network,fs-read,env,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/WhiteBr1ck/agy-powertools/main/assets/logo.svg" alt="Agy Powertools" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../p/agy-powertools/">Agy Powertools</a>
-      <div class="powner">agy-community/agy-powertools</div>
+      <div class="powner">WhiteBr1ck/agy-powertools</div>
     </div>
   </div>
-  <p>Native UI enhancements, session branching, external subagent delegation (Codex / Claude Code / Direct API), context telemetry, and usage dashboard for Antigravity 2.0.</p>
+  <p>Native UI enhancements, Codex-style stage updates and compact layout, session branching, external subagent delegation, context telemetry, and usage dashboard for Antigravity 2.0.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×2</span><span class="badge badge-warn">Privileged</span></div>
-  <div class="pmeta"><span>★ 110</span><span>v2.20.0</span><span class="pc">UI &amp; Workflow</span></div>
-</li>
-<li class="pcard" data-search="antislop antislop miqdadbadjuber ui accessibility agent-skills ai-agents ai-coding-agent ai-slop anti-slop claude-code copywriting design-rules ui-design pi-package rules for an ai coding agent to filter out generic ai-generated ui designs, text, and code. rules for an ai coding agent to filter out generic ai-generated ui designs, text, and code." data-cats="ui" data-caps="" data-mcpapp="0">
-  <div class="pcard-top">
-    <div class="pavatar">AN</div>
-    <div>
-      <a class="pname" href="../../p/antislop/">antislop</a>
-      <div class="powner">miqdadbadjuber/antislop</div>
-    </div>
-  </div>
-  <p>Rules for an AI coding agent to filter out generic AI-generated UI designs, text, and code.</p>
-  <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 11,197</span><span>v4.1.0</span><span class="pc">UI &amp; Workflow</span></div>
+  <div class="pmeta"><span>★ 7,432</span><span>v2.20.23</span><span class="pc">UI &amp; Workflow</span></div>
 </li>
 <li class="pcard" data-search="obsidian-prism obsidian prism rmvdesi ui antigravity desktop-customization developer-tools gplv3 optical-ui spring-animation theme ui-theme webgl2 spring-motion telemetry thought-translator optical ui &amp; motion suite for antigravity — unified 4-tier spring choreography, daylight crystal themes, 512k telemetry vial, and effort slider. optical ui &amp; motion suite for antigravity — unified 4-tier spring choreography, daylight crystal themes, 512k telemetry vial, and effort slider." data-cats="ui" data-caps="" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">OB</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/RMvdesi/obsidian-prism/main/assets/logo.svg" alt="Obsidian Prism" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">OB</span></div>
     <div>
       <a class="pname" href="../../p/obsidian-prism/">Obsidian Prism</a>
       <div class="powner">RMvdesi/obsidian-prism</div>
@@ -237,7 +224,19 @@ agy plugin validate . --strict</code></pre>
   </div>
   <p>Optical UI &amp; Motion Suite for Antigravity — unified 4-tier spring choreography, daylight crystal themes, 512K telemetry vial, and effort slider.</p>
   <div class="tags"></div>
-  <div class="pmeta"><span>★ 5,308</span><span>v1.0.9</span><span class="pc">UI &amp; Workflow</span></div>
+  <div class="pmeta"><span>★ 6,306</span><span>v1.1.3</span><span class="pc">UI &amp; Workflow</span></div>
+</li>
+<li class="pcard" data-search="cog-second-brain cog-second-brain huytieu cloud ui productivity agent-plugins agent-skills agentic ai-agents claude-code closed-loop cursor garry-tan gbrain gemini-cli-extension gstack knowledge-management loop-engineering obsidian people-crm productivity second-brain self-evolving verification-harness worker-agents self-evolving second brain with 49 ai agent skills, 10 agents, and people crm. closed-loop harness: a v-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product ui. works with claude code, antigravity, cursor, kiro, gemini cli, codex, and any agent plugins conformant client. self-evolving second brain with 49 ai agent skills, 10 agents, and people crm. closed-loop harness: a v-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product ui. works with claude code, antigravity, cursor, kiro, gemini cli, codex, and any agent plugins conformant client." data-cats="cloud,ui,productivity" data-caps="" data-mcpapp="0">
+  <div class="pcard-top">
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/10217502?v=4&amp;s=96" alt="cog-second-brain" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
+    <div>
+      <a class="pname" href="../../p/cog-second-brain/">cog-second-brain</a>
+      <div class="powner">huytieu/cog-second-brain</div>
+    </div>
+  </div>
+  <p>Self-evolving second brain with 49 AI agent skills, 10 agents, and people CRM. Closed-loop harness: a V-model verification lifecycle (spec to evidence, criterion-traced checkpoints), read-only verifier agents that observe artifacts instead of trusting worker summaries, risk lanes, multi-session ultragoals with a north-star acceptance gate, plus craft skills for writing, visual work, and a paired anti-slop design system for marketing and product UI. Works with Claude Code, Antigravity, Cursor, Kiro, Gemini CLI, Codex, and any Agent Plugins conformant client.</p>
+  <div class="tags"><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 1,621</span><span>v3.23.0</span><span class="pc">Cloud &amp; Deploy</span></div>
 </li>
   </ul>
 </section>
@@ -245,7 +244,7 @@ agy plugin validate . --strict</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-import { assertSafeRemoteHttpsUrl, fetchWithTimeout } from '../net/http.js';
+import { assertSafeRemoteHttpsUrl, fetchWithTimeout, readResponseBufferWithLimit } from '../net/http.js';
 import { MarketStore, redactText } from '../store/index.js';
 import type {
   BackupRestorePreview,
@@ -279,15 +279,14 @@ export async function pushBackupWebDav(
     headers: opts.headers,
     defaultContentType: 'application/json; charset=utf-8',
   });
-  const init: RequestInit & { timeoutMs?: number } = {
+  const res = await fetchWithTimeout(parsed.toString(), {
     method: 'PUT',
     headers: reqHeaders,
     body: JSON.stringify(backup, null, 2),
     timeoutMs: 20_000,
-  };
-  const res = opts.fetchImpl
-    ? await opts.fetchImpl(parsed.toString(), init)
-    : await fetchWithTimeout(parsed.toString(), init);
+    ssrfSafe: true,
+    fetchImpl: opts.fetchImpl,
+  });
   if (!res.ok) {
     throw new Error(redactText(`WebDAV upload failed (HTTP ${res.status})`, webdavSecretsToRedact(opts)));
   }
@@ -307,18 +306,18 @@ export async function pullBackupWebDav(opts: {
     password: opts.password,
     headers: opts.headers,
   });
-  const init: RequestInit & { timeoutMs?: number } = {
+  const res = await fetchWithTimeout(parsed.toString(), {
     method: 'GET',
     headers: reqHeaders,
     timeoutMs: 20_000,
-  };
-  const res = opts.fetchImpl
-    ? await opts.fetchImpl(parsed.toString(), init)
-    : await fetchWithTimeout(parsed.toString(), init);
+    ssrfSafe: true,
+    fetchImpl: opts.fetchImpl,
+  });
   if (!res.ok) {
     throw new Error(redactText(`WebDAV download failed (HTTP ${res.status})`, webdavSecretsToRedact(opts)));
   }
-  const json = await res.json();
+  const buf = await readResponseBufferWithLimit(res, MAX_BACKUP_BYTES);
+  const json = JSON.parse(buf.toString('utf8'));
   const checked = validateBackupDocument(json);
   if (!checked.ok) throw new Error(checked.error);
   return checked.backup;
@@ -328,7 +327,7 @@ export async function pullBackupWebDav(opts: {
 
 export async function pushBackupGist(
   backup: MarketBackup,
-  opts: { token: string; gistId?: string },
+  opts: { token: string; gistId?: string; fetchImpl?: typeof fetch },
 ): Promise<{ gistId: string; htmlUrl: string }> {
   const token = opts.token.trim();
   if (!token) throw new Error('GitHub token is required / 需要提供 GitHub Token');
@@ -354,6 +353,8 @@ export async function pushBackupGist(
       },
     }),
     timeoutMs: 20_000,
+    ssrfSafe: true,
+    fetchImpl: opts.fetchImpl,
   });
   if (!res.ok) {
     throw new Error(redactText(`GitHub Gist sync failed (HTTP ${res.status})`, [token]));
@@ -363,7 +364,11 @@ export async function pushBackupGist(
   return { gistId: data.id, htmlUrl: data.html_url ?? `https://gist.github.com/${data.id}` };
 }
 
-export async function pullBackupGist(opts: { token: string; gistId: string }): Promise<MarketBackup> {
+export async function pullBackupGist(opts: {
+  token: string;
+  gistId: string;
+  fetchImpl?: typeof fetch;
+}): Promise<MarketBackup> {
   const token = opts.token.trim();
   const gistId = opts.gistId.trim();
   if (!token || !gistId) throw new Error('GitHub token and Gist ID are required / 需要提供 GitHub Token 和 Gist ID');
@@ -374,16 +379,48 @@ export async function pullBackupGist(opts: { token: string; gistId: string }): P
       Authorization: `Bearer ${token}`,
     },
     timeoutMs: 20_000,
+    ssrfSafe: true,
+    fetchImpl: opts.fetchImpl,
   });
   if (!res.ok) {
     throw new Error(redactText(`GitHub Gist fetch failed (HTTP ${res.status})`, [token]));
   }
-  const data = (await res.json()) as { files?: Record<string, { content?: string }> };
+  const data = (await res.json()) as {
+    files?: Record<string, { content?: string; truncated?: boolean; raw_url?: string }>;
+  };
   const file = data.files?.[GIST_FILENAME];
-  if (!file?.content) {
+  if (!file) {
     throw new Error(`Gist ${gistId} does not contain ${GIST_FILENAME}`);
   }
-  const parsed = JSON.parse(file.content);
+
+  let rawContent: string;
+  if (file.truncated === true) {
+    if (typeof file.raw_url !== 'string' || !file.raw_url.trim()) {
+      throw new Error(`Gist file ${GIST_FILENAME} is truncated and missing raw_url`);
+    }
+    const safeRawUrl = await assertSafeRemoteHttpsUrl(file.raw_url.trim());
+    const rawRes = await fetchWithTimeout(safeRawUrl.toString(), {
+      method: 'GET',
+      timeoutMs: 20_000,
+      ssrfSafe: true,
+      fetchImpl: opts.fetchImpl,
+    });
+    if (!rawRes.ok) {
+      throw new Error(redactText(`GitHub Gist raw fetch failed (HTTP ${rawRes.status})`, [token]));
+    }
+    const rawBuf = await readResponseBufferWithLimit(rawRes, MAX_BACKUP_BYTES);
+    rawContent = rawBuf.toString('utf8');
+  } else {
+    if (typeof file.content !== 'string' || !file.content) {
+      throw new Error(`Gist ${gistId} does not contain ${GIST_FILENAME}`);
+    }
+    if (Buffer.byteLength(file.content, 'utf8') > MAX_BACKUP_BYTES) {
+      throw new Error(`Backup exceeds maximum allowed size (${MAX_BACKUP_BYTES} bytes)`);
+    }
+    rawContent = file.content;
+  }
+
+  const parsed = JSON.parse(rawContent);
   const checked = validateBackupDocument(parsed);
   if (!checked.ok) throw new Error(checked.error);
   return checked.backup;

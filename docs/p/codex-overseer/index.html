@@ -15,7 +15,7 @@
 <meta property="og:title" content="Codex 监工 — Google Antigravity Plugin · AGY Market">
 <meta property="og:description" content="Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/p/codex-overseer/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codex 监工","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.5","description":"Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.","url":"https://yawanaika.github.io/agy-market/p/codex-overseer/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codex 监工","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.7","description":"Run parallel Codex jobs with optional Git worktrees, event-driven waits, and a conversation-scoped blackboard in the sidebar.","url":"https://yawanaika.github.io/agy-market/p/codex-overseer/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/kingrichsound/agy-whip-codex/main/assets/logo.svg" alt="Codex 监工" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
       <div>
         <h1>Codex 监工</h1>
-        <div class="powner">kingrichsound/codex-overseer · v1.5.5</div>
+        <div class="powner">kingrichsound/codex-overseer · v1.5.7</div>
       </div>
     </div>
 
@@ -114,23 +114,22 @@
       <h2>README</h2>
       <div class="prose" style="margin-top:.6rem;"><h2>agy-whip-codex（Codex 监工）</h2>
 <p><strong>让发散的 Gemini 给严谨的 Codex 写任务书、抽鞭子验收。</strong> 面向 <strong>Google Antigravity + OpenAI Codex</strong> 的轻量原生插件。</p>
-<p><strong>简体中文</strong> · [English](./README.en.md)</p>
-<p><a href="https://img.shields.io/github/v/release/kingrichsound/agy-whip-codex?style=flat-square&amp;color=1d4ed8" rel="noopener" target="_blank">![Release</a>](https://github.com/kingrichsound/agy-whip-codex/releases/latest) <a href="https://img.shields.io/badge/Node.js-%E2%89%A5%2020-339933?style=flat-square" rel="noopener" target="_blank">![Node.js</a>](https://nodejs.org/) <a href="https://img.shields.io/badge/Protocol-Official%20codex%20app--server-047857?style=flat-square" rel="noopener" target="_blank">![Protocol</a>](https://openai.com/codex/) <a href="https://img.shields.io/badge/License-MIT-047857?style=flat-square" rel="noopener" target="_blank">![License: MIT</a>](./LICENSE)</p>
-<p>&gt; [!NOTE] &gt; <strong>100% AI 生成</strong>：本仓库全部代码、样式、测试与文档均由 Antigravity（Gemini）与 Codex（GPT）在真实对话中协作生成，不含手工编写代码。定位为个人开源小工具，MIT 协议自取魔改。</p>
+<p><strong>简体中文</strong> · <a href="https://github.com/kingrichsound/agy-whip-codex/blob/HEAD/README.en.md" rel="noopener" target="_blank">English</a></p>
+<blockquote><p>[!NOTE]</p><p><strong>100% AI 生成</strong>：本仓库全部代码、样式、测试与文档均由 Antigravity（Gemini）与 Codex（GPT）在真实对话中协作生成，不含手工编写代码。定位为个人开源小工具，MIT 协议自取魔改。</p></blockquote>
 <ul><li><strong>纯官方协议直连</strong>：仅调用本机官方 <code>codex app-server --stdio</code>，<strong>不抓包、不碰 Cookie/OAuth、无第三方反代</strong>；任务与黑板仅存本机 <code>${PLUGIN_DATA}</code>。</li><li><strong>零日常打扰</strong>：不挂常驻 <code>AGENTS.md</code> 或 <code>hooks.json</code>，不提 Codex 时完全隐身；唯一可选外网请求为 6h 缓存的 GitHub 版本检查（设 <code>CODEX_OVERSEER_DISABLE_UPDATE_CHECK=1</code> 可关）。</li></ul>
-<p>---</p>
+<hr>
 <h3>界面预览</h3>
 <p>浅色模式 · 任务监控与彩色 Git Diff 深色模式 · 多轮 Markdown 验收回复</p>
 <p>会话级「协作黑板」· 置顶契约与多 Agent 异步留言</p>
-<p>---</p>
+<hr>
 <h3>核心特性</h3>
 <ul><li><strong>抗热重载独立 Runner</strong>：每轮任务由 Double-Fork 独立进程执行，触发宿主重载不误杀在途任务，平时 0 常驻守护进程。</li><li><strong>剩余额度 &amp; 静默更新</strong>：顶栏下方微条原生读取 5h / 周剩余额度（API Key 自动静默降级）；按严格 SemVer 静默检查 GitHub 新版。</li><li><strong>速度档位动态适配</strong>：支持按所选模型自动拉取可用 <code>service_tier</code>（跟随配置 / 标准 / <code>Fast</code> / <code>Ultrafast</code>），侧边栏可设默认值，单次派活与抽鞭子也可临时覆写。</li><li><strong>工作区指示器 &amp; 彩色 Diff</strong>：卡片并排展示沙箱权限与工作区/Worktree 状态，详情一键复制路径；Diff 文件胶囊点击直开 Antigravity。</li><li><strong>多轮 Markdown &amp; 一键抽鞭子</strong>：共享 <code>原文 / MD</code> 切换（<code>marked</code> + <code>DOMPurify</code>），保留最近 20 轮回复与派活指令，可顺着原线程打回返工。</li><li><strong>并行 Worktree &amp; 协作黑板</strong>：支持多角色 detached Git worktree 并行施工、会话隔离黑板置顶契约与 <code>fs.watch</code> 事件唤醒。</li><li><strong>单向「龙语」彩蛋（L0–L3）</strong>：底部可选开关，默认 <code>L0</code> 关闭；开启后仅作用于发给 Codex 的指令与黑板，不污染聊天与代码。</li></ul>
-<p>---</p>
+<hr>
 <h3>快速安装</h3>
 <p><strong>前置要求</strong>：Google Antigravity · Node.js ≥ 20 · 已登录的官方 Codex CLI / Desktop（可用 <code>CODEX_BINARY_PATH</code> 指定）· Git</p>
 <h4>方式一：直接让 Gemini（Antigravity）帮你装（推荐）</h4>
 <p>直接在 Antigravity 对话框发一句即可：</p>
-<p>&gt; 「帮我安装一下这个 Antigravity 插件：https://github.com/kingrichsound/agy-whip-codex （优先下载最新 Release 解压到 <code>~/.gemini/config/plugins/agy-whip-codex</code>，拉不到就 git clone 后 <code>npm ci &amp;&amp; npm run build:ui</code>）」</p>
+<blockquote><p>「帮我安装一下这个 Antigravity 插件：https://github.com/kingrichsound/agy-whip-codex （优先下载最新 Release 解压到 <code>~/.gemini/config/plugins/agy-whip-codex</code>，拉不到就 git clone 后 <code>npm ci &amp;&amp; npm run build:ui</code>）」</p></blockquote>
 <h4>方式二：下载 Release 开箱即用包（免构建）</h4>
 <p>前往 <a href="https://github.com/kingrichsound/agy-whip-codex/releases/latest" rel="noopener" target="_blank">GitHub Releases</a> 下载压缩包，直接解压到 <code>~/.gemini/config/plugins/</code>（解压后为 <code>.../plugins/agy-whip-codex/plugin.json</code>）：</p>
 <ul><li><strong>Windows</strong>：下载 <code>agy-whip-codex-v*.zip</code>，解压到 <code>%USERPROFILE%\.gemini\config\plugins\</code></li><li><strong>macOS / Linux</strong>：</li></ul>
@@ -142,13 +141,13 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot;; Se
 <pre><code># macOS / Linux
 p=&quot;$HOME/.gemini/config/plugins/agy-whip-codex&quot;
 git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &amp;&amp; cd &quot;$p&quot; &amp;&amp; npm ci --no-audit --no-fund &amp;&amp; npm run build:ui</code></pre>
-<p>无需重启，在 <strong>Customizations</strong> 开启或在右侧辅助栏点击 <strong><code>+</code> → Codex 监工</strong> 即可使用。</p>
-<p>---</p>
+<p>无需重启，在 <strong>Customizations</strong> 开启或在右侧辅助栏点击 <strong>`+` → Codex 监工</strong> 即可使用。</p>
+<hr>
 <h3>常用口令</h3>
 <p>平时正常聊天零打扰，需要 Codex 时直接自然语言点名（或 <code>/codex-overseer</code>）：</p>
 <ul><li>「让 codex 实现 xxx，完成后你审一下 git diff 并跑测试验收」</li><li>「让 codex 只读 review 一下刚才的改动，找潜在 bug 和并发边界」</li><li>「用 <code>xhigh</code> 强度（或 <code>ultrafast</code> 档位）让 codex 排查这个问题」</li><li>「开 worktree 并行派两个 codex 做前后端，先在黑板置顶接口契约」</li></ul>
-<p>&gt; <strong>小提示</strong>：手动点 <code>+</code> 重开侧边栏时 Antigravity 不会自动透传会话 ID，通过顶部会话下拉框点选或派发一次任务即可自动绑定。</p>
-<p>---</p>
+<blockquote><p><strong>小提示</strong>：手动点 <code>+</code> 重开侧边栏时 Antigravity 不会自动透传会话 ID，通过顶部会话下拉框点选或派发一次任务即可自动绑定。</p></blockquote>
+<hr>
 <p>展开查看项目结构</p>
 <pre><code>./
 ├── plugin.json / mcp_config.json / package.json / THIRD_PARTY_NOTICES.md
@@ -166,7 +165,7 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
 ├── scripts/                  # job-runner.mjs / build-ui.mjs / board-mcp.mjs / wait-job.mjs
 └── skills/codex-overseer/    # 按需加载的 SKILL.md 与龙语参考语料</code></pre>
 <h3>致谢与 License</h3>
-<ul><li>龙语规则与语料改编自 <a href="https://github.com/2909603024qwj-spec/gpt-dragon-speak" rel="noopener" target="_blank">gpt-dragon-speak</a>（MIT）；UI 构建期使用 <a href="https://github.com/markedjs/marked" rel="noopener" target="_blank">marked</a> 与 <a href="https://github.com/cure53/DOMPurify" rel="noopener" target="_blank">DOMPurify</a>（详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。</li><li>基于 [MIT License](./LICENSE) 开源。</li></ul></div>
+<ul><li>龙语规则与语料改编自 <a href="https://github.com/2909603024qwj-spec/gpt-dragon-speak" rel="noopener" target="_blank">gpt-dragon-speak</a>（MIT）；UI 构建期使用 <a href="https://github.com/markedjs/marked" rel="noopener" target="_blank">marked</a> 与 <a href="https://github.com/cure53/DOMPurify" rel="noopener" target="_blank">DOMPurify</a>（详见 <a href="https://github.com/kingrichsound/agy-whip-codex/blob/HEAD/THIRD_PARTY_NOTICES.md" rel="noopener" target="_blank">THIRD_PARTY_NOTICES.md</a>）。</li><li>基于 <a href="https://github.com/kingrichsound/agy-whip-codex/blob/HEAD/LICENSE" rel="noopener" target="_blank">MIT License</a> 开源。</li></ul></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -186,8 +185,8 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
       <h2>Package Details</h2>
       <dl class="kv-list">
         <dt>Author</dt><dd>kingrichsound</dd>
-        <dt>Version</dt><dd>v1.5.5</dd>
-        <dt>Stars</dt><dd>★ 60</dd>
+        <dt>Version</dt><dd>v1.5.7</dd>
+        <dt>Stars</dt><dd>★ 95</dd>
         
         <dt>Listed</dt><dd>2026-12-10</dd>
         <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
@@ -205,9 +204,9 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws agy-memory memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">ME</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg" alt="agy-memory" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">ME</span></div>
     <div>
       <a class="pname" href="../../p/agy-memory/">agy-memory</a>
       <div class="powner">maxLWS/agy-memory</div>
@@ -215,11 +214,11 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
   </div>
   <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 9</span><span>↓ 625</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush antigravity-plugin-context-mode memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag gemini context-window bm25 rrf mcp model-context-protocol lifecycle-hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">CO</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg" alt="Context Mode" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
     <div>
       <a class="pname" href="../../p/context-mode/">Context Mode</a>
       <div class="powner">Domush/context-mode</div>
@@ -227,11 +226,11 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
   </div>
   <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 244</span><span>↓ 4,889</span><span>v2.2.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
 <li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">VI</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/2958133?v=4&amp;s=96" alt="visual-explainer" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">VI</span></div>
     <div>
       <a class="pname" href="../../p/visual-explainer/">visual-explainer</a>
       <div class="powner">nicobailon/visual-explainer</div>
@@ -239,7 +238,7 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
   </div>
   <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
   <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 11,940</span><span>↓ 3,556</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
 </li>
   </ul>
 </section>
@@ -247,7 +246,7 @@ git clone https://github.com/kingrichsound/agy-whip-codex.git &quot;$p&quot; &am
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>

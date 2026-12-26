@@ -42,15 +42,24 @@ interface Props {
   ) => void;
 }
 
+function resolvePluginSourceLabel(p: MarketBackupPluginEntry): {
+  sourceKind: string;
+  spec: string;
+  isNonCatalog: boolean;
+} {
+  const sourceKind = p.installSource ?? (p.npm ? 'npm' : p.github ? 'github' : 'catalog');
+  const spec = p.installSpec ?? p.npm ?? p.github ?? p.name;
+  return { sourceKind, spec, isNonCatalog: sourceKind !== 'catalog' };
+}
+
 function buildInstallQueueItem(p: MarketBackupPluginEntry): {
   label: string;
   action: 'install';
   payload: Record<string, unknown>;
 } {
-  const sourceKind = p.installSource ?? (p.npm ? 'npm' : p.github ? 'github' : 'catalog');
-  const spec = p.installSpec ?? p.npm ?? p.github ?? p.name;
+  const { sourceKind, spec } = resolvePluginSourceLabel(p);
   return {
-    label: p.name,
+    label: `${p.name} (${sourceKind}: ${spec})`,
     action: 'install',
     payload: {
       op: 'install',
@@ -125,8 +134,12 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
         URL.revokeObjectURL(url);
         onToast(locale === 'zh' ? '已下载备份文件' : 'Backup JSON downloaded');
       } else {
-        await navigator.clipboard.writeText(text);
-        onToast(locale === 'zh' ? '已复制备份 JSON 到剪贴板' : 'Copied backup JSON to clipboard');
+        try {
+          await navigator.clipboard.writeText(text);
+          onToast(locale === 'zh' ? '已复制备份 JSON 到剪贴板' : 'Copied backup JSON to clipboard');
+        } catch {
+          onToast(locale === 'zh' ? '剪贴板不可用，请使用下载按钮导出' : 'Clipboard unavailable; use Download instead');
+        }
       }
     } finally {
       setBusy(false);
@@ -423,22 +436,35 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                   : `Plugins: ${preview.totalPluginsInBackup} (${preview.alreadyInstalled.length} installed, ${preview.missingPlugins.length} missing); +${preview.newFavorites} favorites, +${preview.newGroups} groups, +${preview.newNotes} notes, +${preview.newCatalogs} catalogs`}
               </div>
               {preview.missingPlugins.length > 0 && (
-                <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span>
-                    {locale === 'zh' ? '待安装插件：' : 'Missing plugins: '}
-                    {preview.missingPlugins.map((p) => p.name).join(', ')}
-                  </span>
-                  {onEnqueueOps && (
-                    <button
-                      className="btn btn-sm btn-primary"
-                      onClick={() => enqueueMissingPlugins(preview.missingPlugins)}
-                    >
-                      <Play size={11} />{' '}
-                      {locale === 'zh'
-                        ? `队列一键补装 (${preview.missingPlugins.length})`
-                        : `Install Missing (${preview.missingPlugins.length})`}
-                    </button>
-                  )}
+                <div style={{ marginTop: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                    <strong>{locale === 'zh' ? '待安装插件（请核对实际安装来源）：' : 'Missing plugins (verify actual install sources):'}</strong>
+                    {onEnqueueOps && (
+                      <button
+                        className="btn btn-sm btn-primary"
+                        onClick={() => enqueueMissingPlugins(preview.missingPlugins)}
+                      >
+                        <Play size={11} />{' '}
+                        {locale === 'zh'
+                          ? `队列一键补装 (${preview.missingPlugins.length})`
+                          : `Install Missing (${preview.missingPlugins.length})`}
+                      </button>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    {preview.missingPlugins.map((p) => {
+                      const origin = resolvePluginSourceLabel(p);
+                      return (
+                        <div key={`${p.dir}-${origin.sourceKind}-${origin.spec}`} style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          <strong>{p.name}</strong>
+                          <span className={`badge ${origin.isNonCatalog ? 'badge-warn' : 'badge-info'}`}>
+                            {origin.sourceKind}
+                          </span>
+                          <code style={{ fontSize: 11, wordBreak: 'break-all' }}>{origin.spec}</code>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -514,8 +540,19 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
                   ? `已装 ${presetPreviewDiff.alreadyInstalled.length} 个，待安装 ${presetPreviewDiff.toInstall.length} 个`
                   : `${presetPreviewDiff.alreadyInstalled.length} installed, ${presetPreviewDiff.toInstall.length} to install`}
                 {presetPreviewDiff.toInstall.length > 0 && (
-                  <div className="muted">
-                    {presetPreviewDiff.toInstall.map((p) => p.name).join(', ')}
+                  <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    {presetPreviewDiff.toInstall.map((p) => {
+                      const origin = resolvePluginSourceLabel(p);
+                      return (
+                        <div key={`${p.dir}-${origin.sourceKind}-${origin.spec}`} style={{ fontSize: 11.5, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          <strong>{p.name}</strong>
+                          <span className={`badge ${origin.isNonCatalog ? 'badge-warn' : 'badge-info'}`}>
+                            {origin.sourceKind}
+                          </span>
+                          <code style={{ fontSize: 11, wordBreak: 'break-all' }}>{origin.spec}</code>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -612,23 +649,39 @@ export const BackupPanel: React.FC<Props> = ({ state, locale, onRefresh, onToast
 
           {rollbackMissing.length > 0 && (
             <div className="alert alert-info" style={{ marginBottom: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span>
-                  {locale === 'zh'
-                    ? `快照中还有 ${rollbackMissing.length} 个未安装插件：${rollbackMissing.map((p) => p.name).join(', ')}`
-                    : `${rollbackMissing.length} snapshot plugin(s) not installed: ${rollbackMissing.map((p) => p.name).join(', ')}`}
-                </span>
-                {onEnqueueOps && (
-                  <button
-                    className="btn btn-sm btn-primary"
-                    onClick={() => {
-                      enqueueMissingPlugins(rollbackMissing);
-                      setRollbackMissing([]);
-                    }}
-                  >
-                    <Play size={11} /> {locale === 'zh' ? '队列补装' : 'Install via Queue'}
-                  </button>
-                )}
+              <div style={{ width: '100%' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                  <strong>
+                    {locale === 'zh'
+                      ? `快照中还有 ${rollbackMissing.length} 个未安装插件（请核对来源）：`
+                      : `${rollbackMissing.length} snapshot plugin(s) not installed (verify sources):`}
+                  </strong>
+                  {onEnqueueOps && (
+                    <button
+                      className="btn btn-sm btn-primary"
+                      onClick={() => {
+                        enqueueMissingPlugins(rollbackMissing);
+                        setRollbackMissing([]);
+                      }}
+                    >
+                      <Play size={11} /> {locale === 'zh' ? '队列补装' : 'Install via Queue'}
+                    </button>
+                  )}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {rollbackMissing.map((p) => {
+                    const origin = resolvePluginSourceLabel(p);
+                    return (
+                      <div key={`${p.dir}-${origin.sourceKind}-${origin.spec}`} style={{ fontSize: 11.5, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <strong>{p.name}</strong>
+                        <span className={`badge ${origin.isNonCatalog ? 'badge-warn' : 'badge-info'}`}>
+                          {origin.sourceKind}
+                        </span>
+                        <code style={{ fontSize: 11, wordBreak: 'break-all' }}>{origin.spec}</code>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}

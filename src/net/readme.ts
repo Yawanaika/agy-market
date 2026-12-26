@@ -11,6 +11,7 @@ const PKG_ROOT = path.resolve(__dirname, '..', '..');
 const CACHE_TTL_MS = 30 * 60_000;
 const MAX_README_CHARS = 32_000;
 const MAX_SCREENSHOTS = 8;
+const MAX_README_CACHE_ENTRIES = 128;
 
 interface CachedReadme {
   expiresAt: number;
@@ -18,6 +19,29 @@ interface CachedReadme {
 }
 
 const readmeCache = new Map<string, CachedReadme>();
+
+function getReadmeCached(key: string, now: number): PluginReadmeResult | null {
+  const hit = readmeCache.get(key);
+  if (!hit) return null;
+  if (now >= hit.expiresAt) {
+    readmeCache.delete(key);
+    return null;
+  }
+  // Refresh LRU recency
+  readmeCache.delete(key);
+  readmeCache.set(key, hit);
+  return hit.data;
+}
+
+function setReadmeCached(key: string, entry: CachedReadme): void {
+  if (readmeCache.has(key)) readmeCache.delete(key);
+  readmeCache.set(key, entry);
+  while (readmeCache.size > MAX_README_CACHE_ENTRIES) {
+    const oldest = readmeCache.keys().next().value;
+    if (oldest === undefined) break;
+    readmeCache.delete(oldest);
+  }
+}
 
 const BADGE_HOST_RE =
   /(?:img\.shields\.io|shields\.io|badgen\.net|badge\.fury\.io|codecov\.io|coveralls\.io|travis-ci\.org|circleci\.com|david-dm\.org|snyk\.io|komarev\.com|visitor-badge|api\.star-history\.com|github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^/]+\/badge\.svg)/i;
@@ -149,9 +173,9 @@ export async function fetchPluginReadme(opts: {
   const curated = Array.isArray(opts.curatedScreenshots) ? opts.curatedScreenshots : [];
   const cacheKey = `${opts.pluginName.toLowerCase()}:${opts.github ?? ''}:${opts.locale}`;
   const now = Date.now();
-  const cached = readmeCache.get(cacheKey);
-  if (cached && now < cached.expiresAt) {
-    return cached.data;
+  const cached = getReadmeCached(cacheKey, now);
+  if (cached) {
+    return cached;
   }
 
   // 1. Check daily synced local readmes-snapshot.json first
@@ -159,7 +183,7 @@ export async function fetchPluginReadme(opts: {
   if (fromSnap && (fromSnap.markdown || opts.skipNetwork)) {
     const mergedShots = [...new Set([...curated, ...fromSnap.screenshots])].slice(0, MAX_SCREENSHOTS);
     const out: PluginReadmeResult = { ...fromSnap, screenshots: mergedShots };
-    readmeCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
+    setReadmeCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
     return out;
   }
 
@@ -208,7 +232,7 @@ export async function fetchPluginReadme(opts: {
           sourceUrl: `https://github.com/${opts.github}/blob/${branch}/${cand.file}`,
           fetchedAt: new Date().toISOString(),
         };
-        readmeCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
+        setReadmeCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
         return out;
       } catch {
         // try next candidate
@@ -223,6 +247,6 @@ export async function fetchPluginReadme(opts: {
     source: 'none',
     fetchedAt: new Date().toISOString(),
   };
-  readmeCache.set(cacheKey, { expiresAt: now + 5 * 60_000, data: empty });
+  setReadmeCached(cacheKey, { expiresAt: now + 5 * 60_000, data: empty });
   return empty;
 }

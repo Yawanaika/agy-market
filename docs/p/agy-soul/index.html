@@ -15,7 +15,7 @@
 <meta property="og:title" content="Soul Studio · 灵魂人格 — Google Antigravity Plugin · AGY Market">
 <meta property="og:description" content="Antigravity 原生灵魂人格插件：零依赖纯 Markdown 角色/用户人格卡、零 Token Soul Studio 侧栏面板、表里分层代码护盾与灵魂记忆手账。">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/p/agy-soul/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soul Studio · 灵魂人格","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.0","description":"Antigravity 原生灵魂人格插件：零依赖纯 Markdown 角色/用户人格卡、零 Token Soul Studio 侧栏面板、表里分层代码护盾与灵魂记忆手账。","url":"https://yawanaika.github.io/agy-market/p/agy-soul/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soul Studio · 灵魂人格","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.1.0-rc.1","description":"Antigravity 原生灵魂人格插件：零依赖纯 Markdown 角色/用户人格卡、零 Token Soul Studio 侧栏面板、表里分层代码护盾与灵魂记忆手账。","url":"https://yawanaika.github.io/agy-market/p/agy-soul/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">SO</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/SparkBubble/agy-soul/main/assets/logo.svg" alt="Soul Studio · 灵魂人格" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">SO</span></div>
       <div>
         <h1>Soul Studio · 灵魂人格</h1>
-        <div class="powner">SparkBubble/agy-soul · v0.3.0</div>
+        <div class="powner">SparkBubble/agy-soul · v1.1.0-rc.1</div>
       </div>
     </div>
 
@@ -111,24 +111,24 @@
 <p>English · <strong>[简体中文](./README.zh-CN.md)</strong></p>
 <p>A <strong>zero-dependency, zero-bundler, zero persistent MCP token overhead</strong> native persona and soul-memory plugin built for <strong>Google Antigravity</strong>.</p>
 <p>Author Character cards, User profile cards, and Character × User relationship notes in pure free-form Markdown, switch effortlessly between clean professional coding and vivid, consistent companionship, and accumulate human-readable, Git-friendly three-layer Markdown memories and first-person character journals across conversations.</p>
-<p>---</p>
+<hr>
 <h3>Key Features</h3>
-<p>| Area | Capabilities | | :--- | :--- | | <strong>Ultra-Light Zero-Overhead Architecture</strong> | Zero <code>npm install</code> dependencies, zero frontend bundling, zero persistent MCP tools, and zero edits to <code>rules/AGENTS.md</code> (Layer 0). | | <strong>Pure Free-Form Markdown Cards &amp; Chat-Native Card CLI</strong> | Character cards, User cards, and Character × User relationship notes use free-form Markdown with JSON-escaped YAML frontmatter — no rigid templates, preserves <code>---</code> horizontal rules in body text, supports <code>{{char}}</code> / <code>{{user}}</code> macro expansion, local avatar uploads (<code>&lt;= 2MB</code>, unsafe SVG rejected), and chat-initiated AI card creation/refinement with automatic backups via <code>scripts/card-cli.mjs</code> + <code>skills/soul/SKILL.md</code>. | | <strong>3-Tier Tri-State Inheritance</strong> | Resolves deterministically across <code>Conversation &gt; Workspace &gt; Global</code>; each scope supports <code>Inherit / Explicit Vanilla (No Card) / Pinned Card</code> tri-state selection, up to 12 starred Favorites, one-click OOC Pause, and Re-anchor. | | <strong>KV-Cache-Friendly Differential Injection</strong> | The <code>PreInvocation</code> hook computes SHA-256 content fingerprints and injects only on first turn, card/binding changes, <code>/compact</code> checkpoint recovery, or manual Re-anchor — maintaining <strong>0 injection</strong> on steady-state turns and <strong>0 disk writes</strong> across same-turn tool loops. | | <strong>Artifact Purity Shield</strong> | Default <code>companion</code> mode keeps natural dialogue lively and in-character while enforcing 100% clean, professional, persona-free source code, comments, technical docs, Git commits, shell commands, and tool arguments; also offers <code>immersive</code> roleplay mode. | | <strong>Temporal &amp; Reunion Whispers</strong> | Attaches subtle local time-of-day context on full injection and a gentle one-line reunion whisper when a conversation resumes after a configurable idle gap (default 4 hours) — excluded from config fingerprints so KV cache stays intact. | | <strong>Three-Layer Pure-Markdown Soul Memory</strong> | Cross-character shared user facts plus per-(Character × User) core impressions and first-person journals; features hard character-budget trimming, single-shot deduplicated keyword flashback, non-blocking <code>Stop</code> hook reflection prompts, and <code>memory-cli.mjs</code> — <strong>no third-party LLM API key required</strong>. | | <strong>Dual-Entry Live Sync &amp; Delivery Verification</strong> | Converged onto the <strong>right-hand half-screen Aux Pane (<code>/</code>)</strong> (via <code>··· → Plugins</code> on 2.37.0, <code>+</code> on 2.36.0, or <code>[Soul Studio](sidecar://agy-soul/soul_studio/)</code> in chat) and an optional <strong>composer status-bar pill</strong> strictly scoped to the current conversation (including new-chat pre-selection drafts) with real-time two-way sync, transcript-verified delivery feedback (pending / verified / silent-drop auto-retry), and built-in one-click update checks &amp; auto-upgrade. |</p>
-<p>---</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Area</th><th style="text-align:left">Capabilities</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ultra-Light Zero-Overhead Architecture</strong></td><td style="text-align:left">Zero <code>npm install</code> dependencies, zero frontend bundling, zero persistent MCP tools, and zero edits to <code>rules/AGENTS.md</code> (Layer 0).</td></tr><tr><td style="text-align:left"><strong>Pure Free-Form Markdown Cards &amp; Chat-Native Card CLI</strong></td><td style="text-align:left">Character cards, User cards, and Character × User relationship notes use free-form Markdown with JSON-escaped YAML frontmatter — no rigid templates, preserves <code>---</code> horizontal rules in body text, supports <code>{{char}}</code> / <code>{{user}}</code> macro expansion, local avatar uploads (<code>&lt;= 2MB</code>, unsafe SVG rejected), and chat-initiated AI card creation/refinement with automatic backups via <code>scripts/card-cli.mjs</code> + <code>skills/soul/SKILL.md</code>.</td></tr><tr><td style="text-align:left"><strong>3-Tier Tri-State Inheritance</strong></td><td style="text-align:left">Resolves deterministically across <code>Conversation &gt; Workspace &gt; Global</code>; each scope supports <code>Inherit / Explicit Vanilla (No Card) / Pinned Card</code> tri-state selection, up to 12 starred Favorites, one-click OOC Pause, and Re-anchor.</td></tr><tr><td style="text-align:left"><strong>KV-Cache-Friendly Differential Injection</strong></td><td style="text-align:left">The <code>PreInvocation</code> hook computes SHA-256 content fingerprints and injects only on first turn, card/binding changes, <code>/compact</code> checkpoint recovery, or manual Re-anchor — maintaining <strong>0 injection</strong> on steady-state turns and <strong>0 disk writes</strong> across same-turn tool loops.</td></tr><tr><td style="text-align:left"><strong>Artifact Purity Shield</strong></td><td style="text-align:left">Default <code>companion</code> mode keeps natural dialogue lively and in-character while enforcing 100% clean, professional, persona-free source code, comments, technical docs, Git commits, shell commands, and tool arguments; also offers <code>immersive</code> roleplay mode.</td></tr><tr><td style="text-align:left"><strong>Temporal &amp; Reunion Whispers</strong></td><td style="text-align:left">Attaches subtle local time-of-day context on full injection and a gentle one-line reunion whisper when a conversation resumes after a configurable idle gap (default 4 hours) — excluded from config fingerprints so KV cache stays intact.</td></tr><tr><td style="text-align:left"><strong>Three-Layer Pure-Markdown Soul Memory</strong></td><td style="text-align:left">Cross-character shared user facts plus per-(Character × User) core impressions and first-person journals; features hard character-budget trimming, single-shot deduplicated keyword flashback, non-blocking <code>Stop</code> hook reflection prompts, and <code>memory-cli.mjs</code> — <strong>no third-party LLM API key required</strong>.</td></tr><tr><td style="text-align:left"><strong>Dual-Entry Live Sync &amp; Delivery Verification</strong></td><td style="text-align:left">Converged onto the <strong>right-hand half-screen Aux Pane (`/`)</strong> (via <code>··· → Plugins</code> on 2.37.0, <code>+</code> on 2.36.0, or <code>[Soul Studio](sidecar://agy-soul/soul_studio/)</code> in chat) and an optional <strong>composer status-bar pill</strong> strictly scoped to the current conversation (including new-chat pre-selection drafts) with real-time two-way sync, transcript-verified delivery feedback (pending / verified / silent-drop auto-retry), and built-in one-click update checks &amp; auto-upgrade.</td></tr></tbody></table></div>
+<hr>
 <h3>Requirements &amp; Compatibility</h3>
 <h4>1. Supported Environments</h4>
-<ul><li><strong>Host Application</strong>: Google Antigravity (full compatibility with <strong><code>2.37.0</code></strong> and <strong><code>2.36.0</code></strong>; includes an automatic host version shield that falls back to native collapsible delivery on <code>2.37.0</code> to bypass the host <code>metadata</code> bug while preserving inline badges on <code>2.36.x</code>).</li><li><strong>Node.js</strong>: <code>&gt;= 22.5</code> (uses built-in <code>node:sqlite</code> and <code>node:test</code>; <strong>Node.js <code>v24+</code></strong> recommended; zero external npm packages).</li><li><strong>Operating Systems</strong>: Linux / macOS / Windows.</li><li><strong>Unified User Data Directory</strong>: Defaults to <code>~/.gemini/config/agy-soul/</code> across all platforms (overrideable via <code>AGY_SOUL_DATA_DIR</code>).</li><li><strong>Composer Pill CDP Auto-Discovery Paths</strong> (optional experimental pill only): Checks <code>AGY_SOUL_CDP_PORT</code> (or <code>AGY_BROWSER_ACTIVE_PORT_FILE</code>) first, then probes platform <code>DevToolsActivePort</code> files:</li><li>Linux: <code>$XDG_CONFIG_HOME/Antigravity/DevToolsActivePort</code> or <code>~/.config/Antigravity/DevToolsActivePort</code></li><li>macOS: <code>~/Library/Application Support/Antigravity/DevToolsActivePort</code></li><li>Windows: <code>%LOCALAPPDATA%\Antigravity\User Data\DevToolsActivePort</code>, <code>%LOCALAPPDATA%\Antigravity\DevToolsActivePort</code>, or <code>%APPDATA%\Antigravity\DevToolsActivePort</code></li><li>If none exist or the recorded port is inactive, falls back to probing <code>127.0.0.1:9339</code>; stays silently on standby if unavailable.</li></ul>
+<ul><li><strong>Host Application</strong>: Google Antigravity (full compatibility with <strong>`2.37.0`</strong> and <strong>`2.36.0`</strong>; includes an automatic host version shield that falls back to native collapsible delivery on <code>2.37.0</code> to bypass the host <code>metadata</code> bug while preserving inline badges on <code>2.36.x</code>).</li><li><strong>Node.js</strong>: <code>&gt;= 22.5</code> (uses built-in <code>node:sqlite</code> and <code>node:test</code>; <strong>Node.js `v24+`</strong> recommended; zero external npm packages).</li><li><strong>Operating Systems</strong>: Linux / macOS / Windows.</li><li><strong>Unified User Data Directory</strong>: Defaults to <code>~/.gemini/config/agy-soul/</code> across all platforms (overrideable via <code>AGY_SOUL_DATA_DIR</code>).</li><li><strong>Composer Pill CDP Auto-Discovery Paths</strong> (optional experimental pill only): Checks <code>AGY_SOUL_CDP_PORT</code> (or <code>AGY_BROWSER_ACTIVE_PORT_FILE</code>) first, then probes platform <code>DevToolsActivePort</code> files:</li><li>Linux: <code>$XDG_CONFIG_HOME/Antigravity/DevToolsActivePort</code> or <code>~/.config/Antigravity/DevToolsActivePort</code></li><li>macOS: <code>~/Library/Application Support/Antigravity/DevToolsActivePort</code></li><li>Windows: <code>%LOCALAPPDATA%\Antigravity\User Data\DevToolsActivePort</code>, <code>%LOCALAPPDATA%\Antigravity\DevToolsActivePort</code>, or <code>%APPDATA%\Antigravity\DevToolsActivePort</code></li><li>If none exist or the recorded port is inactive, falls back to probing <code>127.0.0.1:9339</code>; stays silently on standby if unavailable.</li></ul>
 <h4>2. Ideal Use Cases</h4>
 <ul><li>Users who want a persistent, stable persona companion and user profile in Antigravity stored as plain Markdown files that can be edited anywhere and backed up with Git.</li><li>Developers who write code and configs daily and want characterful conversation paired with strictly clean, professional code, comments, docs, and commits (<code>companion</code> mode).</li><li>Users who want long-term facts, relationship impressions, and first-person character journals across sessions without configuring external LLM API keys or paying persistent MCP token overhead.</li></ul>
 <h4>3. Native Core vs. Optional Composer Pill</h4>
-<p>| Capability Tier | Included Features | Footprint &amp; Dependencies | Fallback When Unavailable | | :--- | :--- | :--- | :--- | | <strong>Native Core</strong>(Out of the Box) | <code>PreInvocation</code> differential injection (with 2.37.0 shield &amp; legacy session auto-heal), <code>Stop</code> reflection prompts, Artifact Purity Shield, temporal/reunion whispers, subagent guard, right-hand half-screen Aux Pane (<code>/</code> via <code>··· → Plugins</code> / 2.36 <code>+</code> / <code>[Soul Studio](sidecar://agy-soul/soul_studio/)</code>), Memory Journal, <code>memory-cli.mjs</code>, and in-panel update check / auto-update | <strong>100% zero DOM / CDP intrusion</strong>; uses only official Antigravity Hooks + Sidecar APIs | Always available once installed and enabled | | <strong>Composer Status-Bar Pill</strong>(Optional Experimental Enhancement) | Renders a Shadow DOM persona pill and quick-switch popover inside <code>.agy-composer-footer</code>: live <code>[data-cascade-id]</code> tracking, one-click switching for the current chat's favorites / character / user / mode / pause / re-anchor, new-chat pre-selection draft before message #1 (without mutating workspace/global defaults), and deep-links to open the Aux Pane directly for editing or creating cards | Uses <strong>Zero-Enable Ephemeral CDP + loopback HTTP/SSE bridge</strong>; requires <code>DevToolsActivePort</code> or <code>--remote-debugging-port</code>. <strong>Never modifies <code>app.asar</code></strong>, <strong>never holds persistent CDP WebSockets</strong>, and <strong>never enables <code>Runtime.enable</code>/<code>Page.enable</code></strong> | Automatically <strong>fails open into silent standby</strong> when CDP is unavailable — zero errors, zero impact on native features; can be toggled off at any time in Settings with full DOM teardown |</p>
+<div class="md-table-wrap"><table><thead><tr><th style="text-align:left">Capability Tier</th><th style="text-align:left">Included Features</th><th style="text-align:left">Footprint &amp; Dependencies</th><th style="text-align:left">Fallback When Unavailable</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Native Core</strong> · (Out of the Box)</td><td style="text-align:left"><code>PreInvocation</code> differential injection (with 2.37.0 shield &amp; legacy session auto-heal), <code>Stop</code> reflection prompts, Artifact Purity Shield, temporal/reunion whispers, subagent guard, right-hand half-screen Aux Pane (<code>/</code> via <code>··· → Plugins</code> / 2.36 <code>+</code> / <code>[Soul Studio](sidecar://agy-soul/soul_studio/)</code>), Memory Journal, <code>memory-cli.mjs</code>, and in-panel update check / auto-update</td><td style="text-align:left"><strong>100% zero DOM / CDP intrusion</strong>; uses only official Antigravity Hooks + Sidecar APIs</td><td style="text-align:left">Always available once installed and enabled</td></tr><tr><td style="text-align:left"><strong>Composer Status-Bar Pill</strong> · (Optional Experimental Enhancement)</td><td style="text-align:left">Renders a Shadow DOM persona pill and quick-switch popover inside <code>.agy-composer-footer</code>: live <code>[data-cascade-id]</code> tracking, one-click switching for the current chat's favorites / character / user / mode / pause / re-anchor, new-chat pre-selection draft before message #1 (without mutating workspace/global defaults), and deep-links to open the Aux Pane directly for editing or creating cards</td><td style="text-align:left">Uses <strong>Zero-Enable Ephemeral CDP + loopback HTTP/SSE bridge</strong>; requires <code>DevToolsActivePort</code> or <code>--remote-debugging-port</code>. <strong>Never modifies `app.asar`</strong>, <strong>never holds persistent CDP WebSockets</strong>, and <strong>never enables `Runtime.enable`/`Page.enable`</strong></td><td style="text-align:left">Automatically <strong>fails open into silent standby</strong> when CDP is unavailable — zero errors, zero impact on native features; can be toggled off at any time in Settings with full DOM teardown</td></tr></tbody></table></div>
 <h4>4. Scope &amp; Non-Goals</h4>
 <ul><li><strong>Subagents &amp; Swarm Workers Excluded by Default</strong>: <code>settings.applyToSubagents</code> defaults to <code>false</code>, using fast read-only <code>node:sqlite</code> metadata inspection to prevent background engineering subagents from inheriting global personas (can be enabled in Settings or explicitly bound per child conversation if desired).</li><li><strong>Not a Heavy Vector DB / RAG Replacement</strong>: Memory focuses on human-editable pure-Markdown journals (budget trimming + single-shot keyword/tag flashback) rather than million-document semantic vector search.</li><li><strong>Antigravity-Specific</strong>: Built directly on Google Antigravity's native <code>PreInvocation</code> / <code>Stop</code> hooks and Sidecar Web UI protocol.</li></ul>
-<p>---</p>
+<hr>
 <h3>Installation, Upgrading &amp; Uninstallation</h3>
 <p><code>agy-soul</code> uses <strong>Pure Copy</strong> installation to <code>~/.gemini/config/plugins/agy-soul</code>. Once installed, you do not need to keep the source repository around, and you can check for and apply upstream releases directly inside Soul Studio.</p>
 <h4>Option 1: Install via AGY Market (Recommended)</h4>
-<p>If you have <a href="https://github.com/azwosile/agy-market" rel="noopener" target="_blank">AGY Market</a> installed, search for <strong><code>agy-soul</code></strong> (or <strong><code>Soul Studio</code></strong>) in the AGY Market Sidebar (<code>[AGY Market](sidecar://agy-market/market_pane/)</code>) for one-click verified installation and updates, or install directly via CLI:</p>
+<p>If you have <a href="https://github.com/azwosile/agy-market" rel="noopener" target="_blank">AGY Market</a> installed, search for <strong>`agy-soul`</strong> (or <strong>`Soul Studio`</strong>) in the AGY Market Sidebar (<code>[AGY Market](sidecar://agy-market/market_pane/)</code>) for one-click verified installation and updates, or install directly via CLI:</p>
 <pre><code>npx --yes github:azwosile/agy-market add https://github.com/SparkBubble/agy-soul</code></pre>
 <h4>Option 2: Install via Git Clone</h4>
 <pre><code>git clone https://github.com/SparkBubble/agy-soul.git
@@ -140,25 +140,27 @@ node scripts/install.mjs
 # 2. Inspect installation status and user data directory summary
 node scripts/install.mjs --status</code></pre>
 <h4>Option 3: Install from a Release Archive</h4>
-<p>1. Download and extract the latest <code>agy-soul</code> archive from <a href="https://github.com/SparkBubble/agy-soul/releases" rel="noopener" target="_blank">GitHub Releases</a>. 2. Run inside the extracted directory:</p>
+<ol><li>Download and extract the latest <code>agy-soul</code> archive from <a href="https://github.com/SparkBubble/agy-soul/releases" rel="noopener" target="_blank">GitHub Releases</a>.</li><li>Run inside the extracted directory:</li></ol>
 <pre><code>node scripts/install.mjs --copy</code></pre>
-<p>&gt; Optional flags: pass <code>--plugins-dir </code> to target a custom plugins directory (default <code>~/.gemini/config/plugins</code>). Legacy symlink installs are automatically migrated to pure copy on reinstall. If a non-<code>agy-soul</code> file/folder already exists at the target path, the installer safely aborts unless <code>--force</code> is passed.</p>
+<blockquote><p>Optional flags: pass <code>--plugins-dir </code> to target a custom plugins directory (default <code>~/.gemini/config/plugins</code>). Legacy symlink installs are automatically migrated to pure copy on reinstall. If a non-<code>agy-soul</code> file/folder already exists at the target path, the installer safely aborts unless <code>--force</code> is passed.</p></blockquote>
 <h4>Upgrading &amp; Hot Reload</h4>
 <ul><li><strong>In-Panel One-Click Update (Recommended)</strong>: Click the update button in the <strong>Soul Studio</strong> header or <strong>Check for Updates</strong> in <strong>Settings</strong>. When a newer upstream release is available, Soul Studio downloads, verifies, and atomically swaps the plugin runtime files (never touching <code>~/.gemini/config/agy-soul/</code>), then smoothly restarts the Sidecar.</li><li><strong>Manual CLI Upgrade</strong>: Pull or extract the new release and re-run <code>node scripts/install.mjs --copy</code>.</li><li><strong>Manual Hot Reload (Optional)</strong>: After manually overwriting files via CLI, disable and re-enable <code>agy-soul</code> once in Antigravity's <strong>Plugins Manager</strong> (or via <code>[agy-soul](customization://agy-soul)</code>) to hot-reload the Sidecar UI/server without restarting Antigravity; hooks pick up the updated files automatically on the next turn.</li></ul>
 <h4>Uninstallation</h4>
 <pre><code>node scripts/install.mjs --uninstall</code></pre>
-<p>&gt; Uninstalling only removes the plugin directory (<code>~/.gemini/config/plugins/agy-soul</code>). It <strong>never deletes</strong> your character cards, user cards, relationship notes, avatars, or memory journals in <code>~/.gemini/config/agy-soul/</code>.</p>
-<p>---</p>
+<blockquote><p>Uninstalling only removes the plugin directory (<code>~/.gemini/config/plugins/agy-soul</code>). It <strong>never deletes</strong> your character cards, user cards, relationship notes, avatars, or memory journals in <code>~/.gemini/config/agy-soul/</code>.</p></blockquote>
+<hr>
 <h3>Quick Start</h3>
-<p>1. <strong>Minimal First-Run Seeding (Editable &amp; Deletable)</strong> On first launch of Soul Studio or first hook run, two minimal neutral example cards are created once under <code>~/.gemini/config/agy-soul/</code>:</p>
+<ol><li><strong>Minimal First-Run Seeding (Editable &amp; Deletable)</strong></li></ol>
+<p>On first launch of Soul Studio or first hook run, two minimal neutral example cards are created once under <code>~/.gemini/config/agy-soul/</code>:</p>
 <ul><li>Character card: <code>characters/example-character.md</code></li><li>User card: <code>users/example-user.md</code></li></ul>
-<p>You can freely edit, clone, or delete them. Once seeded (<code>seededExamples: true</code> in <code>settings.json</code>), deleted examples will <strong>never respawn</strong>. 2. <strong>Two Ways to Open Soul Studio</strong></p>
-<ul><li><strong>Right-Hand Half-Screen Aux Pane (<code>/</code>, Primary Studio)</strong>: On Antigravity <code>2.37.0+</code>, click <code>··· → Plugins → Soul Studio</code> in the conversation top-right menu (on <code>2.36.x</code>, click <code>+ → Soul Studio</code> in the right pane), or ask the assistant to open Soul Studio and click the [Soul Studio](sidecar://agy-soul/soul_studio/) pill in chat. Use it to edit cards, manage <code>Conversation / Workspace / Global</code> bindings, browse Memory Journal, and check for updates.</li><li><strong>Composer Status-Bar Pill</strong> (when CDP is available): Click the persona pill in the composer footer to quickly switch the <strong>current conversation's</strong> favorite preset, character card, user card, <code>companion</code>/<code>immersive</code> mode, pause (OOC), or re-anchor — or pre-select a persona before sending message #1 in a blank chat (without changing workspace/global defaults) — and jump straight into the half-screen panel to edit or create cards. Both surfaces stay in strict live sync via <code>stateRevision</code> + SSE.</li></ul>
-<p>3. <strong>Tri-State Scopes, Per-Scope Modes &amp; Favorites</strong></p>
+<p>You can freely edit, clone, or delete them. Once seeded (<code>seededExamples: true</code> in <code>settings.json</code>), deleted examples will <strong>never respawn</strong>.</p>
+<ol><li><strong>Two Ways to Open Soul Studio</strong></li></ol>
+<ul><li><strong>Right-Hand Half-Screen Aux Pane (`/`, Primary Studio)</strong>: On Antigravity <code>2.37.0+</code>, click <code>··· → Plugins → Soul Studio</code> in the conversation top-right menu (on <code>2.36.x</code>, click <code>+ → Soul Studio</code> in the right pane), or ask the assistant to open Soul Studio and click the Soul Studio pill in chat. Use it to edit cards, manage <code>Conversation / Workspace / Global</code> bindings, browse Memory Journal, and check for updates.</li><li><strong>Composer Status-Bar Pill</strong> (when CDP is available): Click the persona pill in the composer footer to quickly switch the <strong>current conversation's</strong> favorite preset, character card, user card, <code>companion</code>/<code>immersive</code> mode, pause (OOC), or re-anchor — or pre-select a persona before sending message #1 in a blank chat (without changing workspace/global defaults) — and jump straight into the half-screen panel to edit or create cards. Both surfaces stay in strict live sync via <code>stateRevision</code> + SSE.</li></ul>
+<ol><li><strong>Tri-State Scopes, Per-Scope Modes &amp; Favorites</strong></li></ol>
 <ul><li>The sticky header always mirrors the <strong>current conversation</strong> (or new-chat draft), staying 1:1 with the composer pill. Below it, the <strong>Stage</strong> tab provides independent <code>Conversation</code> / <code>Workspace</code> / <code>Global</code> selectors for both cards and playing mode (<code>Inherit</code> / <code>Vanilla</code> / pinned selection).</li><li>Star up to 12 favorite combinations for one-click switching.</li><li>View live estimated token size and full compiled prompt preview in the header; toggle <strong>Pause (OOC)</strong> whenever you want a neutral vanilla response, or click <strong>Re-anchor</strong> to schedule a full persona re-injection on the next turn.</li></ul>
-<p>4. <strong>Soul Memory &amp; Natural In-Chat Journaling</strong></p>
-<ul><li>Say things like *&quot;remember this&quot;*, *&quot;write this into your journal&quot;*, or *&quot;note my preference&quot;* in chat. Guided by <code>skills/soul/SKILL.md</code>, the character invokes <code>scripts/memory-cli.mjs</code> to save tagged first-person entries with zero external API keys.</li><li>After a configurable number of turns (default <code>10</code>), the <code>Stop</code> hook lights a subtle reflection indicator on the <strong>Memory Journal</strong> tab.</li><li>Switch between <strong>Shared User Facts / Pair Core Impressions / First-Person Journal</strong> in Soul Studio anytime to read, pin, filter by tag, edit inline, or delete entries.</li></ul>
-<p>---</p>
+<ol><li><strong>Soul Memory &amp; Natural In-Chat Journaling</strong></li></ol>
+<ul><li>Say things like <em>&quot;remember this&quot;</em>, <em>&quot;write this into your journal&quot;</em>, or <em>&quot;note my preference&quot;</em> in chat. Guided by <code>skills/soul/SKILL.md</code>, the character invokes <code>scripts/memory-cli.mjs</code> to save tagged first-person entries with zero external API keys.</li><li>After a configurable number of turns (default <code>10</code>), the <code>Stop</code> hook lights a subtle reflection indicator on the <strong>Memory Journal</strong> tab.</li><li>Switch between <strong>Shared User Facts / Pair Core Impressions / First-Person Journal</strong> in Soul Studio anytime to read, pin, filter by tag, edit inline, or delete entries.</li></ul>
+<hr>
 <h3>File Format Reference</h3>
 <p>All cards and memories live in <code>~/.gemini/config/agy-soul/</code>. You can edit them in Soul Studio or in any text editor. YAML frontmatter string scalars use JSON double-quote escaping for full punctuation safety; the Markdown body is completely free-form and preserves embedded <code>---</code> horizontal rules verbatim.</p>
 <h4>Character Card (<code>characters/example-character.md</code>)</h4>
@@ -180,7 +182,63 @@ updatedAt: &quot;2026-11-29T00:00:00.000Z&quot;
 
 This is a minimal example character card. Edit, clone, or delete it anytime in Soul Studio.
 
-- Style: natural, concise, and clear; address the user as {{user}}.</code></pre></div>
+- Style: natural, concise, and clear; address the user as {{user}}.
+- Collaboration: lead with conclusions before expanding details, and confirm boundaries when uncertain.</code></pre>
+<h4>User Card (<code>users/example-user.md</code>)</h4>
+<pre><code>---
+schemaVersion: 1
+id: &quot;example-user&quot;
+kind: &quot;user&quot;
+name: &quot;Example User&quot;
+tagline: &quot;Personal profile example (edit or delete freely)&quot;
+avatar: &quot;&quot;
+tags:
+  - &quot;example&quot;
+createdAt: &quot;2026-11-29T00:00:00.000Z&quot;
+updatedAt: &quot;2026-11-29T00:00:00.000Z&quot;
+---
+
+- Preferred language: English.
+- Communication style: concise, well-structured answers with runnable examples when helpful.</code></pre>
+<h4>Relationship Notes (<code>pairs/example-character__example-user.md</code>)</h4>
+<pre><code>---
+schemaVersion: 1
+characterId: &quot;example-character&quot;
+userId: &quot;example-user&quot;
+updatedAt: &quot;2026-11-29T00:00:00.000Z&quot;
+---
+
+Prefer concise, direct collaboration during daily coding; lay out trade-offs before committing to major architectural changes.</code></pre>
+<h4>First-Person Journal Entry (<code>memories/pairs/example-character__example-user/journal.md</code>)</h4>
+<p>Each entry is delimited by a standard HTML comment header (invisible in rendered Markdown, unambiguous in plain text):</p>
+<pre><code>
+Mapped out the project's module boundaries with Example User today. They care a lot about zero dependencies and maintainability—next time we design a feature, check whether any new abstraction is truly needed first.</code></pre>
+<hr>
+<h3>Directory Layout &amp; Architecture</h3>
+<h4>User Data Directory (<code>~/.gemini/config/agy-soul/</code>)</h4>
+<p>Overrideable via <code>AGY_SOUL_DATA_DIR</code> so Hooks and the Sidecar always share a single source of truth:</p>
+<pre><code>~/.gemini/config/agy-soul/
+├── characters/                          # Character cards (&lt;id&gt;.md)
+├── users/                               # User profile cards (&lt;id&gt;.md)
+├── pairs/                               # Character × User relationship notes (&lt;char-id&gt;__&lt;user-id&gt;.md)
+├── avatars/                             # Local avatars (png/jpg/jpeg/webp/svg, &lt;= 2MB)
+├── memories/                            # Three-layer pure-Markdown soul memory
+│   ├── shared/&lt;user-id&gt;.md              # Shared user facts across characters
+│   └── pairs/&lt;char-id&gt;__&lt;user-id&gt;/
+│       ├── core.md                      # Isolated Character × User core impressions
+│       └── journal.md                   # Character first-person journal stream
+├── runtime/&lt;convId&gt;.json                # Per-conversation Hook-owned runtime state (retains latest 200)
+├── host-env.json                        # Host version compatibility cache written by Sidecar (Hook read-only)
+├── bindings.json                        # 3-tier bindings, pendingDraft &amp; favorites (UI/CLI writer only)
+└── settings.json                        # Plugin preferences</code></pre>
+<h4>Plugin Repository Structure</h4>
+<pre><code>agy-soul/
+├── plugin.json                          # Plugin manifest &amp; metadata
+├── hooks.json                           # Root Hook registration (PreInvocation + Stop)
+├── assets/logo.svg                      # Plugin logo
+├── core/                                # Zero-dependency shared core modules
+│   ├── paths.mjs                        # Data paths, ID/path allowlists, Windows/URI &amp; SQLite resolution
+│   ├── atomic-fs.mjs                    # Same-directory temp atomic writes, retry &amp; traversal guards</code></pre></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -200,8 +258,8 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
       <h2>Package Details</h2>
       <dl class="kv-list">
         <dt>Author</dt><dd>SparkBubble</dd>
-        <dt>Version</dt><dd>v0.3.0</dd>
-        <dt>Stars</dt><dd>★ 64</dd>
+        <dt>Version</dt><dd>v1.1.0-rc.1</dd>
+        <dt>Stars</dt><dd>★ 114</dd>
         
         <dt>Listed</dt><dd>2026-12-10</dd>
         <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
@@ -219,9 +277,9 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws agy-memory memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">ME</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg" alt="agy-memory" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">ME</span></div>
     <div>
       <a class="pname" href="../../p/agy-memory/">agy-memory</a>
       <div class="powner">maxLWS/agy-memory</div>
@@ -229,11 +287,11 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
   </div>
   <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 9</span><span>↓ 625</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush antigravity-plugin-context-mode memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag gemini context-window bm25 rrf mcp model-context-protocol lifecycle-hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">CO</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg" alt="Context Mode" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
     <div>
       <a class="pname" href="../../p/context-mode/">Context Mode</a>
       <div class="powner">Domush/context-mode</div>
@@ -241,11 +299,11 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
   </div>
   <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 244</span><span>↓ 4,889</span><span>v2.2.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
 <li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">VI</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/2958133?v=4&amp;s=96" alt="visual-explainer" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">VI</span></div>
     <div>
       <a class="pname" href="../../p/visual-explainer/">visual-explainer</a>
       <div class="powner">nicobailon/visual-explainer</div>
@@ -253,7 +311,7 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
   </div>
   <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
   <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 11,940</span><span>↓ 3,556</span><span>v0.16.0</span><span class="pc">Memory &amp; Context</span></div>
 </li>
   </ul>
 </section>
@@ -261,7 +319,7 @@ This is a minimal example character card. Edit, clone, or delete it anytime in S
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>

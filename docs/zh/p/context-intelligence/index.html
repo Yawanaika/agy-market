@@ -15,7 +15,7 @@
 <meta property="og:title" content="Context Intelligence — Google Antigravity 插件 · AGY 插件市场">
 <meta property="og:description" content="Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/zh/p/context-intelligence/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Context Intelligence","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.2","description":"Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.","url":"https://yawanaika.github.io/agy-market/zh/p/context-intelligence/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Context Intelligence","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.5.5","description":"Live context window, prompt cache, cost, and agent telemetry suite for Google Antigravity. Tracks token breakdown, cache TTL and bust causes, optimal compaction timing, orchestrator savings, and subagent usage using 0 extra LLM tokens by default, with optional opt-in self-inspection and guardrails.","url":"https://yawanaika.github.io/agy-market/zh/p/context-intelligence/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/souhhcong/antigravity-context-intelligence/main/assets/logo.svg" alt="Context Intelligence" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
       <div>
         <h1>Context Intelligence</h1>
-        <div class="powner">souhhcong/context-intelligence · v1.5.2</div>
+        <div class="powner">souhhcong/context-intelligence · v1.5.5</div>
       </div>
     </div>
 
@@ -68,7 +68,7 @@
 
     <div class="tags" style="margin-top:.8rem;">
       <a class="badge badge-accent" href="../../../zh/browse/#memory">记忆与上下文</a>
-      <span class="badge">ai-agents</span><span class="badge">ai-coding</span><span class="badge">antigravity</span><span class="badge">antigravity-plugin</span><span class="badge">context-management</span><span class="badge">context-window</span><span class="badge">developer-tools</span><span class="badge">gemini-cli</span>
+      <span class="badge">ai-agents</span><span class="badge">ai-coding</span><span class="badge">antigravity</span><span class="badge">antigravity-cli</span><span class="badge">antigravity-ide</span><span class="badge">antigravity-plugin</span><span class="badge">context-management</span><span class="badge">context-window</span>
     </div>
 
     <div class="detail-box">
@@ -114,15 +114,14 @@
       <h2>README</h2>
       <div class="prose" style="margin-top:.6rem;"><h2>Antigravity Context Intelligence</h2>
 <p><strong>Live context window telemetry, cache forensics, compaction economics, and opt-in agent guardrails for Google Antigravity — 0 extra LLM tokens for default telemetry.</strong></p>
-<p><a href="https://github.com/souhhcong/antigravity-context-intelligence/actions/workflows/test.yml/badge.svg" rel="noopener" target="_blank">![Tests</a>](https://github.com/souhhcong/antigravity-context-intelligence/actions/workflows/test.yml) <a href="https://vsmarketplacebadges.dev/version-short/souhhcong.antigravity-context-monitor.svg?label=VS%20Code%20Marketplace&amp;colorB=4c8bf5" rel="noopener" target="_blank">![VS Code Marketplace</a>](https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor) <a href="https://vsmarketplacebadges.dev/installs-short/souhhcong.antigravity-context-monitor.svg?colorB=22c55e" rel="noopener" target="_blank">![VS Code Installs</a>](https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor) <a href="https://img.shields.io/open-vsx/v/souhhcong/antigravity-context-monitor?label=Open%20VSX&amp;color=4c8bf5" rel="noopener" target="_blank">![Open VSX Version</a>](https://open-vsx.org/extension/souhhcong/antigravity-context-monitor) <a href="https://img.shields.io/open-vsx/dt/souhhcong/antigravity-context-monitor?color=22c55e" rel="noopener" target="_blank">![Open VSX Downloads</a>](https://open-vsx.org/extension/souhhcong/antigravity-context-monitor) <a href="https://img.shields.io/badge/runtime%20dependencies-zero-22c55e" rel="noopener" target="_blank">![Zero Runtime Dependencies</a>](#) <a href="https://img.shields.io/badge/LLM_overhead-0_tokens-4c8bf5" rel="noopener" target="_blank">![LLM Overhead</a>](docs/MANUAL.md#how-it-works) <a href="https://img.shields.io/badge/license-MIT-a1a1aa" rel="noopener" target="_blank">![License: MIT</a>](LICENSE)</p>
-<p>---</p>
+<hr>
 <h3>Highlights</h3>
 <ul><li><strong>Context &amp; Hogs</strong> — 10-category token breakdown, per-model turn history, and top 8 context hogs.</li><li><strong>Cache Forensics</strong> — Hit rate, learned TTL, empirical survival curve, and per-miss bust causes.</li><li><strong>Compaction Economics</strong> — Learned <code>Auto</code> compaction target, <code>Compact alert</code> thresholds, and post-compaction ROI.</li><li><strong>Cost, Quota &amp; Subagents</strong> — Session cost, cache/Orchestrator savings, and isolated subagent rollups.</li><li><strong>Opt-in Agent Guardrails</strong> — 6 off-by-default hooks &amp; self-inspection CLI under <strong>Settings → Beta</strong>.</li></ul>
 <h3>Install</h3>
 <p><strong>Antigravity plugin:</strong></p>
 <pre><code>agy plugin install https://github.com/souhhcong/antigravity-context-intelligence</code></pre>
-<p>Open <strong>Plugins → Context</strong> via <strong>Toggle Side Panels</strong> or <strong>Toggle Overview Panel</strong> in Antigravity (see [Updating](docs/MANUAL.md#updating) for auto-updates).</p>
-<p><strong>Antigravity CLI (<code>/statusline</code> + Interactive TUI):</strong> pair the 1–2 line <code>/statusline</code> radar inside <code>agy</code> with the 4-tab companion TUI in a split pane or tmux popup ([CLI guide](docs/MANUAL.md#cli-statusline--tui)):</p>
+<p>Open <strong>Plugins → Context</strong> via <strong>Toggle Side Panels</strong> or <strong>Toggle Overview Panel</strong> in Antigravity (see <a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#updating" rel="noopener" target="_blank">Updating</a> for auto-updates).</p>
+<p><strong>Antigravity CLI (`/statusline` + Interactive TUI):</strong> pair the 1–2 line <code>/statusline</code> radar inside <code>agy</code> with the 4-tab companion TUI in a split pane or tmux popup (<a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#cli-statusline--tui" rel="noopener" target="_blank">CLI guide</a>):</p>
 <pre><code># Inside agy: register the compact statusline
 /statusline node ~/.gemini/config/plugins/context-intelligence/cli/statusline.mjs
 
@@ -131,13 +130,13 @@
 
 # Or launch manually in any split pane
 node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
-<p><strong>Antigravity IDE / VS Code:</strong> install <strong>Antigravity Context Intelligence</strong> from the <a href="https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor" rel="noopener" target="_blank">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/souhhcong/antigravity-context-monitor" rel="noopener" target="_blank">Open VSX</a> ([extension docs](vscode-extension/README.md)):</p>
+<p><strong>Antigravity IDE / VS Code:</strong> install <strong>Antigravity Context Intelligence</strong> from the <a href="https://marketplace.visualstudio.com/items?itemName=souhhcong.antigravity-context-monitor" rel="noopener" target="_blank">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/souhhcong/antigravity-context-monitor" rel="noopener" target="_blank">Open VSX</a> (<a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/vscode-extension/README.md" rel="noopener" target="_blank">extension docs</a>):</p>
 <pre><code>antigravity-ide --install-extension souhhcong.antigravity-context-monitor</code></pre>
 <h3>Manual</h3>
-<p>Deep-dive reference in [<code>docs/MANUAL.md</code>](docs/MANUAL.md):</p>
-<ul><li>[Telemetry, Tabs &amp; Ceilings](docs/MANUAL.md#telemetry--tabs)</li><li>[Cache Forensics &amp; Compaction](docs/MANUAL.md#cache--compaction)</li><li>[Cost, Pricing &amp; Subagents](docs/MANUAL.md#cost--subagents)</li><li>[Beta Guardrails &amp; Self-Inspection](docs/MANUAL.md#beta-features-opt-in)</li><li>[How It Works &amp; Updating](docs/MANUAL.md#how-it-works)</li><li>[FAQ &amp; Development](docs/MANUAL.md#faq)</li></ul>
+<p>Deep-dive reference in <a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md" rel="noopener" target="_blank">`docs/MANUAL.md`</a>:</p>
+<ul><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#telemetry--tabs" rel="noopener" target="_blank">Telemetry, Tabs &amp; Ceilings</a></li><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#cache--compaction" rel="noopener" target="_blank">Cache Forensics &amp; Compaction</a></li><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#cost--subagents" rel="noopener" target="_blank">Cost, Pricing &amp; Subagents</a></li><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#beta-features-opt-in" rel="noopener" target="_blank">Beta Guardrails &amp; Self-Inspection</a></li><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#how-it-works" rel="noopener" target="_blank">How It Works &amp; Updating</a></li><li><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/docs/MANUAL.md#faq" rel="noopener" target="_blank">FAQ &amp; Development</a></li></ul>
 <h3>License</h3>
-<p>[MIT](LICENSE) © 2026 souhhcong</p></div>
+<p><a href="https://github.com/souhhcong/antigravity-context-intelligence/blob/HEAD/LICENSE" rel="noopener" target="_blank">MIT</a> © 2026 souhhcong</p></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -157,8 +156,8 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
       <h2>插件信息</h2>
       <dl class="kv-list">
         <dt>作者</dt><dd>souhhcong</dd>
-        <dt>版本</dt><dd>v1.5.2</dd>
-        <dt>Star 数</dt><dd>★ 48</dd>
+        <dt>版本</dt><dd>v1.5.5</dd>
+        <dt>Star 数</dt><dd>★ 59</dd>
         
         <dt>收录日期</dt><dd>2026-12-10</dd>
         <dt>目录来源</dt><dd>GitHub 每日同步目录</dd>
@@ -176,9 +175,9 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
 <section class="section">
   <h2>同分类更多插件</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-memory agy-memory maxlws agy-memory memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">ME</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg" alt="agy-memory" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">ME</span></div>
     <div>
       <a class="pname" href="../../../zh/p/agy-memory/">agy-memory</a>
       <div class="powner">maxLWS/agy-memory</div>
@@ -186,11 +185,11 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
   </div>
   <p>面向 Google Antigravity 的项目黑板（Project Blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
+  <div class="pmeta"><span>★ 9</span><span>↓ 625</span><span>v0.4.2</span><span class="pc">记忆与上下文</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush antigravity-plugin-context-mode memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag gemini context-window bm25 rrf mcp model-context-protocol lifecycle-hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">CO</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg" alt="Context Mode" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
     <div>
       <a class="pname" href="../../../zh/p/context-mode/">Context Mode</a>
       <div class="powner">Domush/context-mode</div>
@@ -198,11 +197,11 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
   </div>
   <p>Antigravity 上下文窗口保护插件：基于本地 SQLite FTS5 索引搜索、沙盒脚本过滤与 PreToolUse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">记忆与上下文</span></div>
+  <div class="pmeta"><span>★ 244</span><span>↓ 4,889</span><span>v2.2.2</span><span class="pc">记忆与上下文</span></div>
 </li>
 <li class="pcard" data-search="visual-explainer visual-explainer nicobailon visual-explainer memory marketplace agent-skill pi-package claude-code-plugin claude-marketplace codex antigravity antigravity-cli mcp model-context-protocol opencode openclaw cursor diagrams html visualization diff-review plan-review slides pptx powerpoint video mp4 generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables generate beautiful html pages for diagrams, diff reviews, plan reviews, slides, and data tables" data-cats="memory,marketplace" data-caps="" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">VI</div>
+    <div class="pavatar has-img"><img src="https://avatars.githubusercontent.com/u/2958133?v=4&amp;s=96" alt="visual-explainer" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">VI</span></div>
     <div>
       <a class="pname" href="../../../zh/p/visual-explainer/">visual-explainer</a>
       <div class="powner">nicobailon/visual-explainer</div>
@@ -210,7 +209,7 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
   </div>
   <p>Generate beautiful HTML pages for diagrams, diff reviews, plan reviews, slides, and data tables</p>
   <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 11,686</span><span>↓ 2,843</span><span>v0.16.0</span><span class="pc">记忆与上下文</span></div>
+  <div class="pmeta"><span>★ 11,940</span><span>↓ 3,556</span><span>v0.16.0</span><span class="pc">记忆与上下文</span></div>
 </li>
   </ul>
 </section>
@@ -218,7 +217,7 @@ node ~/.gemini/config/plugins/context-intelligence/cli/tui.mjs</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT 开源协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
+    <span>MITNC-1.1 协议 · Yawanaika/agy-market · <a href="../../../zh/privacy/">隐私与安全</a></span>
     <span><a href="../../../plugins.json">目录索引：plugins.json</a> · <a href="../../../zh/report/">生态报告</a></span>
   </div>
 </footer>

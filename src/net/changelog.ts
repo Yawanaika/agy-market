@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compareSemver } from '../plugins/installer.js';
-import { fetchWithTimeout } from './http.js';
+import { fetchWithTimeout, USER_AGENT } from './http.js';
 import type { ChangelogCommit, ChangelogRelease, MarketSettings, PluginChangelogResult } from '../types.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -11,8 +11,31 @@ const PKG_ROOT = path.resolve(__dirname, '..', '..');
 
 const CACHE_TTL_MS = 30 * 60_000;
 const MAX_BODY_CHARS = 8_000;
+const MAX_CHANGELOG_CACHE_ENTRIES = 128;
 
 const changelogCache = new Map<string, { expiresAt: number; data: PluginChangelogResult }>();
+
+function getChangelogCached(key: string, now: number): PluginChangelogResult | null {
+  const hit = changelogCache.get(key);
+  if (!hit) return null;
+  if (now >= hit.expiresAt) {
+    changelogCache.delete(key);
+    return null;
+  }
+  changelogCache.delete(key);
+  changelogCache.set(key, hit);
+  return hit.data;
+}
+
+function setChangelogCached(key: string, entry: { expiresAt: number; data: PluginChangelogResult }): void {
+  if (changelogCache.has(key)) changelogCache.delete(key);
+  changelogCache.set(key, entry);
+  while (changelogCache.size > MAX_CHANGELOG_CACHE_ENTRIES) {
+    const oldest = changelogCache.keys().next().value;
+    if (oldest === undefined) break;
+    changelogCache.delete(oldest);
+  }
+}
 
 interface UpdatesSnapshotFile {
   updates?: Record<
@@ -61,9 +84,9 @@ export async function fetchPluginChangelog(opts: {
 }): Promise<PluginChangelogResult> {
   const cacheKey = `${opts.pluginName.toLowerCase()}:${opts.github ?? ''}:${opts.npm ?? ''}:${opts.currentVersion ?? ''}:${opts.latestVersion ?? ''}`;
   const now = Date.now();
-  const cached = changelogCache.get(cacheKey);
-  if (cached && now < cached.expiresAt) {
-    return cached.data;
+  const cached = getChangelogCached(cacheKey, now);
+  if (cached) {
+    return cached;
   }
 
   const fallbackUrl = opts.github
@@ -88,7 +111,7 @@ export async function fetchPluginChangelog(opts: {
       fetchedAt: snapEntry.fetchedAt ?? new Date().toISOString(),
     };
     if (opts.skipNetwork || releases.length > 0) {
-      changelogCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: result });
+      setChangelogCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: result });
       return result;
     }
   }
@@ -106,7 +129,7 @@ export async function fetchPluginChangelog(opts: {
   const doFetch = opts.fetchImpl ?? ((url: string, init?: RequestInit) => fetchWithTimeout(url, { ...init, timeoutMs: 8_000 }));
   const ghHeaders: Record<string, string> = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'agy-market/1.0.0',
+    'User-Agent': USER_AGENT,
   };
   const ghToken = process.env['GITHUB_TOKEN'] || process.env['GH_TOKEN'];
   if (ghToken) ghHeaders.Authorization = `Bearer ${ghToken}`;
@@ -153,7 +176,7 @@ export async function fetchPluginChangelog(opts: {
               url: releases[0]?.url ?? fallbackUrl,
               fetchedAt: new Date().toISOString(),
             };
-            changelogCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
+            setChangelogCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
             return out;
           }
         }
@@ -191,7 +214,7 @@ export async function fetchPluginChangelog(opts: {
               url: `https://github.com/${opts.github}/commits`,
               fetchedAt: new Date().toISOString(),
             };
-            changelogCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
+            setChangelogCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
             return out;
           }
         }
@@ -233,7 +256,7 @@ export async function fetchPluginChangelog(opts: {
             url: `https://www.npmjs.com/package/${opts.npm}?activeTab=versions`,
             fetchedAt: new Date().toISOString(),
           };
-          changelogCache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
+          setChangelogCached(cacheKey, { expiresAt: now + CACHE_TTL_MS, data: out });
           return out;
         }
       }
@@ -249,6 +272,6 @@ export async function fetchPluginChangelog(opts: {
     url: fallbackUrl,
     fetchedAt: new Date().toISOString(),
   };
-  changelogCache.set(cacheKey, { expiresAt: now + 5 * 60_000, data: none });
+  setChangelogCached(cacheKey, { expiresAt: now + 5 * 60_000, data: none });
   return none;
 }

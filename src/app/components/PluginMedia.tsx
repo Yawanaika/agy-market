@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { bridge } from '../bridge';
 
@@ -44,6 +44,11 @@ export const GithubRoutedImg: React.FC<{
   const candidates = useMemo(() => buildImageCandidates(src, region, customProxy), [src, region, customProxy]);
   const [idx, setIdx] = useState(0);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setIdx(0);
+    setFailed(false);
+  }, [src, region, customProxy]);
 
   if (failed) return null;
 
@@ -211,10 +216,10 @@ function cleanLineHtml(raw: string): string {
 
 function resolveInlineHref(rawHref: string, github?: string | null): string | null {
   const href = rawHref.trim();
-  if (!href || href.startsWith('#')) return null;
+  if (!href || href.startsWith('#') || href.startsWith('//')) return null;
   if (/^https:\/\//i.test(href)) return href;
-  if (/^http:\/\//i.test(href)) return null;
-  if (github && !href.startsWith('javascript:') && !href.startsWith('data:') && !href.includes('..')) {
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(href)) return null;
+  if (github && !href.includes('..')) {
     const cleaned = href.replace(/^\.\//, '').replace(/^\/+/, '');
     if (cleaned) return `https://github.com/${github}/blob/HEAD/${cleaned}`;
   }
@@ -340,6 +345,7 @@ export const SafeMarkdown: React.FC<{
     let key = 0;
 
     while (i < lines.length) {
+      const loopStart = i;
       const line = lines[i]!;
       const trimmed = line.trim();
 
@@ -512,7 +518,7 @@ export const SafeMarkdown: React.FC<{
         if (
           isPureBadgeOrHtmlLine(curTrim) ||
           /^(?:[-*_]\s*){3,}$/.test(curTrim) ||
-          curTrim.startsWith('#') ||
+          /^#{1,6}\s+\S/.test(curTrim) ||
           curTrim.startsWith('```') ||
           curTrim.startsWith('~~~') ||
           curTrim.startsWith('>') ||
@@ -532,6 +538,17 @@ export const SafeMarkdown: React.FC<{
             {renderInline(pLines.join(' '), github)}
           </p>,
         );
+      } else if (i === loopStart) {
+        // Guaranteed forward-progress fallback so no exotic markdown line can ever hang the loop
+        const fallback = cleanLineHtml(lines[i]!);
+        if (fallback) {
+          out.push(
+            <p key={`p-${key++}`} className="md-p">
+              {renderInline(fallback, github)}
+            </p>,
+          );
+        }
+        i += 1;
       }
     }
     return out;

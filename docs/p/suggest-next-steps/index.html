@@ -15,7 +15,7 @@
 <meta property="og:title" content="Next Steps Suggester — Google Antigravity Plugin · AGY Market">
 <meta property="og:description" content="Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/p/suggest-next-steps/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Next Steps Suggester","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.1.3","description":"Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.","url":"https://yawanaika.github.io/agy-market/p/suggest-next-steps/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Next Steps Suggester","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.2.5","description":"Displays interactive prompt cards proposing at least 2 logical next steps at the end of completed turns.","url":"https://yawanaika.github.io/agy-market/p/suggest-next-steps/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">NE</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-suggest-next-steps/main/assets/icon.svg" alt="Next Steps Suggester" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">NE</span></div>
       <div>
         <h1>Next Steps Suggester</h1>
-        <div class="powner">Domush/suggest-next-steps · v1.1.3</div>
+        <div class="powner">Domush/suggest-next-steps · v1.2.5</div>
       </div>
     </div>
 
@@ -83,8 +83,8 @@
 
       <h3>2. Or via npm / GitHub</h3>
       <div class="install-box" style="margin-top:.4rem;width:100%;justify-content:space-between;">
-        <code>npx -y antigravity-plugin-suggest-next-steps install</code>
-        <button class="copy-btn" type="button" data-copy="npx -y antigravity-plugin-suggest-next-steps install">Copy</button>
+        <code># Install inside AGY Market -&gt; Direct Install -&gt; GitHub: Domush/antigravity-plugin-suggest-next-steps</code>
+        <button class="copy-btn" type="button" data-copy="# Install inside AGY Market -&gt; Direct Install -&gt; GitHub: Domush/antigravity-plugin-suggest-next-steps">Copy</button>
       </div>
 
       <div class="callout-warn">Installing a plugin runs third-party code locally under your user account. AGY Market keeps npm lifecycle scripts disabled by default (<code>--ignore-scripts</code>) and discloses static capabilities before installation.</div>
@@ -96,12 +96,7 @@
       
     </div>
 
-    <div class="detail-box">
-      <h2>Bundled Components</h2>
-      <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
-        <li>Rules: rules/AGENTS.md</li>
-      </ul>
-    </div>
+    
 
     <div class="detail-box">
       <h2>Screenshots</h2>
@@ -113,12 +108,12 @@
     <div class="detail-box web-readme">
       <h2>README</h2>
       <div class="prose" style="margin-top:.6rem;"><h2>Next Steps Suggester for Google Antigravity</h2>
-<p>&gt; <strong>Proactive, 1-click prompt chips at the end of every turn. Turn completed tasks into immediate momentum.</strong></p>
-<p><a href="https://img.shields.io/npm/v/antigravity-plugin-suggest-next-steps.svg" rel="noopener" target="_blank">![npm version</a>](https://www.npmjs.com/package/antigravity-plugin-suggest-next-steps) <a href="https://img.shields.io/badge/Live%20Simulator-domush.github.io-6366f1?style=flat&amp;logo=github" rel="noopener" target="_blank">![Live Simulator</a>](https://domush.github.io/antigravity-plugin-suggest-next-steps/) <a href="https://img.shields.io/badge/License-MIT-blue.svg" rel="noopener" target="_blank">![License: MIT</a>](LICENSE) <a href="https://img.shields.io/badge/Antigravity%20App-Native%20Plugin-818cf8.svg" rel="noopener" target="_blank">![Antigravity App Compatible</a>]()</p>
+<blockquote><p><strong>Proactive, 1-click prompt chips at the end of every turn. Turn completed tasks into immediate momentum.</strong></p></blockquote>
+<p>[]()</p>
 <p><strong>Next Steps Suggester</strong> stops &quot;blank canvas fatigue&quot; in the <strong>Google Antigravity App</strong>. Whenever your agent finishes a task, it presents at least two relevant, clickable follow-up options directly in chat using Antigravity's native prompt chips.</p>
 <p>Instead of stopping and typing out a whole new prompt, you click an option and the agent immediately gets to work.</p>
-<p>&gt; 🌐 <strong>Try the Interactive Simulator:</strong> <a href="https://domush.github.io/antigravity-plugin-suggest-next-steps/" rel="noopener" target="_blank">domush.github.io/antigravity-plugin-suggest-next-steps</a></p>
-<p>---</p>
+<blockquote><p>🌐 <strong>Try the Interactive Simulator:</strong> <a href="https://domush.github.io/antigravity-plugin-suggest-next-steps/" rel="noopener" target="_blank">domush.github.io/antigravity-plugin-suggest-next-steps</a></p></blockquote>
+<hr>
 <h3>Quick Install (10 Seconds)</h3>
 <p>Install directly into Google Antigravity using <code>npx</code>:</p>
 <pre><code># Global install (available across all Antigravity chats)
@@ -127,7 +122,7 @@ npx antigravity-plugin-suggest-next-steps install
 # Or per-project install (scoped to current workspace only)
 npx antigravity-plugin-suggest-next-steps install --workspace</code></pre>
 <p>Restart or open the <strong>Google Antigravity App</strong>, and the plugin is active immediately.</p>
-<p>---</p>
+<hr>
 <h3>How It Works</h3>
 <pre><code>┌────────────────────────────────────────────────────────┐
 │ 1. Agent completes your request in full                │
@@ -155,10 +150,10 @@ npx antigravity-plugin-suggest-next-steps install --workspace</code></pre>
 │  └──────────────────────────────────────────────────┘  │
 └────────────────────────────────────────────────────────┘</code></pre>
 <p>You click an option, and the agent immediately continues with that task. If you're done, simply click <strong>Skip</strong> and the agent concludes cleanly.</p>
-<p>---</p>
+<hr>
 <h3>Why You'll Love It</h3>
 <ul><li>⚡ <strong>Zero Friction</strong>: Eliminate the pause where you have to think about what to prompt next.</li><li>🎯 <strong>Smart Prioritization</strong>: The single highest-leverage continuation (like running tests, updating docs, or staging a deployment) is tagged with <code>(Recommended)</code>.</li><li>☑️ <strong>Multi-Select Batching</strong>: When multiple tasks can be handled together (e.g. write docs + commit + tag release), select all that apply.</li><li>🛡️ <strong>No Subagent Spam</strong>: Strictly isolated to the main chat assistant. Background workers and subagents are barred from prompting you directly.</li><li>🚪 <strong>Respectful Skip</strong>: If you skip or dismiss the prompt, the agent wraps up immediately with zero nagging.</li><li>🔒 <strong>100% Local &amp; Private</strong>: No analytics, no background telemetry, and zero runtime dependencies.</li></ul>
-<p>---</p>
+<hr>
 <h3>Managing the Plugin</h3>
 <h4>Enable / Disable Anytime</h4>
 <p>Open the <strong>Google Antigravity App</strong> &amp;rarr; open <strong>Customizations</strong> &amp;rarr; <strong>Plugins</strong>, and toggle <strong>Next Steps Suggester</strong> on or off with one click.</p>
@@ -169,7 +164,7 @@ npx antigravity-plugin-suggest-next-steps uninstall
 
 # Remove per-project plugin
 npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
-<p>---</p>
+<hr>
 <h3>License</h3>
 <p>MIT © <a href="https://github.com/Domush" rel="noopener" target="_blank">Phillip Webber</a></p></div>
     </div>
@@ -191,9 +186,9 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
       <h2>Package Details</h2>
       <dl class="kv-list">
         <dt>Author</dt><dd>Domush</dd>
-        <dt>Version</dt><dd>v1.1.3</dd>
-        <dt>Stars</dt><dd>★ 1</dd>
-        <dt>Downloads</dt><dd>1,038</dd>
+        <dt>Version</dt><dd>v1.2.5</dd>
+        <dt>Stars</dt><dd>★ 2</dd>
+        
         <dt>Listed</dt><dd>2026-12-10</dd>
         <dt>Catalog Source</dt><dd>GitHub Daily Synced Catalog</dd>
       </dl>
@@ -201,7 +196,7 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
       <h3 style="margin-top:1.1rem;">Links</h3>
       <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.88rem;margin-top:.4rem;">
         <a href="https://github.com/Domush/antigravity-plugin-suggest-next-steps" rel="noopener">GitHub Repository ↗</a>
-        <a href="https://www.npmjs.com/package/antigravity-plugin-suggest-next-steps" rel="noopener">npm Package ↗</a>
+        
       </div>
     </div>
   </aside>
@@ -210,9 +205,9 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-fast agy-fast ink-q productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+    <li class="pcard" data-search="agy-fast agy-fast ink-q agy-fast productivity performance latency batch search edit outline productivity ai-agent ai-coding antigravity antigravity-cli antigravity-ide antigravity-plugins coding-agent context-optimization developer-productivity developer-tools gemini google-antigravity latency-optimization mcp mcp-plugin mcp-server model-context-protocol plugin token-optimization agy shell fs-read fs-write hooks mcp-server 大幅降低 antigravity 任务延迟：批量搜索（batch_search）、原子多块编辑（apply_edits）、符号级代码大纲与切片阅读、并发检查与极速会话快照。 reduce antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots." data-cats="productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">FA</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/INK-Q/agy-fast/main/assets/logo.svg" alt="agy-fast" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">FA</span></div>
     <div>
       <a class="pname" href="../../p/agy-fast/">agy-fast</a>
       <div class="powner">INK-Q/agy-fast</div>
@@ -220,11 +215,11 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
   </div>
   <p>Reduce Antigravity task latency with batched search, atomic multi-hunk edits, symbol-aware slice reading, concurrent checks, and fast session snapshots.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 5,203</span><span>v0.3.5</span><span class="pc">Productivity</span></div>
+  <div class="pmeta"><span>★ 6,359</span><span>↓ 14,369</span><span>v0.4.0</span><span class="pc">Productivity</span></div>
 </li>
-<li class="pcard" data-search="agy-memory agy-memory maxlws memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="agy-memory agy-memory maxlws agy-memory memory productivity memory blackboard history archive conversations search swarm agy ai-agent antigravity antigravity-cli antigravity-ide antigravity-plugins cli coding-agent context-management conversation-history developer-tools gemini google-antigravity mcp mcp-plugin mcp-server model-context-protocol plugin fs-read fs-write hooks mcp-server 面向 google antigravity 的项目黑板（project blackboard）与原文会话归档检索插件：跨会话共享决策、规范与交接记录，精准追溯历史改动与报错。 project blackboard and verbatim session archive for google antigravity (app, cli, and ide): share project decisions, conventions, handoffs, and search historical sessions." data-cats="memory,productivity" data-caps="fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">ME</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/maxLWS/agy-memory/main/assets/logo.svg" alt="agy-memory" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">ME</span></div>
     <div>
       <a class="pname" href="../../p/agy-memory/">agy-memory</a>
       <div class="powner">maxLWS/agy-memory</div>
@@ -232,11 +227,11 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
   </div>
   <p>Project Blackboard and Verbatim Session Archive for Google Antigravity (App, CLI, and IDE): share project decisions, conventions, handoffs, and search historical sessions.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 8</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 9</span><span>↓ 625</span><span>v0.4.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
-<li class="pcard" data-search="context-mode context mode domush memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
+<li class="pcard" data-search="context-mode context mode domush antigravity-plugin-context-mode memory productivity context fts5 sqlite sandbox logs token-savings hooks agy agy-plugin agy-skill antigravity antigravity-extension antigravity-plugin antigravity-skill antigravity-skills antigravity-tools context-engineering context-management context-mode rag gemini context-window bm25 rrf mcp model-context-protocol lifecycle-hooks shell fs-read fs-write hooks mcp-server antigravity 上下文窗口保护插件：基于本地 sqlite fts5 索引搜索、沙盒脚本过滤与 pretooluse 生命周期钩子门控，防止超大日志和原始输出撑爆上下文。 context window protection for antigravity: local sqlite fts5 search, sandboxed execution, and lifecycle hook gating against token bloat." data-cats="memory,productivity" data-caps="shell,fs-read,fs-write,hooks,mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">CO</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Domush/antigravity-plugin-context-mode/main/assets/icon.svg" alt="Context Mode" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
     <div>
       <a class="pname" href="../../p/context-mode/">Context Mode</a>
       <div class="powner">Domush/context-mode</div>
@@ -244,7 +239,7 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
   </div>
   <p>Context window protection for Antigravity: local SQLite FTS5 search, sandboxed execution, and lifecycle hook gating against token bloat.</p>
   <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge">Hooks</span></div>
-  <div class="pmeta"><span>★ 194</span><span>v2.1.1</span><span class="pc">Memory &amp; Context</span></div>
+  <div class="pmeta"><span>★ 244</span><span>↓ 4,889</span><span>v2.2.2</span><span class="pc">Memory &amp; Context</span></div>
 </li>
   </ul>
 </section>
@@ -252,7 +247,7 @@ npx antigravity-plugin-suggest-next-steps uninstall --workspace</code></pre>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>

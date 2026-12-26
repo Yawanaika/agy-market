@@ -15,7 +15,7 @@
 <meta property="og:title" content="Codex Plugin Agy — Google Antigravity Plugin · AGY Market">
 <meta property="og:description" content="Use your local Codex CLI from Antigravity to run code reviews, adversarial reviews, and delegated tasks through a shared app-server broker.">
 <meta property="og:url" content="https://yawanaika.github.io/agy-market/p/codex-plugin-agy/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codex Plugin Agy","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"1.1.1","description":"Use your local Codex CLI from Antigravity to run code reviews, adversarial reviews, and delegated tasks through a shared app-server broker.","url":"https://yawanaika.github.io/agy-market/p/codex-plugin-agy/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Codex Plugin Agy","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"2.1.0","description":"Use your local Codex CLI from Antigravity to run code reviews, adversarial reviews, and delegated tasks through a shared app-server broker.","url":"https://yawanaika.github.io/agy-market/p/codex-plugin-agy/"}</script>
 <script>
 (() => {
   try {
@@ -57,10 +57,10 @@
 <div class="detail-grid">
   <div class="detail-main">
     <div class="pcard-top" style="margin-bottom:.75rem;">
-      <div class="pavatar" style="width:46px;height:46px;font-size:1.05rem;border-radius:12px;">CO</div>
+      <div class="pavatar pavatar-lg has-img"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/assets/logo.svg" alt="Codex Plugin Agy" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">CO</span></div>
       <div>
         <h1>Codex Plugin Agy</h1>
-        <div class="powner">yuhhhong/codex-plugin-agy · v1.1.1</div>
+        <div class="powner">yuhhhong/codex-plugin-agy · v2.1.0</div>
       </div>
     </div>
 
@@ -92,34 +92,39 @@
 
     <div class="detail-box">
       <h2>Static Capability Disclosure</h2>
-      <div class="tags"><span class="badge badge-ok">No elevated capabilities detected</span></div>
+      <div class="tags"><span class="badge badge-accent">MCP Server</span></div>
       
     </div>
 
     <div class="detail-box">
       <h2>Bundled Components</h2>
       <ul style="margin:.4rem 0 0 1.2rem;color:var(--ink2);font-size:.9rem;">
-        <li>Skills: codex-plugin-agy</li><li>Rules: rules/AGENTS.md</li>
+        <li>MCP Servers: monitor</li><li>Skills: codex-plugin-agy</li><li>Rules: rules/AGENTS.md</li>
       </ul>
     </div>
 
-    
+    <div class="detail-box">
+      <h2>Screenshots</h2>
+      <div class="shot-grid">
+        <a class="shot-card" href="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-analytics.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-analytics.png" alt="Codex Plugin Agy screenshot 1" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-config.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-config.png" alt="Codex Plugin Agy screenshot 2" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-runtime.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-console-runtime.png" alt="Codex Plugin Agy screenshot 3" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-tasks-overview.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-tasks-overview.png" alt="Codex Plugin Agy screenshot 4" loading="lazy"></a><a class="shot-card" href="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-tasks-findings.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/yuhhhong/codex-plugin-agy/main/docs/images/panel-tasks-findings.png" alt="Codex Plugin Agy screenshot 5" loading="lazy"></a>
+      </div>
+    </div>
 
     <div class="detail-box web-readme">
       <h2>README</h2>
       <div class="prose" style="margin-top:.6rem;"><h2>Codex Plugin for Antigravity (<code>codex-plugin-agy</code>)</h2>
-<p>English | [简体中文](./README.zh-CN.md)</p>
+<p>English | <a href="https://github.com/yuhhhong/codex-plugin-agy/blob/HEAD/README.zh-CN.md" rel="noopener" target="_blank">简体中文</a></p>
 <p>Use your local Codex CLI from inside <strong>Antigravity (AGY)</strong> for code reviews, adversarial design reviews, or delegated coding tasks — originally ported from OpenAI's official <a href="https://github.com/openai/codex-plugin-cc" rel="noopener" target="_blank">openai/codex-plugin-cc</a> and continuously enhanced beyond a 1:1 port for Antigravity and real-world engineering workflows.</p>
-<p>&gt; [!NOTE] &gt; <strong>Architecture &amp; Quota Notice</strong>: This plugin uses a pure <code>rules</code> + <code>skills</code> layout and <strong>registers no custom/plugin agents (<code>agents/</code>)</strong>. Everything runs directly in Antigravity's default main agent via local Codex CLI, avoiding extra subagent forwarding token overhead and always staying on the default main-agent rate (while Google has since reverted the 4× custom/plugin agent quota multiplier introduced in <code>agy 1.5.17+</code> — see <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener" target="_blank">antigravity-cli#1890</a> — running in the default main agent keeps the plugin insulated from similar policy changes). When upgrading from <code>v1.1.0</code> or earlier, <code>git pull</code> or re-running the installer automatically removes the legacy <code>agents/</code> directory.</p>
+<blockquote><p>[!NOTE]</p><p><strong>Architecture &amp; Quota Notice</strong>: This plugin uses a pure <code>rules</code> + <code>skills</code> layout and <strong>registers no custom/plugin agents (`agents/`)</strong>. Everything runs directly in Antigravity's default main agent via local Codex CLI, avoiding extra subagent forwarding token overhead and always staying on the default main-agent rate (while Google has since reverted the 4× custom/plugin agent quota multiplier introduced in <code>agy 1.5.17+</code> — see <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890" rel="noopener" target="_blank">antigravity-cli#1890</a> — running in the default main agent keeps the plugin insulated from similar policy changes). When upgrading from <code>v1.1.0</code> or earlier, <code>git pull</code> or re-running the installer automatically removes the legacy <code>agents/</code> directory.</p></blockquote>
 <h3>What You Get</h3>
-<ul><li><strong><code>codex-review</code></strong> skill for standard read-only Codex code review (working tree or branch diff)</li><li><strong><code>codex-adversarial-review</code></strong> skill for steerable challenge reviews questioning design choices, tradeoffs, and failure modes</li><li><strong><code>codex-rescue</code></strong> skill to delegate investigations, fixes, or follow-up work directly to Codex</li><li><strong><code>codex-jobs</code></strong> skill (<code>status</code>, <code>result</code>, <code>cancel</code>, <code>stop-broker</code>) to track and manage background Codex runs</li><li><strong><code>codex-setup</code></strong> skill to check local Codex CLI availability and authentication</li><li><strong><code>gpt-5-4-prompting</code></strong> skill + reference library for structured Codex / GPT-5.4 prompting</li><li>Shared <code>codex app-server</code> broker with automatic idle shutdown and detached background workers for both <code>review</code> and <code>task</code> runs</li></ul>
+<ul><li><strong>`codex-review`</strong> skill for standard read-only Codex code review (working tree or branch diff)</li><li><strong>`codex-adversarial-review`</strong> skill for steerable challenge reviews questioning design choices, tradeoffs, and failure modes</li><li><strong>`codex-rescue`</strong> skill to delegate investigations, fixes, or follow-up work directly to Codex</li><li><strong>`codex-jobs`</strong> skill (<code>status</code>, <code>result</code>, <code>cancel</code>, <code>stop-broker</code>) to track and manage background Codex runs</li><li><strong>`codex-setup`</strong> skill to check local Codex CLI availability and authentication</li><li><strong>`gpt-5-4-prompting`</strong> skill + reference library for structured Codex / GPT-5.4 prompting</li><li>Shared <code>codex app-server</code> broker with automatic idle shutdown and detached background workers for both <code>review</code> and <code>task</code> runs</li></ul>
 <h3>Requirements</h3>
 <ul><li><strong>ChatGPT subscription (incl. Free) or OpenAI API key</strong> configured in local Codex CLI (<code>codex login</code>)</li><li><strong>Codex CLI</strong> with <code>codex app-server</code> support (<code>npm install -g @openai/codex</code>)</li><li><strong>Node.js 18.18 or later</strong> (macOS, Linux, WSL2, and Windows supported)</li></ul>
 <h3>Install &amp; Uninstall</h3>
 <p>No <code>npm install</code>, build step, or manual edits to <code>~/.gemini/config/config.json</code> are required. Antigravity automatically discovers the plugin on the next turn once it is placed in <code>~/.gemini/config/plugins/codex-plugin-agy</code>.</p>
 <h4>Option 1: Ask Antigravity to install it (Recommended)</h4>
 <p>Paste this prompt directly into Antigravity:</p>
-<p>&gt; Install the <code>codex-plugin-agy</code> plugin from <code>https://github.com/yuhhhong/codex-plugin-agy</code> into <code>~/.gemini/config/plugins/codex-plugin-agy</code> (keep existing plugins and do not hand-edit <code>config.json</code>). After installing, run its <code>setup --json</code> check to verify Node, Codex CLI, and login status, then report the result.</p>
+<blockquote><p>Install the <code>codex-plugin-agy</code> plugin from <code>https://github.com/yuhhhong/codex-plugin-agy</code> into <code>~/.gemini/config/plugins/codex-plugin-agy</code> (keep existing plugins and do not hand-edit <code>config.json</code>). After installing, run its <code>setup --json</code> check to verify Node, Codex CLI, and login status, then report the result.</p></blockquote>
 <h4>Option 2: Direct <code>git clone</code> (One command, easy updates)</h4>
 <p><strong>macOS / Linux / WSL2:</strong></p>
 <pre><code>git clone https://github.com/yuhhhong/codex-plugin-agy.git ~/.gemini/config/plugins/codex-plugin-agy</code></pre>
@@ -164,7 +169,7 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs task 
 node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs task --cwd ../sibling-repo --write &quot;fix validation only inside the target repo&quot;
 node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs task --background --write &quot;investigate and fix the flaky integration test&quot;
 node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs task --resume-last --write &quot;apply the top fix from the last run&quot;</code></pre>
-<p>&gt; <strong>Note:</strong> <code>--model spark</code> maps to <code>gpt-5.3-codex-spark</code>. Leave <code>--model</code> and <code>--effort</code> unset to use your Codex defaults from <code>~/.codex/config.toml</code> or <code>.codex/config.toml</code>.</p>
+<blockquote><p><strong>Note:</strong> <code>--model spark</code> maps to <code>gpt-5.3-codex-spark</code>. Leave <code>--model</code> and <code>--effort</code> unset to use your Codex defaults from <code>~/.codex/config.toml</code> or <code>.codex/config.toml</code>.</p></blockquote>
 <h4>Manage background jobs (<code>codex-jobs</code>)</h4>
 <pre><code>node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs status
 node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs status &lt;job-id&gt; --wait
@@ -174,10 +179,10 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
 <p>Completed tasks also print <code>codex resume </code> so you can continue the thread directly in the Codex CLI or App.</p>
 <h3>Relationship to Upstream <code>openai/codex-plugin-cc</code></h3>
 <p>This project started as a port of <code>openai/codex-plugin-cc</code> and evolves independently for Antigravity and practical development workflows:</p>
-<p>1. <strong>Native Antigravity Plugin Layout</strong>: Uses root <code>plugin.json</code>, <code>rules/AGENTS.md</code>, and <code>skills/*/SKILL.md</code> (with no custom/plugin <code>agents/</code>), persisting state under <code>~/.gemini/config/plugin-data/codex-plugin-agy/state</code> with no Claude-specific paths or env vars. 2. <strong>Runtime &amp; Job Management Enhancements</strong>: Adds unified detached background workers for both tasks and reviews (<code>task-worker</code> / <code>review-worker</code>), automatic idle broker shutdown with <code>stop-broker</code>, and cross-workspace job tracking. 3. <strong>Ongoing Workflow Extensions &amp; Trimming</strong>: Omits Claude-specific features (<code>transfer</code> and Claude <code>hooks.json</code>) while adding Antigravity-focused improvements such as multi-repository and Git worktree support.</p>
-<p>For complete flags, refer to <code>node scripts/codex-companion.mjs --help</code> and <code>skills/*/SKILL.md</code>. For version-by-version additions and fixes, see [CHANGELOG.md](./CHANGELOG.md) or <a href="https://github.com/yuhhhong/codex-plugin-agy/releases" rel="noopener" target="_blank">GitHub Releases</a>.</p>
+<ol><li><strong>Native Antigravity Plugin Layout</strong>: Uses root <code>plugin.json</code>, <code>rules/AGENTS.md</code>, and <code>skills/*/SKILL.md</code> (with no custom/plugin <code>agents/</code>), persisting state under <code>~/.gemini/config/plugin-data/codex-plugin-agy/state</code> with no Claude-specific paths or env vars.</li><li><strong>Runtime &amp; Job Management Enhancements</strong>: Adds unified detached background workers for both tasks and reviews (<code>task-worker</code> / <code>review-worker</code>), automatic idle broker shutdown with <code>stop-broker</code>, and cross-workspace job tracking.</li><li><strong>Ongoing Workflow Extensions &amp; Trimming</strong>: Omits Claude-specific features (<code>transfer</code> and Claude <code>hooks.json</code>) while adding Antigravity-focused improvements such as multi-repository and Git worktree support.</li></ol>
+<p>For complete flags, refer to <code>node scripts/codex-companion.mjs --help</code> and <code>skills/*/SKILL.md</code>. For version-by-version additions and fixes, see <a href="https://github.com/yuhhhong/codex-plugin-agy/blob/HEAD/CHANGELOG.md" rel="noopener" target="_blank">CHANGELOG.md</a> or <a href="https://github.com/yuhhhong/codex-plugin-agy/releases" rel="noopener" target="_blank">GitHub Releases</a>.</p>
 <h3>License &amp; Attribution</h3>
-<p>Ported from <a href="https://github.com/openai/codex-plugin-cc" rel="noopener" target="_blank">openai/codex-plugin-cc</a> under the <strong>Apache License 2.0</strong>. Original [LICENSE](./LICENSE) and [NOTICE](./NOTICE) files are preserved.</p></div>
+<p>Ported from <a href="https://github.com/openai/codex-plugin-cc" rel="noopener" target="_blank">openai/codex-plugin-cc</a> under the <strong>Apache License 2.0</strong>. Original <a href="https://github.com/yuhhhong/codex-plugin-agy/blob/HEAD/LICENSE" rel="noopener" target="_blank">LICENSE</a> and <a href="https://github.com/yuhhhong/codex-plugin-agy/blob/HEAD/NOTICE" rel="noopener" target="_blank">NOTICE</a> files are preserved.</p></div>
     </div>
 
     <div class="detail-box" id="discussions">
@@ -197,7 +202,7 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
       <h2>Package Details</h2>
       <dl class="kv-list">
         <dt>Author</dt><dd>yuhhhong</dd>
-        <dt>Version</dt><dd>v1.1.1</dd>
+        <dt>Version</dt><dd>v2.1.0</dd>
         <dt>Stars</dt><dd>★ 9</dd>
         
         <dt>Listed</dt><dd>2026-12-10</dd>
@@ -216,9 +221,9 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
 <section class="section">
   <h2>More in this category</h2>
   <ul class="pgrid" style="margin-top:.8rem;">
-    <li class="pcard" data-search="agy-dbtool agy db tool yawanaika agy-dbtool database devops database mysql postgresql sqlite redis mongodb sql mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins database-client developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol network fs-read fs-write credentials mcp-server mcp-app antigravity 专属多数据库 mcp 服务与交互式控制台：支持 mysql、postgresql、sqlite、redis、mongodb，提供项目级 ro/rw 授权、高危确认、codemirror sql 控制台与跨库数据迁移。 multi-database mcp server &amp; interactive mcp app console for google antigravity: mysql, postgresql, sqlite, redis, and mongodb with project-scoped ro/rw grants, danger confirmation, codemirror sql console, and cross-db data transfer." data-cats="database,devops" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+    <li class="pcard" data-search="agy-dbtool agy db tool yawanaika agy-dbtool database devops database mysql postgresql sqlite redis mongodb sql mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins database-client developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol agy-plugin sep-1865 postgres nosql sql-console data-transfer network fs-read fs-write credentials mcp-server mcp-app antigravity 专属多数据库 mcp 服务与交互式控制台：支持 mysql、postgresql、sqlite、redis、mongodb，提供项目级 ro/rw 授权、高危确认、codemirror sql 控制台与跨库数据迁移。 multi-database mcp server &amp; interactive mcp app console for google antigravity: mysql, postgresql, sqlite, redis, and mongodb with project-scoped ro/rw grants, danger confirmation, codemirror sql console, and cross-db data transfer." data-cats="database,devops" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-dbtool/main/assets/logo.svg" alt="AGY DB Tool" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../p/agy-dbtool/">AGY DB Tool</a>
       <div class="powner">Yawanaika/agy-dbtool</div>
@@ -226,11 +231,11 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
   </div>
   <p>Multi-database MCP server &amp; interactive MCP App console for Google Antigravity: MySQL, PostgreSQL, SQLite, Redis, and MongoDB with project-scoped ro/rw grants, danger confirmation, CodeMirror SQL console, and cross-DB data transfer.</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
-  <div class="pmeta"><span>★ 1</span><span>↓ 655</span><span>v1.0.2</span><span class="pc">Database</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 1,119</span><span>v1.0.3</span><span class="pc">Database</span></div>
 </li>
-<li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
+<li class="pcard" data-search="agy-sshtool agy ssh tool yawanaika agy-sshtool devops utility ssh sftp terminal xterm tunnel proxyjump linux devops mcp-app agy ai-agent antigravity antigravity-plugin antigravity-plugins developer-tools google-antigravity mcp mcp-apps mcp-server mcp-ui model-context-protocol port-forwarding ssh-client agy-plugin sep-1865 ssh2 web-terminal cluster network fs-read fs-write credentials mcp-server mcp-app 原生 ssh &amp; sftp mcp 服务与多标签 xterm.js 交互式终端：持久 ssh2 连接池、proxyjump 跳板机、可视化 sftp 文件浏览与传输、本地端口转发隧道、集群并发执行与高危命令确认。 native ssh &amp; sftp mcp server and interactive xterm.js console for google antigravity: persistent ssh2 pool, proxyjump, visual sftp browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs." data-cats="devops,utility" data-caps="network,fs-read,fs-write,credentials,mcp-server,mcp-app" data-mcpapp="1">
   <div class="pcard-top">
-    <div class="pavatar">AG</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/Yawanaika/agy-sshtool/main/assets/logo.svg" alt="AGY SSH Tool" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">AG</span></div>
     <div>
       <a class="pname" href="../../p/agy-sshtool/">AGY SSH Tool</a>
       <div class="powner">Yawanaika/agy-sshtool</div>
@@ -238,19 +243,19 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
   </div>
   <p>Native SSH &amp; SFTP MCP server and interactive xterm.js console for Google Antigravity: persistent ssh2 pool, ProxyJump, visual SFTP browser/transfer, local port-forward tunnels, cluster execution, danger confirmation, and audit logs.</p>
   <div class="tags"><span class="badge badge-accent">MCP App</span><span class="badge">MCP</span><span class="badge">Skills ×1</span><span class="badge badge-warn">Privileged</span></div>
-  <div class="pmeta"><span>★ 1</span><span>↓ 796</span><span>v1.0.3</span><span class="pc">DevOps &amp; SSH</span></div>
+  <div class="pmeta"><span>★ 1</span><span>↓ 1,338</span><span>v1.0.4</span><span class="pc">DevOps &amp; SSH</span></div>
 </li>
-<li class="pcard" data-search="antigravity-pulse antigravity-pulse wycocoyu devops memory ui agy antigrative-dashboard antigravity antigravity-pulse context-window deepseek-harness quota-monitor token-usage token throughput, cache hit, context window and quotas on windows, linux and macos. english / chinese switching. token throughput, cache hit, context window and quotas on windows, linux and macos. english / chinese switching." data-cats="devops,memory,ui" data-caps="" data-mcpapp="0">
+<li class="pcard" data-search="explainer-video explainer video studio doorlessai explainer-video devops agent-skills claude-code claude-skills code-animation codex codex-skill cursor data-visualization explainer-video faceless-youtube google-antigravity manim mcp-server motion-graphics product-launch remotion threejs video-generation webgl youtube-automation antigravity-plugin youtube-animation 3d-explainer vox-style kurzgesagt-style kinetic-typography canvas mcp-server 100 deterministic explainer &amp; motion-graphics video templates across 8 faceless youtube &amp; developer disciplines — from sunnyv2/fern investigations, spotlight maps, and 3d wealth skyscrapers to macbook hardware launches, viral shorts hooks, and glsl shaders (16:9 &amp; 9:16, mit). 100 deterministic explainer &amp; motion-graphics video templates across 8 faceless youtube &amp; developer disciplines — from sunnyv2/fern investigations, spotlight maps, and 3d wealth skyscrapers to macbook hardware launches, viral shorts hooks, and glsl shaders (16:9 &amp; 9:16, mit)." data-cats="devops" data-caps="mcp-server" data-mcpapp="0">
   <div class="pcard-top">
-    <div class="pavatar">AN</div>
+    <div class="pavatar has-img"><img src="https://raw.githubusercontent.com/doorlessai/explainer-video/main/docs/logo.svg" alt="Explainer Video Studio" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.remove()"><span class="pavatar-fallback" aria-hidden="true">EX</span></div>
     <div>
-      <a class="pname" href="../../p/antigravity-pulse/">antigravity-pulse</a>
-      <div class="powner">wycocoyu/antigravity-pulse</div>
+      <a class="pname" href="../../p/explainer-video/">Explainer Video Studio</a>
+      <div class="powner">doorlessai/explainer-video</div>
     </div>
   </div>
-  <p>Token throughput, cache hit, context window and quotas on Windows, Linux and macOS. English / Chinese switching.</p>
-  <div class="tags"><span class="badge">Skills ×1</span></div>
-  <div class="pmeta"><span>★ 476</span><span>v1.0.29</span><span class="pc">DevOps &amp; SSH</span></div>
+  <p>100 deterministic explainer &amp; motion-graphics video templates across 8 faceless YouTube &amp; developer disciplines — from SunnyV2/Fern investigations, spotlight maps, and 3D wealth skyscrapers to MacBook hardware launches, viral Shorts hooks, and GLSL shaders (16:9 &amp; 9:16, MIT).</p>
+  <div class="tags"><span class="badge">MCP</span><span class="badge">Skills ×1</span></div>
+  <div class="pmeta"><span>★ 6,567</span><span>↓ 193</span><span>v4.0.0</span><span class="pc">DevOps &amp; SSH</span></div>
 </li>
   </ul>
 </section>
@@ -258,7 +263,7 @@ node ~/.gemini/config/plugins/codex-plugin-agy/scripts/codex-companion.mjs stop-
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>MIT License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
+    <span>MITNC-1.1 License · Yawanaika/agy-market · <a href="../../privacy/">Privacy &amp; Security</a></span>
     <span><a href="../../plugins.json">Catalog JSON: plugins.json</a> · <a href="../../report/">Ecosystem Report</a></span>
   </div>
 </footer>
