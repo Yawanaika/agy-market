@@ -19,31 +19,58 @@
   "seeds": [
     {
       "github": "Yawanaika/agy-dbtool",
-      "categories": ["database", "devops"]
+      "categories": [
+        "database",
+        "devops"
+      ]
     },
     {
       "github": "Yawanaika/agy-sshtool",
-      "categories": ["devops", "utility"]
+      "categories": [
+        "devops",
+        "utility"
+      ]
     },
     {
       "github": "Yawanaika/agy-market",
-      "categories": ["marketplace", "utility"]
+      "categories": [
+        "marketplace",
+        "utility"
+      ]
     },
     {
       "github": "WhiteBr1ck/agy-powertools",
-      "categories": ["ui", "productivity"]
+      "categories": [
+        "ui",
+        "productivity"
+      ]
     },
     {
       "github": "INK-Q/agy-fast",
-      "categories": ["productivity"]
+      "categories": [
+        "productivity"
+      ]
     },
     {
       "github": "maxLWS/agy-memory",
-      "categories": ["memory", "productivity"]
+      "categories": [
+        "memory",
+        "productivity"
+      ]
     },
     {
       "github": "Domush/antigravity-plugin-context-mode",
-      "categories": ["memory", "productivity"]
+      "categories": [
+        "memory",
+        "productivity"
+      ]
+    },
+    {
+      "github": "AMortalsOdyssey/antigravity-chat-annotator",
+      "categories": [
+        "ui",
+        "productivity"
+      ]
     }
   ],
   "excludedRepos": []
